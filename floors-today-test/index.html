@@ -50,11 +50,11 @@ p{margin:0;text-wrap:pretty}
 
 /* hero: full-bleed room, form floats right */
 .hero{position:relative;color:#fff;isolation:isolate}
-.hero-bg{position:absolute;inset:0;z-index:-1}
+.hero-bg{position:absolute;inset:0;z-index:-1;overflow:hidden}
 .hero-bg img{width:100%;height:100%;object-fit:cover}
 .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(24,17,12,.86) 0%,rgba(24,17,12,.62) 42%,rgba(24,17,12,.15) 70%,rgba(24,17,12,0) 100%)}
 .hero-grid{display:grid;grid-template-columns:1fr 440px;gap:48px;align-items:center;padding:64px 20px 72px}
-.hero h1{font-size:clamp(40px,5vw,66px);max-width:15ch}
+.hero h1{font-size:clamp(34px,5vw,66px);max-width:15ch}
 .hero .lede{margin-top:18px;font-size:19px;color:#F1E9E1;max-width:42ch}
 .facts{margin:28px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:10px}
 .facts li{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(6px);border-radius:999px;padding:8px 14px;font-size:15px}
@@ -187,6 +187,8 @@ footer nav{display:flex;gap:18px}
   .facts svg{stroke:var(--green)}
   .card{box-shadow:0 1px 0 var(--line),0 20px 50px -30px rgba(60,40,20,.45);border:1px solid var(--line)}
   .prods{grid-template-columns:repeat(2,1fr)}
+  .prod{aspect-ratio:4/3.4}
+  .visit-photo{aspect-ratio:16/10}
   .visit-grid,.ba-grid,.final-grid{grid-template-columns:1fr;gap:32px}
   .steps{grid-template-columns:1fr;border-top:0}
   .steps li{border-top:1.5px solid var(--ink);padding:20px 0 24px}
@@ -216,6 +218,87 @@ footer nav{display:flex;gap:18px}
   .mbar .btn{min-height:50px;font-size:17px;padding:12px}
   footer{padding-bottom:120px}
 }
+
+
+.hero-grid>*,.final-grid>*,.visit-grid>*{min-width:0}
+@media (max-width:400px){.zipnote{white-space:normal}.btns .btn{padding-left:14px;padding-right:14px}.card{padding:18px 14px}}
+/* hero v4: no pills; a quiet call line and an info bar along the hero's bottom edge */
+.hero-call{margin-top:26px;font-size:16px;color:#E6DCD2}
+.hero-call a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1.5px solid rgba(255,255,255,.45);padding-bottom:1px;transition:border-color .2s ease}
+.hero-call a:hover{border-color:#fff}
+.hero-grid{padding-top:44px;padding-bottom:44px}
+.hero-foot{border-top:1px solid rgba(255,255,255,.16);background:linear-gradient(180deg,rgba(20,14,10,.28),rgba(20,14,10,.5));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.hero-foot ul{list-style:none;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);padding-top:0;padding-bottom:0}
+.hero-foot li{display:flex;gap:14px;align-items:center;padding:20px 24px 20px 0}
+.hero-foot li+li{border-left:1px solid rgba(255,255,255,.16);padding-left:24px}
+.hero-foot .ico{color:#FFB98F}
+.hero-foot b{display:block;font:600 16px var(--h);color:#fff}
+.hero-foot span{display:block;font-size:14px;color:#D9CDC1;margin-top:1px}
+@media (max-width:900px){
+  .hero-call{color:var(--mute)}
+  .hero-call a{color:var(--ink);border-color:rgba(33,26,21,.35)}
+  .hero-grid{padding-bottom:36px}
+  .hero-foot{background:var(--stone);border-top:1px solid var(--line);backdrop-filter:none}
+  .hero-foot ul{grid-template-columns:1fr;padding-top:6px;padding-bottom:6px}
+  .hero-foot li{padding:14px 0}
+  .hero-foot li+li{border-left:0;border-top:1px solid var(--line);padding-left:0}
+  .hero-foot .ico{color:var(--cta)}
+  .hero-foot b{color:var(--ink)}
+  .hero-foot span{color:var(--mute)}
+}
+/* ---- v4: icons, light/dark rhythm, centred compare, timeline ---- */
+:root{--ease-out:cubic-bezier(.23,1,.32,1);--ease-io:cubic-bezier(.77,0,.175,1)}
+.ico{flex:none}
+.area .ico{color:var(--cta)}
+.call .ic{color:var(--ink)}
+.facts .ico{color:#fff}
+.checks li{grid-template-columns:52px 1fr;align-items:center}
+.vi{width:52px;height:52px;border-radius:16px;background:#fff;color:var(--cta);display:grid;place-items:center;box-shadow:0 1px 0 rgba(0,0,0,.04),0 6px 16px -10px rgba(60,30,10,.35)}
+.sw.wide i{color:var(--mute)}
+/* before/after: dark, centred, stacked */
+.ba-dark{background:#1B1511;color:#fff}
+.ba-stack{text-align:center;display:flex;flex-direction:column;align-items:center}
+.ba-stack .sec-h{max-width:none}
+.ba-stack .sec-p{color:#CDBFB1;margin-left:auto;margin-right:auto}
+.ba-stack .compare{width:100%;max-width:1040px;margin-top:40px;aspect-ratio:16/9;box-shadow:0 40px 90px -40px rgba(0,0,0,.8)}
+.ba-dark .note{color:#A99A8B}
+/* timeline */
+.steps-sec .sec-h{text-align:center;margin:0 auto;max-width:none}
+.tl{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;position:relative;text-align:center}
+.tl::before,.tl::after{content:"";position:absolute;top:35px;left:16.66%;right:16.66%;height:2px;border-radius:2px}
+.tl::before{background:var(--line)}
+.tl::after{background:var(--cta);transform-origin:left;transform:scaleX(1)}
+.tl li{position:relative;display:flex;flex-direction:column;align-items:center}
+.node{position:relative;z-index:1;width:72px;height:72px;border-radius:22px;background:#fff;color:var(--cta);display:grid;place-items:center;border:1px solid var(--line);box-shadow:0 1px 0 rgba(0,0,0,.03),0 14px 30px -18px rgba(90,40,10,.45)}
+.node::after{content:"";position:absolute;inset:-7px;border-radius:28px;border:1.5px solid rgba(194,65,12,.28);opacity:0}
+.tl .k{margin-top:22px;font:600 13.5px var(--h);color:var(--cta);letter-spacing:.02em}
+.tl h3{font-size:23px;margin-top:6px}
+.tl p{color:var(--mute);margin-top:8px;font-size:16.5px;max-width:28ch}
+.tl-cta{display:flex;justify-content:center;margin-top:48px}
+/* timeline choreography: the line fills left to right; each node lights up as the line reaches it */
+.js .tl::after{transform:scaleX(0);transition:transform 1.5s var(--ease-io) .2s}
+.js .tl.seen::after{transform:scaleX(1)}
+.js .tl .node{transform:scale(.92);opacity:.5;transition:transform .5s var(--ease-out),opacity .5s var(--ease-out);transition-delay:calc(.2s + var(--i) * .66s)}
+.js .tl.seen .node{transform:none;opacity:1}
+.js .tl .node::after{transition:opacity .6s var(--ease-out),transform .6s var(--ease-out);transform:scale(.9);transition-delay:calc(.35s + var(--i) * .66s)}
+.js .tl.seen .node::after{opacity:1;transform:none}
+.js .tl .node .d{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s var(--ease-out);transition-delay:calc(.3s + var(--i) * .66s)}
+.js .tl.seen .node .d{stroke-dashoffset:0}
+.js .tl li .k,.js .tl li h3,.js .tl li p{opacity:0;transform:translateY(8px);transition:opacity .5s var(--ease-out),transform .5s var(--ease-out);transition-delay:calc(.4s + var(--i) * .66s)}
+.js .tl li p{transition-delay:calc(.47s + var(--i) * .66s)}
+.js .tl.seen li .k,.js .tl.seen li h3,.js .tl.seen li p{opacity:1;transform:none}
+@media (max-width:900px){
+  .tl{grid-template-columns:1fr;gap:34px;text-align:left;margin-top:40px}
+  .tl::before,.tl::after{top:36px;bottom:36px;left:35px;right:auto;width:2px;height:auto}
+  .tl::after{transform-origin:top}
+  .js .tl::after{transform:scaleY(0)}
+  .js .tl.seen::after{transform:scaleY(1)}
+  .tl li{display:grid;grid-template-columns:72px 1fr;column-gap:20px;align-items:start}
+  .tl li .node{grid-row:1/4}
+  .tl .k{margin-top:4px}
+  .tl h3{font-size:21px}
+  .ba-stack .compare{aspect-ratio:4/3;margin-top:28px}
+}
 /* ---- premium layer: one load moment, image reveals, quiet detail ---- */
 :root{--ease:cubic-bezier(.2,.7,.2,1)}
 .top{transition:box-shadow .3s ease}
@@ -233,13 +316,13 @@ footer nav{display:flex;gap:18px}
 .sec-h{font-weight:600;letter-spacing:-.03em}
 /* hero load sequence */
 .js .hero-bg img{transform:scale(1.07);transition:transform 1.8s var(--ease)}
-.js .hero [data-in]{opacity:0;transform:translateY(14px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:calc(var(--d,0) * 90ms + 150ms)}
+.js .hero [data-in]{opacity:0;transform:translateY(var(--y,10px));transition:opacity .6s var(--ease-out),transform .7s var(--ease-out);transition-delay:var(--t,150ms)}
 .js.loaded .hero-bg img{transform:none}
 .js.loaded .hero [data-in]{opacity:1;transform:none}
 /* editorial image reveal: photo wipes up from the bottom edge once */
-.js [data-wipe]{clip-path:inset(100% 0 0 0 round var(--r-md));transition:clip-path 1s var(--ease);transition-delay:calc(var(--d,0) * 110ms)}
+.js [data-wipe]{clip-path:inset(100% 0 0 0 round var(--r-md));transition:clip-path 1s var(--ease-out);transition-delay:var(--t,0ms)}
 .js [data-wipe].seen{clip-path:inset(0 0 0 0 round var(--r-md))}
-.js [data-wipe] img{transform:scale(1.12);transition:transform 1.4s var(--ease);transition-delay:calc(var(--d,0) * 110ms)}
+.js [data-wipe] img{transform:scale(1.12);transition:transform 1.4s var(--ease-out);transition-delay:var(--t,0ms)}
 .js [data-wipe].seen img{transform:none}
 .js .prod[data-wipe].seen:hover img{transform:scale(1.04);transition-delay:0s;transition-duration:.6s}
 /* steps: the rule draws across, then each step settles */
@@ -251,23 +334,25 @@ footer nav{display:flex;gap:18px}
 .js .steps.seen li{opacity:1;transform:none}
 .js .steps.seen li:nth-child(2){transition-delay:.25s}.js .steps.seen li:nth-child(3){transition-delay:.5s}
 /* form steps crossfade */
-fieldset:not([hidden]){animation:stepIn .32s var(--ease)}
-@keyframes stepIn{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
+[data-dir=next] fieldset:not([hidden]){animation:stepNext .3s var(--ease-out)}
+[data-dir=back] fieldset:not([hidden]){animation:stepBack .3s var(--ease-out)}
+@keyframes stepNext{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+@keyframes stepBack{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
 /* compare slider demo sweep */
-.compare.demo .after,.compare.demo .bar,.compare.demo .knob{transition:clip-path .9s var(--ease),left .9s var(--ease)}
+.compare.demo .after,.compare.demo .bar,.compare.demo .knob{transition:clip-path .9s var(--ease-io),left .9s var(--ease-io)}
 @media (max-width:900px){.steps::before{display:none}}
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
   .js .hero [data-in],.js .steps li{opacity:1;transform:none}
   .js [data-wipe],.js [data-wipe] img,.js .hero-bg img{clip-path:none;transform:none}
   .js .steps::before{transform:scaleX(1)}
+  .js .tl::after{transform:none}.js .tl .node,.js .tl li .k,.js .tl li h3,.js .tl li p{opacity:1;transform:none}.js .tl .node .d{stroke-dashoffset:0}
 }
 </style>
 <!-- Meta Pixel + GA4 + GTM load here from the client's own accounts. The booked-appointment event fires with a shared event_id so the Conversions API copy (sent server-side) is deduplicated. -->
 </head>
 <body>
 <script>document.documentElement.classList.add('js')</script>
-<div class="ribbon"><b>Test page concept</b> built from the Floors Today brief. Offer wording, phone, ZIP list and photos are placeholders.</div>
 <div class="strip">Free in-home measure &amp; estimate across metro Atlanta. <a href="#book">Book your visit</a></div>
 
 <header class="top">
@@ -276,9 +361,9 @@ fieldset:not([hidden]){animation:stepIn .32s var(--ease)}
       <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#C2410C"/><path d="M16 40h32M16 32h32M16 24h20" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
       Floors Today
     </a>
-    <span class="area"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Serving metro Atlanta</span>
+    <span class="area"><svg class="ico " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.1 7-11.5a7 7 0 1 0-14 0C5 14.9 12 21 12 21z" fill="currentColor" fill-opacity=".14"/><circle cx="12" cy="9.5" r="2.4"/></svg>Serving metro Atlanta</span>
     <a class="call" href="tel:+14045550123" data-phone>
-      <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>
+      <span class="ic"><svg class="ico " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h3l1.6 4.2-2 1.3a10.5 10.5 0 0 0 5.9 5.9l1.3-2 4.2 1.6v3a2 2 0 0 1-2 2A16.5 16.5 0 0 1 4.5 5.5a2 2 0 0 1 2-2z" fill="currentColor" fill-opacity=".14"/></svg></span>
       <span><span data-phone-text>(404) 555-0123</span><small>Call or text us</small></span>
     </a>
     <a class="btn btn-main away" href="#book" data-headcta>Book free estimate</a>
@@ -290,15 +375,18 @@ fieldset:not([hidden]){animation:stepIn .32s var(--ease)}
   <div class="hero-bg"><img src="https://images.unsplash.com/photo-1792630861894-ca28a0ce53e9?w=1800&q=70&auto=format" alt="Bright room with blue walls and new hardwood flooring" width="1800" height="1200" fetchpriority="high"></div>
   <div class="wrap hero-grid">
     <div>
-      <h1 id="h1" data-in style="--d:0">Your home's perfect floor awaits.</h1>
-      <p class="lede" data-in style="--d:1">We bring the showroom to your living room: samples of every floor, a laser-accurate measure and one clear written price. No store trip, no pressure.</p>
-      <ul class="facts" aria-label="Why homeowners book" data-in style="--d:2">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Samples come to you</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Payment options</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Lead-safe for pre-1978 homes</li>
-      </ul>
+      <h1 id="h1" data-in style="--y:22px;--t:150ms">Your home's perfect floor awaits.</h1>
+      <p class="lede" data-in style="--y:12px;--t:260ms">We bring the showroom to your living room: samples of every floor, a laser-accurate measure and one clear written price. No store trip, no pressure.</p>
+      <p class="hero-call" data-in style="--y:0px;--t:360ms">Prefer to talk? <a href="tel:+14045550123" data-phone>Call or text <span data-phone-text>(404) 555-0123</span></a></p>
     </div>
-    <div id="book" class="card" data-form="hero" data-in style="--d:2"></div>
+    <div id="book" class="card" data-form="hero" data-in style="--y:16px;--t:210ms"></div>
+  </div>
+  <div class="hero-foot" data-in style="--y:0px;--t:450ms">
+    <ul class="wrap">
+      <li><svg class="ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="9" width="8" height="11" rx="1.6" fill="currentColor" fill-opacity=".18"/><path d="M7.5 9V5.6a1.6 1.6 0 0 1 2-1.5l6.7 1.8a1.6 1.6 0 0 1 1.1 2l-2.5 9.4"/><path d="M14.6 6.8l4 1.1M13.6 10.6l4 1.1"/></svg><div><b>Samples come to you</b><span>See every floor in your own light</span></div></li>
+      <li><svg class="ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.4" fill="currentColor" fill-opacity=".18"/><path d="M3 10h18M7 14.5h4"/></svg><div><b>Payment options</b><span>Plans that fit your budget</span></div></li>
+      <li><svg class="ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l7 2.6v5.6c0 4.4-3 7.6-7 8.8-4-1.2-7-4.4-7-8.8V6.1z" fill="currentColor" fill-opacity=".18"/><path d="M9 12.2l2.2 2.2 4-4.2"/></svg><div><b>Lead-safe for older homes</b><span>Careful work in pre-1978 houses</span></div></li>
+    </ul>
   </div>
 </section>
 
@@ -307,10 +395,10 @@ fieldset:not([hidden]){animation:stepIn .32s var(--ease)}
     <h2 class="sec-h" id="pr-h">Four floors, all brought to your door.</h2>
     <p class="sec-p">Pick one in the form or decide at the visit. Your consultant brings samples of each, so you see them in your own light.</p>
     <div class="prods">
-      <article class="prod" data-wipe style="--d:0"><img src="https://images.unsplash.com/photo-1792628952730-7bf3b932e241?w=800&q=65&auto=format" alt="" loading="lazy" width="800" height="1066"><div><h3><a href="#book" data-pick="Waterproof LVP">Waterproof LVP</a></h3><p>Kitchens, baths, pets and kids.</p><span class="go" aria-hidden="true">Get a price</span></div></article>
-      <article class="prod" data-wipe style="--d:1"><img src="https://images.unsplash.com/photo-1783137631551-269cb95593da?w=800&q=65&auto=format" alt="" loading="lazy" width="800" height="1066"><div><h3><a href="#book" data-pick="Carpet">Carpet</a></h3><p>Soft and warm for bedrooms.</p><span class="go" aria-hidden="true">Get a price</span></div></article>
-      <article class="prod" data-wipe style="--d:2"><img src="https://images.unsplash.com/photo-1792628951833-643ba027a589?w=800&q=65&auto=format" alt="" loading="lazy" width="800" height="1066"><div><h3><a href="#book" data-pick="Laminate">Laminate</a></h3><p>The wood look on a budget.</p><span class="go" aria-hidden="true">Get a price</span></div></article>
-      <article class="prod" data-wipe style="--d:3"><img src="https://images.unsplash.com/photo-1792630861888-8dd18579d7f8?w=800&q=65&auto=format" alt="" loading="lazy" width="800" height="1066"><div><h3><a href="#book" data-pick="Hardwood">Hardwood</a></h3><p>Classic, and it lasts decades.</p><span class="go" aria-hidden="true">Get a price</span></div></article>
+      <article class="prod" data-wipe style="--t:0ms"><img src="https://images.unsplash.com/photo-1792628952730-7bf3b932e241?w=800&q=65&auto=format" alt="" loading="lazy" width="800" height="1066"><div><h3><a href="#book" data-pick="Waterproof LVP">Waterproof LVP</a></h3><p>Kitchens, baths, pets and kids.</p><span class="go" aria-hidden="true">Get a price</span></div></article>
+      <article class="prod" data-wipe style="--t:90ms"><img src="https://images.unsplash.com/photo-1783137631551-269cb95593da?w=800&q=65&auto=format" alt="" loading="lazy" width="800" height="1066"><div><h3><a href="#book" data-pick="Carpet">Carpet</a></h3><p>Soft and warm for bedrooms.</p><span class="go" aria-hidden="true">Get a price</span></div></article>
+      <article class="prod" data-wipe style="--t:160ms"><img src="https://images.unsplash.com/photo-1792628951833-643ba027a589?w=800&q=65&auto=format" alt="" loading="lazy" width="800" height="1066"><div><h3><a href="#book" data-pick="Laminate">Laminate</a></h3><p>The wood look on a budget.</p><span class="go" aria-hidden="true">Get a price</span></div></article>
+      <article class="prod" data-wipe style="--t:210ms"><img src="https://images.unsplash.com/photo-1792630861888-8dd18579d7f8?w=800&q=65&auto=format" alt="" loading="lazy" width="800" height="1066"><div><h3><a href="#book" data-pick="Hardwood">Hardwood</a></h3><p>Classic, and it lasts decades.</p><span class="go" aria-hidden="true">Get a price</span></div></article>
     </div>
   </div>
 </section>
@@ -321,44 +409,41 @@ fieldset:not([hidden]){animation:stepIn .32s var(--ease)}
     <div>
       <h2 class="sec-h" id="vi-h">What happens at your free visit.</h2>
       <ul class="checks">
-        <li><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2F6B4F" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>We bring the samples</b><span>Hold them up next to your walls, cabinets and furniture.</span></div></li>
-        <li><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2F6B4F" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>We measure every room</b><span>So the estimate matches the job, with no surprises later.</span></div></li>
-        <li><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2F6B4F" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>You get one written price</b><span>Floor and installation together, plus your payment options.</span></div></li>
+        <li><span class="vi"><svg class="ico " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="9" width="8" height="11" rx="1.6" fill="currentColor" fill-opacity=".14"/><path d="M7.5 9V5.6a1.6 1.6 0 0 1 2-1.5l6.7 1.8a1.6 1.6 0 0 1 1.1 2l-2.5 9.4"/><path d="M14.6 6.8l4 1.1M13.6 10.6l4 1.1"/></svg></span><div><b>We bring the samples</b><span>Hold them up next to your walls, cabinets and furniture.</span></div></li>
+        <li><span class="vi"><svg class="ico " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="13" height="11" rx="2.4" fill="currentColor" fill-opacity=".14"/><path d="M16 12.5h5M9.5 10.5v3M6.5 11.5v2M12.5 11.5v2"/></svg></span><div><b>We measure every room</b><span>So the estimate matches the job, with no surprises later.</span></div></li>
+        <li><span class="vi"><svg class="ico " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h9l3.5 3.5v13.5H6z" fill="currentColor" fill-opacity=".14"/><path d="M15 3.5V7h3.5M9 11.5h6M9 15h6M9 18h3.5"/></svg></span><div><b>You get one written price</b><span>Floor and installation together, plus your payment options.</span></div></li>
       </ul>
       <a class="btn btn-main" href="#book" style="margin-top:30px">Book my free visit<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </div>
 </section>
 
-<section class="band" aria-labelledby="ba-h">
-  <div class="wrap ba-grid">
-    <div>
-      <h2 class="sec-h" id="ba-h">Same room. One afternoon.</h2>
-      <p class="sec-p">Drag the slider. Worn carpet out, waterproof plank in, baseboards finished.</p>
+<section class="band ba-dark" aria-labelledby="ba-h">
+  <div class="wrap ba-stack">
+    <h2 class="sec-h" id="ba-h">Same room. One afternoon.</h2>
+    <p class="sec-p">Drag the slider. Worn carpet out, waterproof plank in, baseboards finished.</p>
+    <div class="compare" id="compare">
+      <img src="https://images.unsplash.com/photo-1789352844296-81a113658d69?w=1600&q=65&auto=format" alt="Before: living room with worn beige carpet" loading="lazy" width="1600" height="1067">
+      <img class="after" src="https://images.unsplash.com/photo-1792628951991-9d76f63259ae?w=1600&q=65&auto=format" alt="After: the room with new grey wood-look plank flooring" loading="lazy" width="1600" height="1067">
+      <span class="t l">Before</span><span class="t r">After</span>
+      <span class="bar"></span>
+      <span class="knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#211A15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span>
+      <label class="sr" for="ba-range">Compare before and after</label>
+      <input id="ba-range" type="range" min="0" max="100" value="50">
     </div>
-    <div>
-      <div class="compare" id="compare">
-        <img src="https://images.unsplash.com/photo-1789352844296-81a113658d69?w=1200&q=65&auto=format" alt="Before: living room with worn beige carpet" loading="lazy" width="1200" height="800">
-        <img class="after" src="https://images.unsplash.com/photo-1792628951991-9d76f63259ae?w=1200&q=65&auto=format" alt="After: the room with new grey wood-look plank flooring" loading="lazy" width="1200" height="800">
-        <span class="t l">Before</span><span class="t r">After</span>
-        <span class="bar"></span>
-        <span class="knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#211A15" stroke-width="2.4" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
-        <label class="sr" for="ba-range">Compare before and after</label>
-        <input id="ba-range" type="range" min="0" max="100" value="50">
-      </div>
-      <p class="note">Stock photos for this test. Your real before/after jobs go here.</p>
-    </div>
+    <p class="note">Stock photos for this test. Your real before/after jobs go here.</p>
   </div>
 </section>
 
-<section class="band" style="padding-top:0" aria-labelledby="st-h">
+<section class="band steps-sec" aria-labelledby="st-h">
   <div class="wrap">
     <h2 class="sec-h" id="st-h">New floors in 3 easy steps.</h2>
-    <ol class="steps">
-      <li><h3>Book your free visit</h3><p>Pick a time that suits you. It takes about a minute.</p></li>
-      <li><h3>See samples, get a price</h3><p>We measure, you choose, and you get a written estimate on the spot.</p></li>
-      <li><h3>We install</h3><p>Our crew installs your new floor and leaves the house clean.</p></li>
+    <ol class="tl">
+      <li style="--i:0"><span class="node"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect pathLength="1" class="d" x="3.5" y="5" width="17" height="15.5" rx="2.6"/><path pathLength="1" class="d" d="M8 3v4M16 3v4M3.5 10h17"/><path pathLength="1" class="d" d="M9 14.6l2.1 2.1 4-4"/></svg></span><span class="k">Step 1</span><h3>Book your free visit</h3><p>Pick a time that suits you. It takes about a minute.</p></li>
+      <li style="--i:1"><span class="node"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect pathLength="1" class="d" x="3.5" y="9" width="8" height="11" rx="1.6"/><path pathLength="1" class="d" d="M7.5 9V5.6a1.6 1.6 0 0 1 2-1.5l6.7 1.8a1.6 1.6 0 0 1 1.1 2l-2.5 9.4"/><path pathLength="1" class="d" d="M14.6 6.8l4 1.1M13.6 10.6l4 1.1"/></svg></span><span class="k">Step 2</span><h3>See samples, get a price</h3><p>We measure, you choose, and you get a written estimate on the spot.</p></li>
+      <li style="--i:2"><span class="node"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" class="d" d="M4 10.5L12 4l8 6.5V20H4z"/><path pathLength="1" class="d" d="M4 15.5h16M8 15.5V20M12 15.5V20M16 15.5V20"/></svg></span><span class="k">Step 3</span><h3>We install</h3><p>Our crew installs your new floor and leaves the house clean.</p></li>
     </ol>
+    <div class="tl-cta"><a class="btn btn-main" href="#book">Start with step 1<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
   </div>
 </section>
 
@@ -375,7 +460,7 @@ fieldset:not([hidden]){animation:stepIn .32s var(--ease)}
 
 <footer>
   <div class="wrap">
-    <span>© 2027 Floors Today, LLC · Metro Atlanta</span>
+    <span>© 2027 Floors Today, LLC · Metro Atlanta<br><small style="color:#8A7F75">Concept test page. Offer wording, phone, ZIP list and photos are placeholders.</small></span>
     <nav><a href="#">Privacy policy</a><a href="#">Text messaging terms</a></nav>
   </div>
 </footer>
@@ -402,7 +487,7 @@ fieldset:not([hidden]){animation:stepIn .32s var(--ease)}
         <label class="sw"><input type="radio" name="product" value="Carpet"><span><i style="background-image:url(https://images.unsplash.com/photo-1783137631551-269cb95593da?w=120&h=120&fit=crop&q=60&auto=format)"></i>Carpet</span></label>
         <label class="sw"><input type="radio" name="product" value="Laminate"><span><i style="background-image:url(https://images.unsplash.com/photo-1792628951833-643ba027a589?w=240&q=60&auto=format)"></i>Laminate</span></label>
         <label class="sw"><input type="radio" name="product" value="Hardwood"><span><i style="background-image:url(https://images.unsplash.com/photo-1792630861888-8dd18579d7f8?w=240&q=60&auto=format)"></i>Hardwood</span></label>
-        <label class="sw wide"><input type="radio" name="product" value="Not sure yet"><span><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5C524A" stroke-width="2.2" aria-hidden="true"><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.5"/></svg></i>Not sure yet, show me options</span></label>
+        <label class="sw wide"><input type="radio" name="product" value="Not sure yet"><span><i><svg class="ico " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".14" stroke="none"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4M12 16.6v.2"/></svg></i>Not sure yet, show me options</span></label>
       </div>
       <p class="err" data-err="product"></p>
       <label class="lbl" for="zip">Project ZIP code</label>
@@ -553,11 +638,11 @@ fieldset:not([hidden]){animation:stepIn .32s var(--ease)}
       if (!ok) { var first = f.querySelector('[aria-invalid=true]') || f.querySelector('.err:not(:empty)'); if (first && first.focus) first.focus(); }
       return ok;
     }
-    back.addEventListener('click', function(){ step--; f.querySelector('.err-sum').textContent=''; show(); });
+    back.addEventListener('click', function(){ box.dataset.dir='back'; step--; f.querySelector('.err-sum').textContent=''; show(); });
     f.addEventListener('submit', function(ev){
       ev.preventDefault();
       if (!check()) return;
-      if (step < max) { step++; show(); var first = steps[step-1].querySelector('input,select'); if (first) first.focus(); return; }
+      if (step < max) { box.dataset.dir='next'; step++; show(); var first = steps[step-1].querySelector('input,select'); if (first) first.focus(); return; }
       f.elements.page_url.value = location.href;
       keep.forEach(function(k){ f.elements[k].value = attr(k); });
       f.elements.timestamp.value = new Date().toISOString();
@@ -609,7 +694,7 @@ fieldset:not([hidden]){animation:stepIn .32s var(--ease)}
       });
     }, { threshold: .15 });
     document.querySelectorAll('[data-wipe]').forEach(function(el){ var par = el.parentElement; (par.__wipe = par.__wipe || []).push(el); });
-    document.querySelectorAll('.prods, .visit-grid, .steps').forEach(function(el){ io.observe(el); });
+    document.querySelectorAll('.prods, .visit-grid, .tl').forEach(function(el){ io.observe(el); });
     io.observe(cmp);
   } else {
     document.querySelectorAll('[data-wipe], .steps').forEach(function(el){ el.classList.add('seen'); });
