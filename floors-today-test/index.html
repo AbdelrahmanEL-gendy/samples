@@ -14,7 +14,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23C2410C'/%3E%3Cpath d='M16 40h32M16 32h32M16 24h20' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 :root{
-  --white:#fff; --stone:#F3EEE8; --ink:#211A15; --walnut:#3A2A20; --mute:#5C524A; --line:#E4DBD1;
+  --white:#fff; --stone:#F6F6F4; --ink:#1F1B18; --walnut:#3A2A20; --mute:#57524D; --line:#E8E6E3;
   --cta:#C2410C; --cta-d:#9A330A; --green:#2F6B4F;
   --r-lg:26px; --r-md:18px; --r-sm:12px;
   --h:'Familjen Grotesk',system-ui,sans-serif; --b:'Atkinson Hyperlegible',system-ui,sans-serif;
@@ -73,7 +73,7 @@ p{margin:0;text-wrap:pretty}
 fieldset{border:0;margin:0;padding:0;min-width:0}
 legend{font:600 18px var(--h);margin-bottom:10px;padding:0}
 .lbl{display:block;font-weight:700;font-size:15px;margin:14px 0 6px}
-.in{width:100%;font:400 17px var(--b);color:var(--ink);background:#FBF9F7;border:1.5px solid #CFC3B6;border-radius:var(--r-sm);padding:12px 14px;min-height:50px}
+.in{width:100%;font:400 17px var(--b);color:var(--ink);background:#FAFAF9;border:1.5px solid #D7D4D0;border-radius:var(--r-sm);padding:12px 14px;min-height:50px}
 .in:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(194,65,12,.22)}
 .in[aria-invalid=true]{border-color:#B42318}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -81,9 +81,9 @@ legend{font:600 18px var(--h);margin-bottom:10px;padding:0}
 .swatches{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .sw{position:relative}
 .sw input{position:absolute;opacity:0;inset:0;cursor:pointer;z-index:1}
-.sw span{display:flex;align-items:center;gap:12px;border:1.5px solid #CFC3B6;border-radius:var(--r-sm);padding:7px 10px 7px 7px;min-height:54px;font-weight:700;font-size:15px;line-height:1.2;background:#fff;transition:border-color .15s ease,background .15s ease,box-shadow .15s ease}
+.sw span{display:flex;align-items:center;gap:12px;border:1.5px solid #D7D4D0;border-radius:var(--r-sm);padding:7px 10px 7px 7px;min-height:54px;font-weight:700;font-size:15px;line-height:1.2;background:#fff;transition:border-color .15s ease,background .15s ease,box-shadow .15s ease}
 .sw i{flex:none;width:40px;height:40px;border-radius:9px;background-size:auto 260%;background-position:center 96%}
-.sw input:checked+span{border-color:var(--cta);background:#FFF4EC;box-shadow:inset 0 0 0 1px var(--cta)}
+.sw input:checked+span{border-color:var(--cta);background:#FFF5EF;box-shadow:inset 0 0 0 1px var(--cta)}
 .sw input:focus-visible+span{outline:3px solid var(--cta);outline-offset:2px}
 .sw.wide{grid-column:1/-1}
 .sw.wide i{background:var(--stone);display:grid;place-items:center}
@@ -103,7 +103,7 @@ legend{font:600 18px var(--h);margin-bottom:10px;padding:0}
 .btns .btn-main{flex:1}
 .btn-main:hover{background:var(--cta-d)}
 .btn-main[disabled]{opacity:.6;cursor:progress}
-.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid #CFC3B6}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid #D7D4D0}
 .btn-ghost:hover{border-color:var(--ink)}
 .fine{margin-top:10px;font-size:13px;color:var(--mute);text-align:center}
 .done{text-align:center;padding:6px 0}
@@ -222,6 +222,25 @@ footer nav{display:flex;gap:18px}
 
 .hero-grid>*,.final-grid>*,.visit-grid>*{min-width:0}
 @media (max-width:400px){.zipnote{white-space:normal}.btns .btn{padding-left:14px;padding-right:14px}.card{padding:18px 14px}}
+
+@media (max-width:600px){.strip-l{display:none}}
+/* nav v2: one tidy right group, CTA always there */
+.top .wrap{height:76px;gap:24px}
+.nav-r{display:flex;align-items:center;gap:20px}
+.area{display:inline-flex;align-items:center;gap:8px;font-size:15px;color:var(--mute)}
+.area::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(47,107,79,.15)}
+.sep{width:1px;height:28px;background:var(--line)}
+.call{display:flex;flex-direction:column;align-items:flex-start;gap:0;text-decoration:none;font:700 18px/1.15 var(--h);min-height:44px;justify-content:center}
+.call .call-l{font:400 12.5px var(--b);color:var(--mute)}
+.call:hover [data-phone-text]{color:var(--cta)}
+.top .nav-cta{min-height:46px;padding:10px 22px;font-size:16px}
+@media (max-width:1040px){.area,.sep{display:none}}
+@media (max-width:600px){
+  .top .wrap{height:64px}
+  .nav-cta{display:none}
+  .call{align-items:flex-end;font-size:16px}
+  .call .call-l{font-size:12px}
+}
 /* hero v4: no pills; a quiet call line and an info bar along the hero's bottom edge */
 .hero-call{margin-top:26px;font-size:16px;color:#E6DCD2}
 .hero-call a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1.5px solid rgba(255,255,255,.45);padding-bottom:1px;transition:border-color .2s ease}
@@ -373,7 +392,7 @@ footer nav{display:flex;gap:18px}
 </head>
 <body>
 <script>document.documentElement.classList.add('js')</script>
-<div class="strip">Free in-home measure &amp; estimate across metro Atlanta. <a href="#book">Book your visit</a></div>
+<div class="strip">Free in-home measure &amp; estimate<span class="strip-l"> across metro Atlanta</span>. <a href="#book">Book your visit</a></div>
 
 <header class="top">
   <div class="wrap">
@@ -381,12 +400,12 @@ footer nav{display:flex;gap:18px}
       <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#C2410C"/><path d="M16 40h32M16 32h32M16 24h20" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
       Floors Today
     </a>
-    <span class="area"><svg class="ico " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.1 7-11.5a7 7 0 1 0-14 0C5 14.9 12 21 12 21z" fill="currentColor" fill-opacity=".14"/><circle cx="12" cy="9.5" r="2.4"/></svg>Serving metro Atlanta</span>
-    <a class="call" href="tel:+14045550123" data-phone>
-      <span class="ic"><svg class="ico " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h3l1.6 4.2-2 1.3a10.5 10.5 0 0 0 5.9 5.9l1.3-2 4.2 1.6v3a2 2 0 0 1-2 2A16.5 16.5 0 0 1 4.5 5.5a2 2 0 0 1 2-2z" fill="currentColor" fill-opacity=".14"/></svg></span>
-      <span><span data-phone-text>(404) 555-0123</span><small>Call or text us</small></span>
-    </a>
-    <a class="btn btn-main away" href="#book" data-headcta>Book free estimate</a>
+    <div class="nav-r">
+      <span class="area">Metro Atlanta</span>
+      <span class="sep" aria-hidden="true"></span>
+      <a class="call" href="tel:+14045550123" data-phone><span class="call-l">Call or text</span><span data-phone-text>(404) 555-0123</span></a>
+      <a class="btn btn-main nav-cta" href="#book">Book free estimate</a>
+    </div>
   </div>
 </header>
 
@@ -574,8 +593,6 @@ footer nav{display:flex;gap:18px}
   }
 
   // header CTA appears once the hero form scrolls away
-  var headCta = document.querySelector('[data-headcta]'), heroCard = document.getElementById('book');
-  if ('IntersectionObserver' in window) new IntersectionObserver(function(e){ headCta.classList.toggle('away', e[0].isIntersecting); }).observe(heroCard);
 
   var tpl = document.getElementById('form-tpl');
   document.querySelectorAll('[data-form]').forEach(function(host, idx){
