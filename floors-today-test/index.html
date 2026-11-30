@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free In-Home Floor Estimate in Metro Atlanta | Floors Today</title>
+<meta name="description" content="Book a free in-home measure and estimate. Floors Today brings waterproof LVP, carpet, laminate and hardwood samples to your home in metro Atlanta.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1787539386490-85a97302af03?w=1400&q=70&auto=format" fetchpriority="high">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23C2410C'/%3E%3Cpath d='M16 40h32M16 32h32M16 24h20' stroke='%23FAF6F0' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#FAF6F0; --sand:#F1E8DC; --oak:#E6D3BA; --ink:#24201C; --mute:#5E554C;
+  --cta:#C2410C; --cta-d:#9A330A; --green:#2F6B4F; --line:#E3D7C7; --white:#fff;
+  --r-lg:28px; --r-md:18px; --r-sm:12px;
+  --h:'Familjen Grotesk',system-ui,sans-serif; --b:'Atkinson Hyperlegible',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--b);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--h);line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--cta);outline-offset:3px;border-radius:6px}
+
+/* concept ribbon */
+.ribbon{background:var(--ink);color:#F3EADF;font-size:14px;text-align:center;padding:8px 16px}
+.ribbon b{color:#fff}
+
+/* header: no menu (ad landing page) */
+.top{position:sticky;top:0;z-index:30;background:rgba(250,246,240,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 20px var(--h);letter-spacing:-.01em}
+.logo svg{width:38px;height:38px}
+.call{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 17px var(--h);padding:10px 16px;border-radius:999px;border:1.5px solid var(--ink);min-height:44px}
+.call:hover{background:var(--ink);color:var(--paper)}
+.call small{font:400 13px var(--b);color:var(--mute)}
+.call:hover small{color:#d9cfc3}
+
+/* hero */
+.hero{padding:28px 0 56px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;grid-template-areas:'copy form' 'more form';gap:0 40px;align-items:start}
+.h-copy{grid-area:copy}.h-more{grid-area:more}#book{grid-area:form}
+.h-more .hero-photo{margin-top:28px}
+.hero-photo{position:relative;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:4/3.2;background:var(--oak)}
+.hero-photo img{width:100%;height:100%;object-fit:cover}
+.hero-tag{position:absolute;left:16px;bottom:16px;background:var(--paper);border-radius:999px;padding:8px 14px;font:600 14px var(--h);display:flex;gap:8px;align-items:center}
+.hero-tag i{width:8px;height:8px;border-radius:50%;background:var(--green)}
+.eyebrow{font:600 15px var(--h);color:var(--cta);margin-bottom:14px}
+.hero h1{font-size:clamp(38px,4.6vw,60px);max-width:19ch}
+.hero .lede{margin-top:16px;font-size:19px;color:var(--mute);max-width:46ch}
+.offer{margin-top:22px;display:flex;gap:16px;align-items:center;background:var(--white);border:1px solid var(--line);border-radius:var(--r-md);padding:16px 18px;max-width:520px}
+.offer-badge{flex:none;width:64px;height:64px;border-radius:50%;background:var(--cta);color:#fff;display:grid;place-items:center;font:700 15px/1 var(--h);text-align:center}
+.offer b{font-family:var(--h);font-size:19px;display:block}
+.offer span{color:var(--mute);font-size:15px}
+.badges{margin-top:24px;display:grid;grid-template-columns:repeat(2,1fr);gap:10px 18px;max-width:560px;padding:0;list-style:none}
+.badges li{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;line-height:1.4}
+.badges svg{flex:none;width:22px;height:22px;margin-top:1px}
+
+/* form card */
+.hero .card{position:sticky;top:88px}
+.card{background:var(--white);border-radius:var(--r-lg);box-shadow:0 1px 0 var(--line),0 24px 60px -30px rgba(60,40,20,.35);padding:28px;border:1px solid var(--line)}
+.card h2{font-size:26px}
+.card .sub{color:var(--mute);font-size:15.5px;margin-top:6px}
+.prog{display:flex;gap:6px;margin:20px 0 4px}
+.prog span{flex:1;height:6px;border-radius:99px;background:var(--sand);transition:background .25s ease-out}
+.prog span.on{background:var(--cta)}
+.stepnum{font-size:14px;color:var(--mute);margin-bottom:16px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{font:600 18px var(--h);margin-bottom:12px;padding:0}
+.lbl{display:block;font-weight:700;font-size:15px;margin:14px 0 6px}
+.in{width:100%;font:400 17px var(--b);color:var(--ink);background:var(--paper);border:1.5px solid #CDBFAE;border-radius:var(--r-sm);padding:13px 14px;min-height:50px}
+.in:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(194,65,12,.25)}
+.in[aria-invalid=true]{border-color:#B42318}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.chip span{display:flex;align-items:center;gap:10px;border:1.5px solid #CDBFAE;border-radius:var(--r-sm);padding:12px 14px;min-height:52px;font-weight:700;font-size:15.5px;background:var(--paper);transition:border-color .15s ease,background .15s ease}
+.chip span i{width:18px;height:18px;border-radius:50%;border:2px solid #A99886;flex:none}
+.chip input:checked+span{border-color:var(--cta);background:#FFF2EA}
+.chip input:checked+span i{border:6px solid var(--cta)}
+.chip input:focus-visible+span{outline:3px solid var(--cta);outline-offset:2px}
+.err{color:#B42318;font-size:14.5px;margin-top:6px;min-height:0}
+.err:empty{display:none}
+.notice{margin-top:14px;border-radius:var(--r-sm);padding:14px 16px;background:var(--sand);font-size:15.5px}
+.notice b{font-family:var(--h)}
+.consent{display:flex;gap:12px;align-items:flex-start;margin-top:16px;font-size:13.5px;line-height:1.45;color:var(--mute)}
+.consent input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--cta)}
+.btns{display:flex;gap:10px;margin-top:20px}
+.btn{appearance:none;border:0;cursor:pointer;font:700 18px var(--h);border-radius:999px;padding:15px 22px;min-height:54px;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;transition:background .15s ease,transform .1s ease}
+.btn:active{transform:scale(.98)}
+.btn-main{background:var(--cta);color:#fff;flex:1}
+.btn-main:hover{background:var(--cta-d)}
+.btn-main[disabled]{opacity:.6;cursor:progress}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid #CDBFAE}
+.btn-ghost:hover{border-color:var(--ink)}
+.fine{margin-top:12px;font-size:13.5px;color:var(--mute);text-align:center}
+.done{text-align:center;padding:12px 0}
+.done .tick{width:64px;height:64px;border-radius:50%;background:#E5F1EA;display:grid;place-items:center;margin:0 auto 14px}
+.done h3{font-size:26px}
+.done p{color:var(--mute);margin-top:8px}
+
+/* test-mode payload */
+.payload{white-space:pre-wrap;word-break:break-word;margin-top:16px;text-align:left;background:#1E1A17;color:#EDE3D6;border-radius:var(--r-md);padding:14px 16px;font:13px/1.5 ui-monospace,Menlo,monospace;overflow:auto;max-height:280px}
+.payload b{color:#F6A06A;font-family:var(--b);font-size:13px;display:block;margin-bottom:6px}
+
+/* sections */
+section{padding:72px 0}
+.sec-h{max-width:20ch;font-size:clamp(30px,3.6vw,44px)}
+.sec-p{color:var(--mute);margin-top:12px;max-width:56ch;font-size:18px}
+
+/* before/after */
+.ba{background:var(--sand)}
+.ba-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:center}
+.compare{position:relative;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:3/2;background:var(--oak);--pos:50%;user-select:none}
+.compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.compare .after{clip-path:inset(0 0 0 var(--pos))}
+.compare .bar{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;background:#fff;transform:translateX(-1.5px);pointer-events:none}
+.compare .knob{position:absolute;top:50%;left:var(--pos);width:48px;height:48px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25);pointer-events:none}
+.compare input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.compare .t{position:absolute;top:14px;background:rgba(36,32,28,.78);color:#fff;font:600 13px var(--h);padding:6px 12px;border-radius:99px}
+.compare .t.l{left:14px}.compare .t.r{right:14px}
+.note{font-size:13.5px;color:var(--mute);margin-top:10px}
+
+/* products */
+.prods{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px}
+.prod{position:relative;background:var(--white);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;transition:transform .2s ease-out,box-shadow .2s ease-out}
+.prod:hover{transform:translateY(-3px);box-shadow:0 18px 40px -24px rgba(60,40,20,.45)}
+.prod img{aspect-ratio:4/3;object-fit:cover;width:100%;height:auto}
+.prod div{padding:14px 16px 18px}
+.prod h3{font-size:19px}
+.prod p{font-size:15px;color:var(--mute);margin-top:4px}
+.prod a{text-decoration:none}
+.prod a::after{content:"";position:absolute;inset:0}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px;padding:0;list-style:none;counter-reset:s}
+.steps li{background:var(--white);border:1px solid var(--line);border-radius:var(--r-md);padding:24px;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--paper);font:700 19px var(--h);margin-bottom:16px}
+.steps h3{font-size:21px}
+.steps p{color:var(--mute);margin-top:6px;font-size:16px}
+
+/* second form */
+.final{background:var(--ink);color:var(--paper)}
+.final-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.final .sec-p{color:#D6CBBE}
+.final .card{color:var(--ink)}
+.final ul{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.final li{display:flex;gap:10px;align-items:center}
+
+footer{padding:28px 0 110px;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
+footer nav{display:flex;gap:18px}
+
+/* sticky mobile bar */
+.mbar{display:none}
+@media (max-width:980px){
+  .hero-grid{grid-template-columns:1fr;grid-template-areas:'copy' 'form' 'more';gap:28px}
+  .hero .card{position:static}
+  .ba-grid,.final-grid{grid-template-columns:1fr}
+  .prods{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:1fr}
+  .hero-photo{aspect-ratio:16/10}
+}
+@media (max-width:640px){
+  body{font-size:16.5px}
+  .call small{display:none}
+  .logo{font-size:18px;gap:8px}.logo svg{width:32px;height:32px}
+  .call{font-size:15px;gap:6px}
+  .ribbon .long{display:none}
+  .call{padding:10px 14px}
+  .hero{padding:18px 0 40px}
+  .card{padding:22px 18px}
+  .badges{grid-template-columns:1fr}
+  .row2,.chips{grid-template-columns:1fr}
+  section{padding:52px 0}
+  .prods{grid-template-columns:1fr 1fr;gap:12px}
+  .prod div{padding:12px}
+  .prod h3{font-size:17px}
+  .prod p{display:none}
+  .mbar{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line)}
+  .mbar .btn{min-height:50px;font-size:17px;padding:12px}
+  footer{padding-bottom:120px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<!-- Meta Pixel + GA4 + GTM load here from the client's own accounts. The booked-appointment event fires with a shared event_id so the Conversions API copy (sent server-side) is deduplicated. -->
+</head>
+<body>
+<div class="ribbon"><b>Test page concept</b> for Floors Today<span class="long">, built from the job brief</span>. Offer wording, phone and ZIP list are placeholders.</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Floors Today home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#C2410C"/><path d="M16 40h32M16 32h32M16 24h20" stroke="#FAF6F0" stroke-width="5" stroke-linecap="round"/></svg>
+      Floors Today
+    </a>
+    <a class="call" href="tel:+14045550123" data-phone>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+      <span data-phone-text>(404) 555-0123</span><small>Call or text</small>
+    </a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="h-copy">
+      <p class="eyebrow">Shop-at-home flooring · Metro Atlanta</p>
+      <h1>Your home's perfect floor awaits.</h1>
+      <p class="lede">We bring the samples to your living room, measure every room, and hand you a clear written estimate. No showroom trip, no pressure.</p>
+
+      <div class="offer">
+        <div class="offer-badge">FREE</div>
+        <div><b>Free in-home measure &amp; estimate</b><span>Booked online in about a minute. Offer wording from your team goes here.</span></div>
+      </div>
+    </div>
+    <div class="h-more">
+      <ul class="badges" aria-label="Why homeowners book with us">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#2F6B4F" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Samples come to you, see them in your own light</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#2F6B4F" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Waterproof LVP, carpet, laminate &amp; hardwood</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#2F6B4F" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Payment options for every budget</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#2F6B4F" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Lead-safe guidance for homes built before 1978</li>
+      </ul>
+
+      <div class="hero-photo">
+        <img src="https://images.unsplash.com/photo-1787539386490-85a97302af03?w=1400&q=70&auto=format" alt="Sunlit room with new light oak plank flooring" width="1400" height="1120" fetchpriority="high">
+        <span class="hero-tag"><i></i>Now booking estimates for early 2027</span>
+      </div>
+    </div>
+
+    <div id="book">
+      <div class="card" data-form="hero"></div>
+    </div>
+  </div>
+</section>
+
+<section class="ba" aria-labelledby="ba-h">
+  <div class="wrap ba-grid">
+    <div>
+      <h2 class="sec-h" id="ba-h">Same room. One afternoon.</h2>
+      <p class="sec-p">Drag the slider to see what new flooring does to a tired room. Worn carpet out, waterproof plank in, baseboards finished.</p>
+      <a class="btn btn-main" href="#book" style="margin-top:24px;max-width:340px">Book my free estimate</a>
+    </div>
+    <div>
+      <div class="compare" id="compare">
+        <img src="https://images.unsplash.com/photo-1789352844296-81a113658d69?w=1200&q=65&auto=format" alt="Before: living room with worn beige carpet" loading="lazy" width="1200" height="800">
+        <img class="after" src="https://images.unsplash.com/photo-1792628951991-9d76f63259ae?w=1200&q=65&auto=format" alt="After: the room with new grey wood-look plank flooring" loading="lazy" width="1200" height="800">
+        <span class="t l">Before</span><span class="t r">After</span>
+        <span class="bar"></span>
+        <span class="knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#24201C" stroke-width="2.4" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+        <label class="sr" for="ba-range">Compare before and after</label>
+        <input id="ba-range" type="range" min="0" max="100" value="50">
+      </div>
+      <p class="note">Stock photos for this test. Your real before/after jobs go here.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="pr-h">
+  <div class="wrap">
+    <h2 class="sec-h" id="pr-h">Four floors, all brought to your door.</h2>
+    <p class="sec-p">Pick one in the form or tell us at the visit. Your consultant brings samples of each.</p>
+    <div class="prods">
+      <article class="prod"><img src="https://images.unsplash.com/photo-1792628952730-7bf3b932e241?w=700&q=65&auto=format" alt="Room with waterproof luxury vinyl plank" loading="lazy" width="700" height="525"><div><h3><a href="#book" data-pick="Waterproof LVP">Waterproof LVP</a></h3><p>Kitchens, baths, pets and kids.</p></div></article>
+      <article class="prod"><img src="https://images.unsplash.com/photo-1783137631551-269cb95593da?w=700&q=65&auto=format" alt="Close-up of soft textured carpet" loading="lazy" width="700" height="525"><div><h3><a href="#book" data-pick="Carpet">Carpet</a></h3><p>Soft and warm for bedrooms.</p></div></article>
+      <article class="prod"><img src="https://images.unsplash.com/photo-1792628951833-643ba027a589?w=700&q=65&auto=format" alt="Hallway with grey laminate flooring" loading="lazy" width="700" height="525"><div><h3><a href="#book" data-pick="Laminate">Laminate</a></h3><p>The wood look on a budget.</p></div></article>
+      <article class="prod"><img src="https://images.unsplash.com/photo-1792630861888-8dd18579d7f8?w=700&q=65&auto=format" alt="Room with polished hardwood floors" loading="lazy" width="700" height="525"><div><h3><a href="#book" data-pick="Hardwood">Hardwood</a></h3><p>Classic, and it lasts decades.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0" aria-labelledby="st-h">
+  <div class="wrap">
+    <h2 class="sec-h" id="st-h">New floors in 3 easy steps.</h2>
+    <ol class="steps">
+      <li><h3>Book your free visit</h3><p>Pick a time that suits you. It takes about a minute.</p></li>
+      <li><h3>We measure &amp; bring samples</h3><p>See every option in your own rooms, then get a written estimate on the spot.</p></li>
+      <li><h3>We install</h3><p>Our crew installs your new floor and leaves the house clean.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="final" aria-labelledby="fi-h">
+  <div class="wrap final-grid">
+    <div>
+      <h2 class="sec-h" id="fi-h">Ready to see your new floor?</h2>
+      <p class="sec-p">Book the free in-home measure and estimate. We will call or text to confirm a time.</p>
+      <ul>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9FD1B4" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Free, with no obligation to buy</li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9FD1B4" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Samples of all four floors at the visit</li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9FD1B4" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Payment options available</li>
+      </ul>
+    </div>
+    <div class="card" data-form="footer"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2027 Floors Today, LLC · Metro Atlanta</span>
+    <nav><a href="#">Privacy policy</a><a href="#">Text messaging terms</a></nav>
+  </div>
+</footer>
+
+<div class="mbar" role="region" aria-label="Quick actions">
+  <a class="btn btn-ghost" href="tel:+14045550123" data-phone>Call</a>
+  <a class="btn btn-main" href="#book">Book free estimate</a>
+</div>
+
+<template id="form-tpl">
+  <form novalidate>
+    <h2>Book your free in-home estimate</h2>
+    <p class="sub">3 quick steps. We confirm by call or text.</p>
+    <div class="prog" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
+    <p class="stepnum" aria-live="polite">Step 1 of 3</p>
+
+    <fieldset data-step="1">
+      <legend>Where's the project?</legend>
+      <label class="lbl" for="zip">ZIP code</label>
+      <input class="in" id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="30305">
+      <p class="err" data-err="zip"></p>
+      <div class="notice" data-out hidden><b>Sorry, we're not in your area yet.</b> We currently serve metro Atlanta. Leave your email on the next step and we'll tell you when we reach you.</div>
+      <p class="lbl" id="prod-l">Which floor are you thinking about?</p>
+      <div class="chips" role="radiogroup" aria-labelledby="prod-l">
+        <label class="chip"><input type="radio" name="product" value="Waterproof LVP"><span><i></i>Waterproof LVP</span></label>
+        <label class="chip"><input type="radio" name="product" value="Carpet"><span><i></i>Carpet</span></label>
+        <label class="chip"><input type="radio" name="product" value="Laminate"><span><i></i>Laminate</span></label>
+        <label class="chip"><input type="radio" name="product" value="Hardwood"><span><i></i>Hardwood</span></label>
+        <label class="chip" style="grid-column:1/-1"><input type="radio" name="product" value="Not sure yet"><span><i></i>Not sure yet, show me options</span></label>
+      </div>
+      <p class="err" data-err="product"></p>
+    </fieldset>
+
+    <fieldset data-step="2" hidden>
+      <legend>About your home</legend>
+      <div class="row2">
+        <div><label class="lbl" for="rooms">Rough room count</label>
+          <select class="in" id="rooms" name="rooms"><option value="">Choose</option><option>1 room</option><option>2 to 3 rooms</option><option>4 to 6 rooms</option><option>Whole home</option></select>
+          <p class="err" data-err="rooms"></p></div>
+        <div><label class="lbl" for="built">Year home was built</label>
+          <input class="in" id="built" name="year_built" inputmode="numeric" maxlength="4" placeholder="1995">
+          <p class="err" data-err="year_built"></p></div>
+      </div>
+      <div class="notice" data-lead hidden><b>Built before 1978?</b> We follow lead-safe practices for older homes and will talk you through it at the visit.</div>
+    </fieldset>
+
+    <fieldset data-step="3" hidden>
+      <legend>Where should we send your appointment?</legend>
+      <div class="row2">
+        <div><label class="lbl" for="name">Full name</label><input class="in" id="name" name="name" autocomplete="name"><p class="err" data-err="name"></p></div>
+        <div><label class="lbl" for="mobile">Mobile phone</label><input class="in" id="mobile" name="mobile" type="tel" autocomplete="tel" inputmode="tel" placeholder="(404) 000-0000"><p class="err" data-err="mobile"></p></div>
+      </div>
+      <label class="lbl" for="email">Email</label><input class="in" id="email" name="email" type="email" autocomplete="email"><p class="err" data-err="email"></p>
+      <label class="lbl" for="street">Street address</label><input class="in" id="street" name="street" autocomplete="street-address"><p class="err" data-err="street"></p>
+      <label class="consent"><input type="checkbox" name="consent" value="yes"><span data-consent-text>By checking this box I agree that Floors Today may call or text me at the number above about my estimate, including by automated means. Consent is not a condition of purchase. Msg &amp; data rates may apply. Reply STOP to opt out. [Your exact wording replaces this.]</span></label>
+      <p class="err" data-err="consent"></p>
+    </fieldset>
+
+    <input type="hidden" name="page_url"><input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="fbclid"><input type="hidden" name="timestamp"><input type="hidden" name="consent_version" value="2027-01-v1"><input type="hidden" name="event_id">
+
+    <div class="btns">
+      <button class="btn btn-ghost" type="button" data-back hidden>Back</button>
+      <button class="btn btn-main" type="submit">Next</button>
+    </div>
+    <p class="fine">Free, no obligation. We never sell your details.</p>
+  </form>
+</template>
+
+<script>
+(function(){
+  // Test webhook. On the real build this is your Zapier catch hook (or a small worker in front of it that adds IP + server time).
+  var WEBHOOK_URL = '';
+  // Service-area ZIPs. Your list replaces this sample.
+  var SERVED = /^30(0[0-9]|1[0-9]|2[0-9]|3[0-9])\d$/;
+
+  // keep attribution across pages for this visit
+  var q = new URLSearchParams(location.search), keep = ['utm_source','utm_medium','utm_campaign','fbclid'];
+  keep.forEach(function(k){ if(q.get(k)) try{ sessionStorage.setItem('ft_'+k, q.get(k)); }catch(e){} });
+  function attr(k){ try{ return q.get(k) || sessionStorage.getItem('ft_'+k) || ''; }catch(e){ return q.get(k) || ''; } }
+
+  // call-tracking swap by source (numbers come from your call-tracking provider)
+  var NUMBERS = { facebook:'(404) 555-0144', instagram:'(404) 555-0144', mail:'(404) 555-0177' };
+  var src = (attr('utm_source')||'').toLowerCase();
+  if (NUMBERS[src]) {
+    var n = NUMBERS[src], tel = '+1' + n.replace(/\D/g,'');
+    document.querySelectorAll('[data-phone]').forEach(function(a){ a.href = 'tel:'+tel; });
+    document.querySelectorAll('[data-phone-text]').forEach(function(s){ s.textContent = n; });
+  }
+
+  var tpl = document.getElementById('form-tpl');
+  document.querySelectorAll('[data-form]').forEach(function(host, idx){
+    host.appendChild(tpl.content.cloneNode(true));
+    // unique ids per form instance
+    host.querySelectorAll('[id]').forEach(function(el){ el.id = el.id + '-' + idx; });
+    host.querySelectorAll('label[for]').forEach(function(l){ l.htmlFor = l.htmlFor + '-' + idx; });
+    host.querySelectorAll('[aria-labelledby]').forEach(function(l){ l.setAttribute('aria-labelledby', l.getAttribute('aria-labelledby') + '-' + idx); });
+    if (idx === 1) host.querySelector('h2').textContent = 'Book your free estimate';
+    initForm(host.querySelector('form'), host);
+  });
+
+  document.querySelectorAll('[data-pick]').forEach(function(a){
+    a.addEventListener('click', function(){
+      var r = document.querySelector('[data-form="hero"] input[name=product][value="'+a.dataset.pick+'"]');
+      if (r) r.checked = true;
+    });
+  });
+
+  function initForm(f, host){
+    var step = 1, max = 3, out = false;
+    var steps = f.querySelectorAll('[data-step]'), bars = f.querySelectorAll('.prog span');
+    var label = f.querySelector('.stepnum'), next = f.querySelector('[type=submit]'), back = f.querySelector('[data-back]');
+    function val(n){ var el = f.elements[n]; return el ? (el.type==='checkbox' ? (el.checked?'yes':'') : (el.value||'').trim()) : ''; }
+    function setErr(n, msg){
+      var e = f.querySelector('[data-err="'+n+'"]'); if (e) e.textContent = msg || '';
+      var el = f.elements[n]; if (el && el.setAttribute && !el.length) el.setAttribute('aria-invalid', msg ? 'true':'false');
+    }
+    function show(){
+      steps.forEach(function(s){ s.hidden = (+s.dataset.step !== step); });
+      bars.forEach(function(b,i){ b.classList.toggle('on', i < step); });
+      label.textContent = 'Step ' + step + ' of ' + max;
+      back.hidden = step === 1;
+      next.textContent = step === max ? 'Book my free estimate' : 'Next';
+    }
+    f.elements.zip.addEventListener('input', function(){
+      var z = this.value.replace(/\D/g,'').slice(0,5); this.value = z;
+      var box = f.querySelector('[data-out]');
+      out = z.length === 5 && !SERVED.test(z); box.hidden = !out;
+    });
+    f.elements.year_built.addEventListener('input', function(){
+      var y = +this.value.replace(/\D/g,''); this.value = this.value.replace(/\D/g,'').slice(0,4);
+      f.querySelector('[data-lead]').hidden = !(y > 1800 && y < 1978);
+    });
+    function check(){
+      var ok = true;
+      function need(n, cond, msg){ if (!cond) { setErr(n, msg); ok = false; } else setErr(n, ''); }
+      if (step === 1) {
+        need('zip', /^\d{5}$/.test(val('zip')), 'Enter your 5-digit ZIP code.');
+        need('product', !!val('product'), 'Pick a floor, or choose "Not sure yet".');
+      }
+      if (step === 2) {
+        need('rooms', !!val('rooms'), 'Choose roughly how many rooms.');
+        var y = +val('year_built'); need('year_built', y >= 1800 && y <= 2027, 'Enter the year your home was built, like 1995.');
+      }
+      if (step === 3) {
+        need('name', val('name').length > 1, 'Enter your full name.');
+        need('mobile', val('mobile').replace(/\D/g,'').length >= 10, 'Enter a 10-digit mobile number so we can confirm by text.');
+        need('email', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email')), 'Enter an email like name@example.com.');
+        need('street', val('street').length > 3, 'Enter the street address for the visit.');
+        need('consent', val('consent') === 'yes', 'Please check the box so we can call or text you about your estimate.');
+      }
+      if (!ok) { var first = f.querySelector('[aria-invalid=true]') || f.querySelector('.err:not(:empty)'); if (first && first.focus) first.focus(); }
+      return ok;
+    }
+    back.addEventListener('click', function(){ step--; show(); });
+    f.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      if (!check()) return;
+      if (step < max) { step++; show(); var first = steps[step-1].querySelector('input,select'); if (first) first.focus(); return; }
+      // fill hidden attribution + consent record
+      f.elements.page_url.value = location.href;
+      keep.forEach(function(k){ f.elements[k].value = attr(k); });
+      f.elements.timestamp.value = new Date().toISOString();
+      f.elements.event_id.value = 'ft-' + Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+      var data = {}; new FormData(f).forEach(function(v,k){ data[k] = v; });
+      data.consent_text = host.querySelector('[data-consent-text]').textContent.trim();
+      data.service_area = out ? 'outside' : 'inside';
+      next.disabled = true; next.textContent = 'Sending...';
+      var t0 = performance.now();
+      var send = WEBHOOK_URL ? fetch(WEBHOOK_URL, { method:'POST', body: JSON.stringify(data) }) : Promise.resolve();
+      send.catch(function(){}).then(function(){
+        var ms = Math.round(performance.now() - t0);
+        // fbq('track','Schedule',{},{eventID:data.event_id}); gtag('event','generate_lead');
+        host.innerHTML = '<div class="done" role="status"><div class="tick"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2F6B4F" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>' +
+          '<h3>' + (out ? 'Thanks, we\'ll be in touch.' : 'You\'re booked in, ' + esc(data.name.split(' ')[0]) + '.') + '</h3>' +
+          '<p>' + (out ? 'We\'re not in your ZIP yet, but we\'ll email you when we are.' : 'We\'ll text ' + esc(data.mobile) + ' shortly to confirm your visit time.') + '</p>' +
+          '<div class="payload"><b>Test mode: this is the exact payload your Zapier webhook receives (' + (WEBHOOK_URL ? 'sent in ' + ms + ' ms' : 'webhook URL not set yet') + ')</b>' + esc(JSON.stringify(data, null, 2)) + '</div></div>';
+        host.focus && host.setAttribute('tabindex','-1'); host.focus();
+      });
+    });
+    show();
+  }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  // before / after
+  var cmp = document.getElementById('compare'), rng = document.getElementById('ba-range');
+  rng.addEventListener('input', function(){ cmp.style.setProperty('--pos', rng.value + '%'); });
+})();
+</script>
+</body>
+</html>
