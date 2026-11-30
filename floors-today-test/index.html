@@ -62,7 +62,7 @@ p{margin:0;text-wrap:pretty}
 
 /* form card */
 .card{background:#fff;color:var(--ink);border-radius:var(--r-lg);padding:26px;box-shadow:0 30px 70px -30px rgba(0,0,0,.55)}
-.card-head{display:flex;gap:14px;align-items:center;padding-bottom:16px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+.card-head{display:flex;gap:14px;align-items:center;padding-bottom:14px;margin-bottom:4px;border-bottom:1px solid var(--line)}
 .card-head .seal{flex:none;width:56px;height:56px;border-radius:50%;background:var(--cta);color:#fff;display:grid;place-items:center;font:700 14px/1 var(--h);text-align:center}
 .card h2{font-size:23px;letter-spacing:-.02em}
 .card .sub{color:var(--mute);font-size:14.5px;margin-top:2px}
@@ -81,14 +81,17 @@ legend{font:600 18px var(--h);margin-bottom:10px;padding:0}
 .swatches{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .sw{position:relative}
 .sw input{position:absolute;opacity:0;inset:0;cursor:pointer;z-index:1}
-.sw span{display:flex;align-items:center;gap:12px;border:1.5px solid #CFC3B6;border-radius:var(--r-sm);padding:8px 10px 8px 8px;min-height:58px;font-weight:700;font-size:15px;line-height:1.2;background:#fff;transition:border-color .15s ease,background .15s ease,box-shadow .15s ease}
+.sw span{display:flex;align-items:center;gap:12px;border:1.5px solid #CFC3B6;border-radius:var(--r-sm);padding:7px 10px 7px 7px;min-height:54px;font-weight:700;font-size:15px;line-height:1.2;background:#fff;transition:border-color .15s ease,background .15s ease,box-shadow .15s ease}
 .sw i{flex:none;width:40px;height:40px;border-radius:9px;background-size:auto 260%;background-position:center 96%}
 .sw input:checked+span{border-color:var(--cta);background:#FFF4EC;box-shadow:inset 0 0 0 1px var(--cta)}
 .sw input:focus-visible+span{outline:3px solid var(--cta);outline-offset:2px}
 .sw.wide{grid-column:1/-1}
 .sw.wide i{background:var(--stone);display:grid;place-items:center}
-.err{color:#B42318;font-size:14.5px;margin-top:6px}
-.err:empty{display:none}
+.err{display:none}
+.zipnote{font-size:13.5px;line-height:1.35;color:var(--cta-d);margin-top:6px;min-height:18px;white-space:nowrap}
+.err-sum{color:#B42318;font-size:14px;line-height:1.4;margin-top:6px;min-height:20px}
+
+.btn{white-space:nowrap}
 .notice{margin-top:12px;border-radius:var(--r-sm);padding:12px 14px;background:var(--stone);font-size:15px}
 .notice b{font-family:var(--h)}
 .consent{display:flex;gap:12px;align-items:flex-start;margin-top:14px;font-size:13px;line-height:1.45;color:var(--mute)}
@@ -107,6 +110,7 @@ legend{font:600 18px var(--h);margin-bottom:10px;padding:0}
 .done .tick{width:60px;height:60px;border-radius:50%;background:#E5F1EA;display:grid;place-items:center;margin:0 auto 12px}
 .done h3{font-size:25px}
 .done p{color:var(--mute);margin-top:6px}
+.done{display:flex;flex-direction:column;justify-content:center;height:100%}
 .payload{white-space:pre-wrap;word-break:break-word;margin-top:14px;text-align:left;background:#1E1915;color:#EDE3D6;border-radius:var(--r-md);padding:14px 16px;font:12.5px/1.5 ui-monospace,Menlo,monospace;overflow:auto;max-height:260px}
 .payload b{color:#F6A06A;font-family:var(--b);font-size:13px;display:block;margin-bottom:6px;white-space:normal}
 
@@ -198,6 +202,7 @@ footer nav{display:flex;gap:18px}
   .hero-bg{height:220px}
   .card{padding:20px 16px}
   .row2{grid-template-columns:1fr}
+  .err-sum{min-height:40px}
   .swatches{grid-template-columns:1fr 1fr;gap:8px}
   .sw span{font-size:14px;gap:9px;min-height:54px}
   .sw i{width:34px;height:34px}
@@ -211,11 +216,57 @@ footer nav{display:flex;gap:18px}
   .mbar .btn{min-height:50px;font-size:17px;padding:12px}
   footer{padding-bottom:120px}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* ---- premium layer: one load moment, image reveals, quiet detail ---- */
+:root{--ease:cubic-bezier(.2,.7,.2,1)}
+.top{transition:box-shadow .3s ease}
+.top.scrolled{box-shadow:0 8px 24px -18px rgba(33,26,21,.45)}
+.card{box-shadow:0 1px 1px rgba(0,0,0,.04),0 8px 16px -8px rgba(0,0,0,.18),0 40px 80px -40px rgba(0,0,0,.55)}
+.visit-photo,.compare,.prod{box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.visit-photo img,.compare img{outline:1px solid rgba(0,0,0,.06);outline-offset:-1px}
+.card h2{font-size:22px}
+.card-head{gap:0;flex-direction:column;align-items:flex-start}
+.card-head .kicker{display:flex;align-items:center;gap:8px;font:600 13.5px var(--h);color:var(--green);margin-bottom:6px}
+.card-head .kicker i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(47,107,79,.15)}
+.btn-main svg{transition:transform .2s var(--ease)}
+.btn-main:hover svg{transform:translateX(3px)}
+.hero h1{font-weight:600;letter-spacing:-.035em}
+.sec-h{font-weight:600;letter-spacing:-.03em}
+/* hero load sequence */
+.js .hero-bg img{transform:scale(1.07);transition:transform 1.8s var(--ease)}
+.js .hero [data-in]{opacity:0;transform:translateY(14px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:calc(var(--d,0) * 90ms + 150ms)}
+.js.loaded .hero-bg img{transform:none}
+.js.loaded .hero [data-in]{opacity:1;transform:none}
+/* editorial image reveal: photo wipes up from the bottom edge once */
+.js [data-wipe]{clip-path:inset(100% 0 0 0 round var(--r-md));transition:clip-path 1s var(--ease);transition-delay:calc(var(--d,0) * 110ms)}
+.js [data-wipe].seen{clip-path:inset(0 0 0 0 round var(--r-md))}
+.js [data-wipe] img{transform:scale(1.12);transition:transform 1.4s var(--ease);transition-delay:calc(var(--d,0) * 110ms)}
+.js [data-wipe].seen img{transform:none}
+.js .prod[data-wipe].seen:hover img{transform:scale(1.04);transition-delay:0s;transition-duration:.6s}
+/* steps: the rule draws across, then each step settles */
+.steps{border-top:0;position:relative}
+.steps::before{content:"";position:absolute;left:0;right:0;top:0;height:1.5px;background:var(--ink);transform-origin:left;transform:scaleX(1)}
+.js .steps::before{transform:scaleX(0);transition:transform 1.1s var(--ease)}
+.js .steps.seen::before{transform:scaleX(1)}
+.js .steps li{opacity:0;transform:translateY(10px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.js .steps.seen li{opacity:1;transform:none}
+.js .steps.seen li:nth-child(2){transition-delay:.25s}.js .steps.seen li:nth-child(3){transition-delay:.5s}
+/* form steps crossfade */
+fieldset:not([hidden]){animation:stepIn .32s var(--ease)}
+@keyframes stepIn{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
+/* compare slider demo sweep */
+.compare.demo .after,.compare.demo .bar,.compare.demo .knob{transition:clip-path .9s var(--ease),left .9s var(--ease)}
+@media (max-width:900px){.steps::before{display:none}}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  .js .hero [data-in],.js .steps li{opacity:1;transform:none}
+  .js [data-wipe],.js [data-wipe] img,.js .hero-bg img{clip-path:none;transform:none}
+  .js .steps::before{transform:scaleX(1)}
+}
 </style>
 <!-- Meta Pixel + GA4 + GTM load here from the client's own accounts. The booked-appointment event fires with a shared event_id so the Conversions API copy (sent server-side) is deduplicated. -->
 </head>
 <body>
+<script>document.documentElement.classList.add('js')</script>
 <div class="ribbon"><b>Test page concept</b> built from the Floors Today brief. Offer wording, phone, ZIP list and photos are placeholders.</div>
 <div class="strip">Free in-home measure &amp; estimate across metro Atlanta. <a href="#book">Book your visit</a></div>
 
@@ -239,15 +290,15 @@ footer nav{display:flex;gap:18px}
   <div class="hero-bg"><img src="https://images.unsplash.com/photo-1792630861894-ca28a0ce53e9?w=1800&q=70&auto=format" alt="Bright room with blue walls and new hardwood flooring" width="1800" height="1200" fetchpriority="high"></div>
   <div class="wrap hero-grid">
     <div>
-      <h1 id="h1">Your home's perfect floor awaits.</h1>
-      <p class="lede">We bring the showroom to your living room: samples of every floor, a laser-accurate measure and one clear written price. No store trip, no pressure.</p>
-      <ul class="facts" aria-label="Why homeowners book">
+      <h1 id="h1" data-in style="--d:0">Your home's perfect floor awaits.</h1>
+      <p class="lede" data-in style="--d:1">We bring the showroom to your living room: samples of every floor, a laser-accurate measure and one clear written price. No store trip, no pressure.</p>
+      <ul class="facts" aria-label="Why homeowners book" data-in style="--d:2">
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Samples come to you</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Payment options</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Lead-safe for pre-1978 homes</li>
       </ul>
     </div>
-    <div id="book" class="card" data-form="hero"></div>
+    <div id="book" class="card" data-form="hero" data-in style="--d:2"></div>
   </div>
 </section>
 
@@ -256,17 +307,17 @@ footer nav{display:flex;gap:18px}
     <h2 class="sec-h" id="pr-h">Four floors, all brought to your door.</h2>
     <p class="sec-p">Pick one in the form or decide at the visit. Your consultant brings samples of each, so you see them in your own light.</p>
     <div class="prods">
-      <article class="prod"><img src="https://images.unsplash.com/photo-1792628952730-7bf3b932e241?w=800&q=65&auto=format" alt="" loading="lazy" width="800" height="1066"><div><h3><a href="#book" data-pick="Waterproof LVP">Waterproof LVP</a></h3><p>Kitchens, baths, pets and kids.</p><span class="go" aria-hidden="true">Get a price</span></div></article>
-      <article class="prod"><img src="https://images.unsplash.com/photo-1783137631551-269cb95593da?w=800&q=65&auto=format" alt="" loading="lazy" width="800" height="1066"><div><h3><a href="#book" data-pick="Carpet">Carpet</a></h3><p>Soft and warm for bedrooms.</p><span class="go" aria-hidden="true">Get a price</span></div></article>
-      <article class="prod"><img src="https://images.unsplash.com/photo-1792628951833-643ba027a589?w=800&q=65&auto=format" alt="" loading="lazy" width="800" height="1066"><div><h3><a href="#book" data-pick="Laminate">Laminate</a></h3><p>The wood look on a budget.</p><span class="go" aria-hidden="true">Get a price</span></div></article>
-      <article class="prod"><img src="https://images.unsplash.com/photo-1792630861888-8dd18579d7f8?w=800&q=65&auto=format" alt="" loading="lazy" width="800" height="1066"><div><h3><a href="#book" data-pick="Hardwood">Hardwood</a></h3><p>Classic, and it lasts decades.</p><span class="go" aria-hidden="true">Get a price</span></div></article>
+      <article class="prod" data-wipe style="--d:0"><img src="https://images.unsplash.com/photo-1792628952730-7bf3b932e241?w=800&q=65&auto=format" alt="" loading="lazy" width="800" height="1066"><div><h3><a href="#book" data-pick="Waterproof LVP">Waterproof LVP</a></h3><p>Kitchens, baths, pets and kids.</p><span class="go" aria-hidden="true">Get a price</span></div></article>
+      <article class="prod" data-wipe style="--d:1"><img src="https://images.unsplash.com/photo-1783137631551-269cb95593da?w=800&q=65&auto=format" alt="" loading="lazy" width="800" height="1066"><div><h3><a href="#book" data-pick="Carpet">Carpet</a></h3><p>Soft and warm for bedrooms.</p><span class="go" aria-hidden="true">Get a price</span></div></article>
+      <article class="prod" data-wipe style="--d:2"><img src="https://images.unsplash.com/photo-1792628951833-643ba027a589?w=800&q=65&auto=format" alt="" loading="lazy" width="800" height="1066"><div><h3><a href="#book" data-pick="Laminate">Laminate</a></h3><p>The wood look on a budget.</p><span class="go" aria-hidden="true">Get a price</span></div></article>
+      <article class="prod" data-wipe style="--d:3"><img src="https://images.unsplash.com/photo-1792630861888-8dd18579d7f8?w=800&q=65&auto=format" alt="" loading="lazy" width="800" height="1066"><div><h3><a href="#book" data-pick="Hardwood">Hardwood</a></h3><p>Classic, and it lasts decades.</p><span class="go" aria-hidden="true">Get a price</span></div></article>
     </div>
   </div>
 </section>
 
 <section class="band visit" aria-labelledby="vi-h">
   <div class="wrap visit-grid">
-    <div class="visit-photo"><img src="https://images.unsplash.com/photo-1752321531522-20d9c4dc2e0b?w=1100&q=65&auto=format" alt="Flooring and finish samples laid out on a table" loading="lazy" width="1100" height="880"></div>
+    <div class="visit-photo" data-wipe><img src="https://images.unsplash.com/photo-1752321531522-20d9c4dc2e0b?w=1100&q=65&auto=format" alt="Flooring and finish samples laid out on a table" loading="lazy" width="1100" height="880"></div>
     <div>
       <h2 class="sec-h" id="vi-h">What happens at your free visit.</h2>
       <ul class="checks">
@@ -274,7 +325,7 @@ footer nav{display:flex;gap:18px}
         <li><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2F6B4F" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>We measure every room</b><span>So the estimate matches the job, with no surprises later.</span></div></li>
         <li><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2F6B4F" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>You get one written price</b><span>Floor and installation together, plus your payment options.</span></div></li>
       </ul>
-      <a class="btn btn-main" href="#book" style="margin-top:30px">Book my free visit</a>
+      <a class="btn btn-main" href="#book" style="margin-top:30px">Book my free visit<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </div>
 </section>
@@ -337,12 +388,13 @@ footer nav{display:flex;gap:18px}
 <template id="form-tpl">
   <form novalidate>
     <div class="card-head">
-      <div class="seal">FREE</div>
-      <div><h2>In-home measure &amp; estimate</h2><p class="sub">3 quick steps. We confirm by call or text.</p></div>
+      <span class="kicker"><i></i>Free, no obligation</span>
+      <h2>Book your in-home measure &amp; estimate</h2><p class="sub">About a minute. We confirm by call or text.</p>
     </div>
     <div class="prog" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
     <p class="stepnum" aria-live="polite">Step 1 of 3</p>
 
+    <div class="stepbox">
     <fieldset data-step="1">
       <legend id="prod-l">Which floor are you thinking about?</legend>
       <div class="swatches" role="radiogroup" aria-labelledby="prod-l">
@@ -356,7 +408,7 @@ footer nav{display:flex;gap:18px}
       <label class="lbl" for="zip">Project ZIP code</label>
       <input class="in" id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="30305">
       <p class="err" data-err="zip"></p>
-      <div class="notice" data-out hidden><b>Sorry, we're not in your area yet.</b> We currently serve metro Atlanta. Leave your email on step 3 and we'll tell you when we reach you.</div>
+      <p class="zipnote" data-out-msg aria-live="polite"></p>
     </fieldset>
 
     <fieldset data-step="2" hidden>
@@ -369,20 +421,22 @@ footer nav{display:flex;gap:18px}
           <input class="in" id="built" name="year_built" inputmode="numeric" maxlength="4" placeholder="1995">
           <p class="err" data-err="year_built"></p></div>
       </div>
-      <div class="notice" data-lead hidden><b>Built before 1978?</b> We follow lead-safe practices for older homes and will talk you through it at the visit.</div>
+      <label class="lbl" for="street">Street address of the home</label><input class="in" id="street" name="street" autocomplete="street-address"><p class="err" data-err="street"></p>
+      <div class="notice" data-lead hidden><b>Built before 1978?</b> We follow lead-safe practices and will walk you through them at the visit.</div>
     </fieldset>
 
     <fieldset data-step="3" hidden>
-      <legend>Where should we send your appointment?</legend>
+      <legend>Where should we confirm your visit?</legend>
       <div class="row2">
         <div><label class="lbl" for="name">Full name</label><input class="in" id="name" name="name" autocomplete="name"><p class="err" data-err="name"></p></div>
         <div><label class="lbl" for="mobile">Mobile phone</label><input class="in" id="mobile" name="mobile" type="tel" autocomplete="tel" inputmode="tel" placeholder="(404) 000-0000"><p class="err" data-err="mobile"></p></div>
       </div>
       <label class="lbl" for="email">Email</label><input class="in" id="email" name="email" type="email" autocomplete="email"><p class="err" data-err="email"></p>
-      <label class="lbl" for="street">Street address</label><input class="in" id="street" name="street" autocomplete="street-address"><p class="err" data-err="street"></p>
       <label class="consent"><input type="checkbox" name="consent" value="yes"><span data-consent-text>By checking this box I agree that Floors Today may call or text me at the number above about my estimate, including by automated means. Consent is not a condition of purchase. Msg &amp; data rates may apply. Reply STOP to opt out. [Your exact wording replaces this.]</span></label>
       <p class="err" data-err="consent"></p>
     </fieldset>
+    </div>
+    <p class="err-sum" role="alert" aria-live="assertive"></p>
 
     <input type="hidden" name="page_url"><input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="fbclid"><input type="hidden" name="timestamp"><input type="hidden" name="consent_version" value="2027-01-v1"><input type="hidden" name="event_id">
 
@@ -390,7 +444,7 @@ footer nav{display:flex;gap:18px}
       <button class="btn btn-ghost" type="button" data-back hidden>Back</button>
       <button class="btn btn-main" type="submit">Next</button>
     </div>
-    <p class="fine">Free, no obligation. We never sell your details.</p>
+    <p class="fine">We never sell or share your details.</p>
   </form>
 </template>
 
@@ -438,6 +492,24 @@ footer nav{display:flex;gap:18px}
     var step = 1, max = 3, out = false;
     var steps = f.querySelectorAll('[data-step]'), bars = f.querySelectorAll('.prog span');
     var label = f.querySelector('.stepnum'), next = f.querySelector('[type=submit]'), back = f.querySelector('[data-back]');
+    // keep the card one fixed height across steps so the hero never jumps
+    var box = f.querySelector('.stepbox');
+    function lock(){
+      box.style.minHeight = '';
+      var m = 0;
+      // measure the worst case: every notice and error message showing
+      steps.forEach(function(st){
+        var h = st.hidden; st.hidden = false;
+        var ns = st.querySelectorAll('.notice'), nh = [];
+        ns.forEach(function(n,i){ nh[i] = n.hidden; n.hidden = false; });
+        m = Math.max(m, st.offsetHeight);
+        ns.forEach(function(n,i){ n.hidden = nh[i]; });
+        st.hidden = h;
+      });
+      box.style.minHeight = m + 'px';
+    }
+    lock(); addEventListener('resize', lock);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(lock);
     function val(n){ var el = f.elements[n]; return el ? (el.type==='checkbox' ? (el.checked?'yes':'') : (el.value||'').trim()) : ''; }
     function setErr(n, msg){
       var e = f.querySelector('[data-err="'+n+'"]'); if (e) e.textContent = msg || '';
@@ -448,11 +520,11 @@ footer nav{display:flex;gap:18px}
       bars.forEach(function(b,i){ b.classList.toggle('on', i < step); });
       label.textContent = 'Step ' + step + ' of ' + max;
       back.hidden = step === 1;
-      next.textContent = step === max ? 'Book my free estimate' : 'Next';
+      next.textContent = step === max ? 'Book my free visit' : 'Next';
     }
     f.elements.zip.addEventListener('input', function(){
       var z = this.value.replace(/\D/g,'').slice(0,5); this.value = z;
-      out = z.length === 5 && !SERVED.test(z); f.querySelector('[data-out]').hidden = !out;
+      out = z.length === 5 && !SERVED.test(z); f.querySelector('[data-out-msg]').textContent = out ? 'Not in our area yet. We\'ll let you know when we are.' : '';
     });
     f.elements.year_built.addEventListener('input', function(){
       this.value = this.value.replace(/\D/g,'').slice(0,4); var y = +this.value;
@@ -468,18 +540,20 @@ footer nav{display:flex;gap:18px}
       if (step === 2) {
         need('rooms', !!val('rooms'), 'Choose roughly how many rooms.');
         var y = +val('year_built'); need('year_built', y >= 1800 && y <= 2027, 'Enter the year your home was built, like 1995.');
+        need('street', val('street').length > 3, 'Enter the street address for the visit.');
       }
       if (step === 3) {
         need('name', val('name').length > 1, 'Enter your full name.');
         need('mobile', val('mobile').replace(/\D/g,'').length >= 10, 'Enter a 10-digit mobile number so we can confirm by text.');
         need('email', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email')), 'Enter an email like name@example.com.');
-        need('street', val('street').length > 3, 'Enter the street address for the visit.');
         need('consent', val('consent') === 'yes', 'Please check the box so we can call or text you about your estimate.');
       }
+      var msgs = [].map.call(f.querySelectorAll('[data-step="'+step+'"] .err'), function(e){ return e.textContent; }).filter(Boolean);
+      f.querySelector('.err-sum').textContent = msgs.length ? (msgs.length > 1 ? msgs[0] + ' (and ' + (msgs.length-1) + ' more highlighted)' : msgs[0]) : '';
       if (!ok) { var first = f.querySelector('[aria-invalid=true]') || f.querySelector('.err:not(:empty)'); if (first && first.focus) first.focus(); }
       return ok;
     }
-    back.addEventListener('click', function(){ step--; show(); });
+    back.addEventListener('click', function(){ step--; f.querySelector('.err-sum').textContent=''; show(); });
     f.addEventListener('submit', function(ev){
       ev.preventDefault();
       if (!check()) return;
@@ -497,6 +571,7 @@ footer nav{display:flex;gap:18px}
       send.catch(function(){}).then(function(){
         var ms = Math.round(performance.now() - t0);
         // fbq('track','Schedule',{},{eventID:data.event_id}); gtag('event','generate_lead');
+        host.style.minHeight = host.offsetHeight + 'px';
         host.innerHTML = '<div class="done" role="status"><div class="tick"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2F6B4F" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>' +
           '<h3>' + (out ? 'Thanks, we\'ll be in touch.' : 'You\'re booked in, ' + esc(data.name.split(' ')[0]) + '.') + '</h3>' +
           '<p>' + (out ? 'We\'re not in your ZIP yet, but we\'ll email you when we are.' : 'We\'ll text ' + esc(data.mobile) + ' shortly to confirm your visit time.') + '</p>' +
@@ -509,7 +584,36 @@ footer nav{display:flex;gap:18px}
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 
   var cmp = document.getElementById('compare'), rng = document.getElementById('ba-range');
-  rng.addEventListener('input', function(){ cmp.style.setProperty('--pos', rng.value + '%'); });
+  function setPos(v){ rng.value = v; cmp.style.setProperty('--pos', v + '%'); }
+  rng.addEventListener('input', function(){ cmp.classList.remove('demo'); setPos(rng.value); });
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ document.documentElement.classList.add('loaded'); }); });
+  var top = document.querySelector('.top');
+  addEventListener('scroll', function(){ top.classList.toggle('scrolled', scrollY > 8); }, {passive:true});
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        var t = e.target; io.unobserve(t);
+        // clipped images can't be watched directly (their clip hides them from the observer), so we watch their parent
+        if (t.__wipe) t.__wipe.forEach(function(el){ el.classList.add('seen'); }); else t.classList.add('seen');
+        if (e.target === cmp && !reduce) {          // one gentle demo sweep so people know it drags
+          cmp.classList.add('demo');
+          setTimeout(function(){ setPos(72); }, 300);
+          setTimeout(function(){ setPos(34); }, 1250);
+          setTimeout(function(){ setPos(50); }, 2200);
+          setTimeout(function(){ cmp.classList.remove('demo'); }, 3200);
+        }
+      });
+    }, { threshold: .15 });
+    document.querySelectorAll('[data-wipe]').forEach(function(el){ var par = el.parentElement; (par.__wipe = par.__wipe || []).push(el); });
+    document.querySelectorAll('.prods, .visit-grid, .steps').forEach(function(el){ io.observe(el); });
+    io.observe(cmp);
+  } else {
+    document.querySelectorAll('[data-wipe], .steps').forEach(function(el){ el.classList.add('seen'); });
+  }
 })();
 </script>
 </body>
