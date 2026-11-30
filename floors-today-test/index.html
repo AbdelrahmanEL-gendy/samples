@@ -228,7 +228,7 @@ footer nav{display:flex;gap:18px}
 .top .wrap{height:76px;gap:24px}
 .nav-r{display:flex;align-items:center;gap:20px}
 .area{display:inline-flex;align-items:center;gap:8px;font-size:15px;color:var(--mute)}
-.area::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(47,107,79,.15)}
+.area::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);}
 .sep{width:1px;height:28px;background:var(--line)}
 .call{display:flex;flex-direction:column;align-items:flex-start;gap:0;text-decoration:none;font:700 18px/1.15 var(--h);min-height:44px;justify-content:center}
 .call .call-l{font:400 12.5px var(--b);color:var(--mute)}
@@ -328,7 +328,7 @@ footer nav{display:flex;gap:18px}
 .card h2{font-size:22px}
 .card-head{gap:0;flex-direction:column;align-items:flex-start}
 .card-head .kicker{display:flex;align-items:center;gap:8px;font:600 13.5px var(--h);color:var(--green);margin-bottom:6px}
-.card-head .kicker i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(47,107,79,.15)}
+.card-head .kicker i{width:8px;height:8px;border-radius:50%;background:var(--green)}
 .btn-main svg{transition:transform .2s var(--ease)}
 .btn-main:hover svg{transform:translateX(3px)}
 .hero h1{font-weight:600;letter-spacing:-.035em}
@@ -380,6 +380,68 @@ footer nav{display:flex;gap:18px}
   .checks{margin-top:24px;gap:16px}
   .visit-grid,.ba-grid,.final-grid{gap:32px}
 }
+
+/* buttons v2: corporate, clean, softly squared */
+.btn{border-radius:10px;font:600 16.5px/1 var(--h);letter-spacing:-.005em;min-height:52px;padding:0 24px;gap:10px;transition:background .15s ease,border-color .15s ease,box-shadow .15s ease,transform .1s ease}
+.btn-main{background:var(--cta);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 1px 2px rgba(80,25,5,.25)}
+.btn-main:hover{background:var(--cta-d);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 4px 12px -4px rgba(80,25,5,.45)}
+.btn-ghost{background:#fff;border:1px solid var(--line);box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.btn-ghost:hover{border-color:#BDB8B2;background:#FAFAF9}
+.btn:active{transform:scale(.98)}
+.top .nav-cta{min-height:44px;padding:0 20px;font-size:15.5px;border-radius:9px}
+.btns .btn{min-height:52px}
+.mbar .btn{border-radius:10px;font-size:16px}
+.sw span,.in{border-radius:10px}
+.card{border-radius:20px}
+
+/* nav v3: area sits under the logo */
+.area,.sep{display:none}
+.logo-t{display:flex;flex-direction:column;line-height:1.05}
+.logo-t small{font:500 12.5px var(--b);color:var(--mute);letter-spacing:.01em;margin-top:3px}
+/* bigger hero headline, still two lines */
+.hero h1{font-size:clamp(32px,5.1vw,74px);max-width:none;line-height:1.02}
+/* floor cards: whole card is the button */
+.prod{cursor:pointer}
+.prod:focus-within{outline:3px solid var(--cta);outline-offset:3px}
+.prod a:focus-visible{outline:none}
+.prod .go{display:inline-flex;align-items:center;gap:6px}
+.prod .go svg{transition:transform .2s var(--ease-out)}
+.prod:hover .go svg{transform:translateX(3px)}
+/* booking dialog */
+.modal{border:0;padding:0;background:transparent;max-width:min(480px,calc(100vw - 24px));width:100%;overflow:visible}
+.modal::backdrop{background:rgba(20,16,13,.55);backdrop-filter:blur(3px)}
+.modal[open]{animation:mIn .22s var(--ease-out)}
+.modal[open]::backdrop{animation:bIn .22s var(--ease-out)}
+.modal.closing{animation:mOut .16s ease-in forwards}
+.modal.closing::backdrop{animation:bOut .16s ease-in forwards}
+@keyframes mIn{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes mOut{to{opacity:0;transform:translateY(6px) scale(.98)}}
+@keyframes bIn{from{opacity:0}}
+@keyframes bOut{to{opacity:0}}
+.modal-box{position:relative}
+.modal-box .card{box-shadow:0 30px 80px -20px rgba(0,0,0,.5);max-height:calc(100dvh - 32px);overflow:auto}
+.modal-x{position:absolute;top:14px;right:14px;z-index:2;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.modal-x:hover{background:var(--stone)}
+.modal .card-head{padding-right:48px}
+
+/* thank-you screen */
+.done{text-align:left;align-items:stretch}
+.done .tick{margin:0 0 16px}
+.done h3{font-size:25px;letter-spacing:-.02em}
+.done>p{color:var(--mute);margin-top:8px}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:20px 0 0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.sum div{padding:12px 14px}
+.sum div+div{border-left:1px solid var(--line)}
+.sum dt{font-size:12.5px;color:var(--mute)}
+.sum dd{margin:2px 0 0;font:600 15px var(--h)}
+.next{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:14px;counter-reset:n}
+.next li{display:grid;grid-template-columns:28px 1fr;column-gap:12px;counter-increment:n}
+.next li::before{content:counter(n);grid-row:1/3;width:28px;height:28px;border-radius:8px;background:var(--stone);display:grid;place-items:center;font:600 14px var(--h)}
+.next b{font:600 16px var(--h)}
+.next span{font-size:14.5px;color:var(--mute)}
+.done-call{margin-top:20px;font-size:15px;color:var(--mute)}
+.done-call a{color:var(--ink);font-weight:700;text-underline-offset:3px}
+@media (max-width:400px){.sum{grid-template-columns:1fr}.sum div+div{border-left:0;border-top:1px solid var(--line)}}
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
   .js .hero [data-in],.js .steps li{opacity:1;transform:none}
@@ -388,7 +450,14 @@ footer nav{display:flex;gap:18px}
   .js .tl::after{transform:none}.js .tl .node,.js .tl li .k,.js .tl li h3,.js .tl li p{opacity:1;transform:none}.js .tl .node .d{stroke-dashoffset:0}
 }
 </style>
-<!-- Meta Pixel + GA4 + GTM load here from the client's own accounts. The booked-appointment event fires with a shared event_id so the Conversions API copy (sent server-side) is deduplicated. -->
+<script>
+/* Tracking, wired for the client's own accounts. Paste the real IDs and remove nothing else.
+   GTM loads GA4 + Meta Pixel tags; the booked-appointment event below carries event_id so the
+   server-side Conversions API copy (sent by the Zapier/worker step) is deduplicated. */
+window.FT_IDS = { gtm: '', metaPixel: '' };          // e.g. gtm:'GTM-XXXXXXX', metaPixel:'1234567890'
+window.dataLayer = window.dataLayer || [];
+if (FT_IDS.gtm) { (function(w,d,s,l,i){w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',FT_IDS.gtm); }
+</script>
 </head>
 <body>
 <script>document.documentElement.classList.add('js')</script>
@@ -398,11 +467,9 @@ footer nav{display:flex;gap:18px}
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Floors Today home">
       <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#C2410C"/><path d="M16 40h32M16 32h32M16 24h20" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
-      Floors Today
+      <span class="logo-t">Floors Today<small>Metro Atlanta</small></span>
     </a>
     <div class="nav-r">
-      <span class="area">Metro Atlanta</span>
-      <span class="sep" aria-hidden="true"></span>
       <a class="call" href="tel:+14045550123" data-phone><span class="call-l">Call or text</span><span data-phone-text>(404) 555-0123</span></a>
       <a class="btn btn-main nav-cta" href="#book">Book free estimate</a>
     </div>
@@ -434,10 +501,10 @@ footer nav{display:flex;gap:18px}
     <h2 class="sec-h" id="pr-h">Four floors, all brought to your door.</h2>
     <p class="sec-p">Pick one in the form or decide at the visit. Your consultant brings samples of each, so you see them in your own light.</p>
     <div class="prods">
-      <article class="prod" data-wipe style="--t:0ms"><img src="https://images.unsplash.com/photo-1792628952730-7bf3b932e241?w=800&q=65&auto=format" alt="" loading="lazy" width="800" height="1066"><div><h3><a href="#book" data-pick="Waterproof LVP">Waterproof LVP</a></h3><p>Kitchens, baths, pets and kids.</p><span class="go" aria-hidden="true">Get a price</span></div></article>
-      <article class="prod" data-wipe style="--t:90ms"><img src="https://images.unsplash.com/photo-1783137631551-269cb95593da?w=800&q=65&auto=format" alt="" loading="lazy" width="800" height="1066"><div><h3><a href="#book" data-pick="Carpet">Carpet</a></h3><p>Soft and warm for bedrooms.</p><span class="go" aria-hidden="true">Get a price</span></div></article>
-      <article class="prod" data-wipe style="--t:160ms"><img src="https://images.unsplash.com/photo-1792628951833-643ba027a589?w=800&q=65&auto=format" alt="" loading="lazy" width="800" height="1066"><div><h3><a href="#book" data-pick="Laminate">Laminate</a></h3><p>The wood look on a budget.</p><span class="go" aria-hidden="true">Get a price</span></div></article>
-      <article class="prod" data-wipe style="--t:210ms"><img src="https://images.unsplash.com/photo-1792630861888-8dd18579d7f8?w=800&q=65&auto=format" alt="" loading="lazy" width="800" height="1066"><div><h3><a href="#book" data-pick="Hardwood">Hardwood</a></h3><p>Classic, and it lasts decades.</p><span class="go" aria-hidden="true">Get a price</span></div></article>
+      <article class="prod" data-wipe style="--t:0ms"><img src="https://images.unsplash.com/photo-1792628952730-7bf3b932e241?w=800&q=65&auto=format" alt="" loading="lazy" width="800" height="1066"><div><h3><a href="#book" data-pick="Waterproof LVP">Waterproof LVP</a></h3><p>Kitchens, baths, pets and kids.</p><span class="go" aria-hidden="true">Get a price <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></article>
+      <article class="prod" data-wipe style="--t:90ms"><img src="https://images.unsplash.com/photo-1783137631551-269cb95593da?w=800&q=65&auto=format" alt="" loading="lazy" width="800" height="1066"><div><h3><a href="#book" data-pick="Carpet">Carpet</a></h3><p>Soft and warm for bedrooms.</p><span class="go" aria-hidden="true">Get a price <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></article>
+      <article class="prod" data-wipe style="--t:160ms"><img src="https://images.unsplash.com/photo-1792628951833-643ba027a589?w=800&q=65&auto=format" alt="" loading="lazy" width="800" height="1066"><div><h3><a href="#book" data-pick="Laminate">Laminate</a></h3><p>The wood look on a budget.</p><span class="go" aria-hidden="true">Get a price <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></article>
+      <article class="prod" data-wipe style="--t:210ms"><img src="https://images.unsplash.com/photo-1792630861888-8dd18579d7f8?w=800&q=65&auto=format" alt="" loading="lazy" width="800" height="1066"><div><h3><a href="#book" data-pick="Hardwood">Hardwood</a></h3><p>Classic, and it lasts decades.</p><span class="go" aria-hidden="true">Get a price <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></article>
     </div>
   </div>
 </section>
@@ -508,6 +575,13 @@ footer nav{display:flex;gap:18px}
   <a class="btn btn-ghost" href="tel:+14045550123" data-phone>Call</a>
   <a class="btn btn-main" href="#book">Book free estimate</a>
 </div>
+
+<dialog class="modal" id="quote-modal" aria-labelledby="modal-title">
+  <div class="modal-box">
+    <button class="modal-x" type="button" aria-label="Close" data-close><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="card" data-form="modal"></div>
+  </div>
+</dialog>
 
 <template id="form-tpl">
   <form novalidate>
@@ -603,11 +677,25 @@ footer nav{display:flex;gap:18px}
     initForm(host.querySelector('form'), host);
   });
 
+  // floor cards open the booking form in a dialog with that floor already picked
+  var modal = document.getElementById('quote-modal'), mhost = modal.querySelector('[data-form="modal"]'), lastTrigger = null;
+  var NAMES = { 'Waterproof LVP':'waterproof LVP', 'Carpet':'carpet', 'Laminate':'laminate', 'Hardwood':'hardwood' };
+  function openModal(floor){
+    var r = mhost.querySelector('input[name=product][value="'+floor+'"]');
+    if (r) r.checked = true;
+    var h2 = mhost.querySelector('h2'); if (h2) { h2.id = 'modal-title'; h2.textContent = 'Get a price for ' + (NAMES[floor] || floor); }
+    modal.showModal(); document.body.style.overflow = 'hidden';
+    if (mhost.__lock) mhost.__lock();
+    var z = mhost.querySelector('input[name=zip]'); if (z) setTimeout(function(){ z.focus(); }, 60);
+  }
+  function closeModal(){ modal.classList.add('closing'); setTimeout(function(){ modal.classList.remove('closing'); modal.close(); }, 160); }
+  modal.addEventListener('close', function(){ document.body.style.overflow = ''; if (lastTrigger) lastTrigger.focus(); });
+  modal.addEventListener('cancel', function(e){ e.preventDefault(); closeModal(); });
+  modal.addEventListener('click', function(e){ if (e.target === modal || e.target.closest('[data-close]')) closeModal(); });
   document.querySelectorAll('[data-pick]').forEach(function(a){
-    a.addEventListener('click', function(){
-      var r = document.querySelector('[data-form="hero"] input[name=product][value="'+a.dataset.pick+'"]');
-      if (r) r.checked = true;
-    });
+    a.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); lastTrigger = a; openModal(a.dataset.pick); });
+    var card = a.closest('.prod');
+    if (card) card.addEventListener('click', function(){ lastTrigger = a; openModal(a.dataset.pick); });
   });
 
   function initForm(f, host){
@@ -628,9 +716,9 @@ footer nav{display:flex;gap:18px}
         ns.forEach(function(n,i){ n.hidden = nh[i]; });
         st.hidden = h;
       });
-      box.style.minHeight = m + 'px';
+      if (m) box.style.minHeight = m + 'px';
     }
-    lock(); addEventListener('resize', lock);
+    lock(); addEventListener('resize', lock); host.__lock = lock;
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(lock);
     function val(n){ var el = f.elements[n]; return el ? (el.type==='checkbox' ? (el.checked?'yes':'') : (el.value||'').trim()) : ''; }
     function setErr(n, msg){
@@ -692,12 +780,21 @@ footer nav{display:flex;gap:18px}
       var send = WEBHOOK_URL ? fetch(WEBHOOK_URL, { method:'POST', body: JSON.stringify(data) }) : Promise.resolve();
       send.catch(function(){}).then(function(){
         var ms = Math.round(performance.now() - t0);
-        // fbq('track','Schedule',{},{eventID:data.event_id}); gtag('event','generate_lead');
+        // booked-appointment event for GTM (GA4 + Meta Pixel tags) with the same event_id the Conversions API copy uses
+        window.dataLayer.push({ event:'booked_appointment', event_id:data.event_id, product:data.product, zip:data.zip, service_area:data.service_area, utm_source:data.utm_source || '', utm_campaign:data.utm_campaign || '' });
+        if (window.fbq) fbq('track', 'Schedule', { content_name: data.product }, { eventID: data.event_id });
         host.style.minHeight = host.offsetHeight + 'px';
-        host.innerHTML = '<div class="done" role="status"><div class="tick"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2F6B4F" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>' +
-          '<h3>' + (out ? 'Thanks, we\'ll be in touch.' : 'You\'re booked in, ' + esc(data.name.split(' ')[0]) + '.') + '</h3>' +
-          '<p>' + (out ? 'We\'re not in your ZIP yet, but we\'ll email you when we are.' : 'We\'ll text ' + esc(data.mobile) + ' shortly to confirm your visit time.') + '</p>' +
-          '<div class="payload"><b>Test mode: the exact payload your Zapier webhook receives (' + (WEBHOOK_URL ? 'sent in ' + ms + ' ms' : 'webhook URL not set yet') + ')</b>' + esc(JSON.stringify(data, null, 2)) + '</div></div>';
+        if (window.console) console.info('[Floors Today test] lead payload for the CRM webhook', data); // for the client's dev review, never shown to visitors
+        var first = esc(data.name.split(' ')[0]);
+        host.innerHTML = '<div class="done" role="status">' +
+          '<div class="tick"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2F6B4F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>' +
+          '<h3>' + (out ? 'Thanks, ' + first + '. You\'re on our list.' : 'Thank you, ' + first + '. You\'re booked in.') + '</h3>' +
+          '<p>' + (out ? 'We don\'t serve your ZIP yet, but we\'ll email you as soon as we do.' : 'We\'ll text ' + esc(data.mobile) + ' shortly to confirm a time for your free visit.') + '</p>' +
+          (out ? '' :
+          '<dl class="sum"><div><dt>Floor</dt><dd>' + esc(data.product) + '</dd></div><div><dt>Rooms</dt><dd>' + esc(data.rooms) + '</dd></div><div><dt>ZIP</dt><dd>' + esc(data.zip) + '</dd></div></dl>' +
+          '<ol class="next"><li><b>We confirm your visit</b><span>By text, at a time that suits you.</span></li><li><b>Your consultant visits</b><span>Samples, a full measure and a written price on the spot.</span></li></ol>') +
+          '<p class="done-call">Need us sooner? <a href="' + (document.querySelector('[data-phone]') || {}).href + '">Call or text ' + esc((document.querySelector('[data-phone-text]') || {}).textContent || '') + '</a></p>' +
+          '</div>';
         host.setAttribute('tabindex','-1'); host.focus();
       });
     });
