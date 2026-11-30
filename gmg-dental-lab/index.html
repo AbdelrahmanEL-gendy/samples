@@ -10,225 +10,282 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="preload" as="image" href="https://images.unsplash.com/photo-1675285657370-541bd9616b85?w=1200&q=70&auto=format" fetchpriority="high">
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230D1B22'/%3E%3Cpath d='M22 20c-5 0-8 4-7 10 1 7 3 14 6 14 2 0 3-6 5-6h12c2 0 3 6 5 6 3 0 5-7 6-14 1-6-2-10-7-10-4 0-6 2-9 2s-5-2-11-2z' fill='%23fff'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231546A0'/%3E%3Cpath d='M22 20c-5 0-8 4-7 10 1 7 3 14 6 14 2 0 3-6 5-6h12c2 0 3 6 5 6 3 0 5-7 6-14 1-6-2-10-7-10-4 0-6 2-9 2s-5-2-11-2z' fill='%23fff'/%3E%3C/svg%3E">
 <style>
 :root{
-  --paper:#F6F7F6; --white:#fff; --ink:#0D1B22; --ink2:#1E2C33; --mute:#55626A; --line:#E2E6E5;
-  --acc:#0E7C70; --acc-d:#0A6158; --acc-t:#E6F2F0;
-  --h:'Schibsted Grotesk',system-ui,sans-serif; --b:'Hanken Grotesk',system-ui,sans-serif;
-  --r:10px; --r-lg:18px; --ease:cubic-bezier(.23,1,.32,1);
+  --bg:#FFFFFF; --soft:#F4F7FB; --ice:#E5EEFA; --ice2:#D3E2F6;
+  --blue:#1546A0; --blue-d:#0F3680; --navy:#0B1A33; --navy2:#13284A;
+  --ink:#0B1A33; --mute:#53627A; --line:#E1E7F0;
+  --h:'Bricolage Grotesque',system-ui,sans-serif; --b:'Hanken Grotesk',system-ui,sans-serif;
+  --r:10px; --rp:26px; --ease:cubic-bezier(.23,1,.32,1); --io:cubic-bezier(.65,.05,.36,1);
+  --gut:16px;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--white);color:var(--ink);font:400 17px/1.6 var(--b);-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.6 var(--b);-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:inherit}
-h1,h2,h3{font-family:var(--h);font-weight:600;letter-spacing:-.025em;line-height:1.06;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:var(--h);font-weight:500;letter-spacing:-.03em;line-height:1.04;margin:0;text-wrap:balance}
 p{margin:0;text-wrap:pretty}
-.wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 20px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:6px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
+.frame{max-width:1440px;margin:0 auto;padding:0 var(--gut)}
+.in-w{max-width:1160px;margin:0 auto;padding:0 24px}
+.label{display:inline-block;font:500 13px/1.4 var(--b);letter-spacing:0;color:var(--blue);margin:0 0 14px}
 
-/* buttons: squared-soft, corporate */
-.btn{appearance:none;border:1px solid transparent;cursor:pointer;font:600 16px/1 var(--h);border-radius:var(--r);min-height:50px;padding:0 22px;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;white-space:nowrap;transition:background .15s ease,border-color .15s ease,box-shadow .15s ease,transform .1s ease}
+.btn{appearance:none;border:1px solid transparent;cursor:pointer;font:500 15.5px/1 var(--b);border-radius:var(--r);min-height:48px;padding:0 20px;display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;white-space:nowrap;transition:background .15s ease,border-color .15s ease,transform .1s ease}
 .btn:active{transform:scale(.98)}
-.btn-acc{background:var(--acc);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 1px 2px rgba(5,40,36,.25)}
-.btn-acc:hover{background:var(--acc-d)}
-.btn-ink{background:var(--ink);color:#fff}
-.btn-ink:hover{background:var(--ink2)}
-.btn-line{background:#fff;color:var(--ink);border-color:var(--line);box-shadow:0 1px 2px rgba(0,0,0,.05)}
-.btn-line:hover{border-color:#B9C1C0}
-.btn svg{transition:transform .2s var(--ease)}
-.btn:hover svg.arr{transform:translateX(3px)}
+.btn-blue{background:var(--blue);color:#fff}.btn-blue:hover{background:var(--blue-d)}
+.btn-navy{background:var(--navy);color:#fff}.btn-navy:hover{background:var(--navy2)}
+.btn-white{background:#fff;color:var(--ink)}.btn-white:hover{background:var(--ice)}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}.btn-ghost:hover{border-color:#fff}
+.btn-line{background:#fff;color:var(--ink);border-color:var(--line)}.btn-line:hover{border-color:#B7C4D8}
+.btn svg{transition:transform .2s var(--ease)}.btn:hover svg.arr{transform:translateX(3px)}
 
-/* header */
-.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:box-shadow .3s ease}
-.top.scrolled{box-shadow:0 8px 24px -20px rgba(13,27,34,.45)}
-.top .wrap{display:flex;align-items:center;gap:28px;height:74px}
-.logo{display:flex;align-items:center;gap:11px;text-decoration:none;margin-right:auto}
-.logo-m{width:38px;height:38px;border-radius:10px;background:var(--ink);display:grid;place-items:center}
-.logo-t{display:flex;flex-direction:column;line-height:1.05;font:700 19px var(--h);letter-spacing:-.02em}
-.logo-t small{font:500 12px var(--b);color:var(--mute);letter-spacing:.02em;margin-top:3px}
-.nav{display:flex;gap:26px;font:500 15.5px var(--b)}
-.nav a{text-decoration:none;color:var(--ink2);padding:10px 0}
-.nav a:hover{color:var(--acc)}
-.top .btn{min-height:44px;padding:0 18px;font-size:15px}
-.signin{font:500 15px var(--b);text-decoration:none;color:var(--ink2)}
+.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);transition:box-shadow .3s ease}
+.top.scrolled{box-shadow:0 1px 0 var(--line)}
+.top .frame{display:flex;align-items:center;gap:30px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.logo-m{width:34px;height:34px;border-radius:9px;background:var(--blue);display:grid;place-items:center}
+.logo-t{font:600 20px var(--h);letter-spacing:-.02em}
+.logo-t span{font:400 14px var(--b);color:var(--mute);margin-left:6px;letter-spacing:0}
+.nav{display:flex;gap:26px;font:500 14.5px var(--b)}
+.nav a{text-decoration:none;color:var(--mute);padding:10px 0}.nav a:hover{color:var(--ink)}
+.signin{font:500 14.5px var(--b);text-decoration:none;color:var(--ink)}
+.top .btn{min-height:42px;padding:0 16px;font-size:14.5px}
 
-/* hero */
-.hero{padding:64px 0 72px;background:linear-gradient(180deg,#fff 0%,var(--paper) 100%)}
-.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center}
-.kick{display:inline-flex;align-items:center;gap:8px;font:600 14px var(--h);color:var(--acc);background:var(--acc-t);border-radius:8px;padding:7px 12px}
-.hero h1{font-size:clamp(32px,3.75vw,54px);margin-top:20px;max-width:none}
-.hero .lede{margin-top:20px;font-size:19px;color:var(--mute);max-width:46ch}
-.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.ways{margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:560px}
-.way{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#fff}
-.way .ico{flex:none;width:38px;height:38px;border-radius:10px;background:var(--acc-t);color:var(--acc);display:grid;place-items:center}
-.way b{display:block;font:600 15.5px var(--h)}
-.way span{display:block;font-size:14px;color:var(--mute);line-height:1.4;margin-top:2px}
-.hero-art{position:relative;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:5/5.4;background:#06090B}
-.hero-art img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
-.hero-art .chip{position:absolute;left:18px;bottom:18px;right:18px;display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-radius:12px;padding:12px 14px}
-.hero-art .chip .ico{flex:none;width:36px;height:36px;border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center}
-.hero-art .chip b{font:600 15px var(--h);display:block}
-.hero-art .chip span{font-size:13.5px;color:var(--mute)}
+.hero{display:grid;grid-template-columns:1.02fr .98fr;gap:12px;padding-top:4px}
+.hp{background:var(--blue);color:#fff;border-radius:var(--rp);padding:64px 48px 28px;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;overflow:hidden}
+.hp::before{content:"";position:absolute;inset:auto -20% -55% -20%;height:90%;background:radial-gradient(closest-side,rgba(255,255,255,.12),transparent);pointer-events:none}
+.hp .label{color:#BFD3F5}
+.hp h1{font-size:clamp(34px,3.7vw,56px);max-width:21ch}
+.hp .lede{margin-top:18px;color:#D6E2F7;font-size:17.5px;max-width:46ch}
+.hp .cta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:28px}
+.mini{margin-top:auto;padding-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;position:relative}
+.mc{position:relative;background:#fff;color:var(--ink);border-radius:16px;padding:16px 16px 14px;text-align:left;min-height:150px;display:flex;flex-direction:column;transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.mc:hover{transform:translateY(-3px);box-shadow:0 18px 30px -18px rgba(5,20,50,.6)}
+.mc:focus-within{outline:3px solid #fff;outline-offset:3px}
+.mc b{font:500 16px/1.2 var(--h);letter-spacing:-.01em;display:block}
+.mc span{font-size:13px;color:var(--mute);line-height:1.4;margin-top:4px;display:block}
+.mc .ic{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;padding-top:14px}
+.mc .go{width:28px;height:28px;border-radius:50%;background:var(--ice);color:var(--blue);display:grid;place-items:center;margin:0;transition:background .2s ease,color .2s ease}
+.mc:hover .go{background:var(--blue);color:#fff}
+.mc .art{color:var(--blue)}
+.mc a{text-decoration:none}.mc a::after{content:"";position:absolute;inset:0;border-radius:16px}.mc a:focus-visible{outline:none}
+.ph-panel{position:relative;border-radius:var(--rp);overflow:hidden;background:#05080C;min-height:560px}
+.ph-panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.badge{position:absolute;right:18px;bottom:18px;display:flex;gap:12px;align-items:center;background:#fff;border-radius:14px;padding:10px 16px 10px 10px;box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
+.badge .flag{flex:none;width:40px;height:40px;border-radius:10px;background:var(--ice);display:grid;place-items:center;color:var(--blue)}
+.badge b{display:block;font:500 15px var(--h)}
+.badge span{font-size:12.5px;color:var(--mute)}
 
-/* sections */
-section.band{padding:96px 0}
-.sec-h{font-size:clamp(30px,3.4vw,46px);max-width:20ch}
-.sec-p{color:var(--mute);margin-top:16px;max-width:56ch;font-size:18px}
-.center{text-align:center}.center .sec-h,.center .sec-p{margin-left:auto;margin-right:auto}
+.about{padding:110px 24px 40px;text-align:center}
+.about .stmt{font:400 clamp(22px,2.3vw,32px)/1.3 var(--h);letter-spacing:-.02em;max-width:34ch;margin:0 auto}
+.about .stmt em{font-style:normal;color:var(--mute)}
+.bento{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:12px;margin-top:56px;text-align:left}
+.bc{border-radius:22px;padding:26px;min-height:280px;display:flex;flex-direction:column}
+.bc.ice{background:var(--ice)}
+.bc.navy{background:var(--navy);color:#fff}
+.bc h3{font-size:22px;margin-top:auto}
+.bc p{font-size:14.5px;color:var(--mute);margin-top:8px;max-width:30ch}
+.bc.navy p{color:#AFC0DC}
+.bc .ico{color:var(--blue);display:block;margin-bottom:auto}
+.bc.navy .ico{color:#9CC0FF}
+.bc.photo{padding:0;overflow:hidden;position:relative;border-radius:999px 999px 22px 22px}
+.bc.photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.bc.photo span{position:absolute;left:0;right:0;bottom:18px;text-align:center;color:#fff;font:500 14px var(--b);text-shadow:0 1px 10px rgba(0,0,0,.5)}
 
-/* services: image tiles, whole tile clickable */
-.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px}
-.tile{position:relative;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:#fff;transition:box-shadow .25s var(--ease),transform .25s var(--ease)}
-.tile:hover{box-shadow:0 22px 44px -28px rgba(13,27,34,.45);transform:translateY(-3px)}
-.tile:focus-within{outline:3px solid var(--acc);outline-offset:3px}
-.tile .ph{aspect-ratio:4/3.2;overflow:hidden;background:var(--paper)}
-.tile .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
-.tile:hover .ph img{transform:scale(1.04)}
-.tile .tx{padding:18px 18px 20px}
-.tile h3{font-size:20px}
-.tile p{font-size:15px;color:var(--mute);margin-top:6px}
-.tile .go{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font:600 14.5px var(--h);color:var(--acc)}
-.tile a{text-decoration:none}
-.tile a::after{content:"";position:absolute;inset:0}
-.tile a:focus-visible{outline:none}
+.svc{padding:80px 24px 100px}
+.svc-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.sec-h{font-size:clamp(32px,3.6vw,52px);max-width:16ch}
+.acc{margin-top:44px;display:grid;gap:10px}
+.ai{background:var(--soft);border-radius:18px;overflow:hidden;transition:background .25s ease}
+.ai.open{background:var(--ice)}
+.ai-btn{appearance:none;border:0;background:none;width:100%;display:grid;grid-template-columns:70px 1fr 40px;align-items:center;gap:12px;padding:22px 24px;text-align:left;cursor:pointer;color:inherit;font:inherit;min-height:44px}
+.ai-btn .n{font:500 14px var(--b);color:var(--blue)}
+.ai-btn .t{font:500 clamp(19px,1.8vw,24px) var(--h);letter-spacing:-.02em}
+.ai-btn .pm{width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--ink);transition:transform .35s var(--io),background .2s ease,color .2s ease}
+.ai.open .pm{transform:rotate(45deg);background:var(--blue);color:#fff}
+.ai-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--io)}
+.ai.open .ai-body{grid-template-rows:1fr}
+.ai-body>div{overflow:hidden;min-height:0}
+.ai-in{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:16px;padding:0 24px 24px 106px;align-items:stretch}
+.ai-in>p{font-size:15.5px;color:var(--mute);max-width:36ch}
+.ai-in .pic{border-radius:14px;overflow:hidden;min-height:200px;position:relative}
+.ai-in .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.send{background:var(--blue);color:#fff;border-radius:14px;padding:20px}
+.send b{font:500 17px var(--h)}
+.send ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px;font-size:14px;color:#D6E2F7}
+.send li{display:flex;gap:8px}
+.send li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:#9CC0FF;margin-top:8px}
+.send a{display:inline-flex;margin-top:14px;font:500 14px var(--b);color:#fff}
 
-/* digital: scanners */
-.digital{background:var(--paper)}
-.dig-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-.dig-ph{border-radius:var(--r-lg);overflow:hidden;aspect-ratio:5/4}
-.dig-ph img{width:100%;height:100%;object-fit:cover}
-.files{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
-.files span{font:600 13.5px var(--h);padding:7px 11px;border-radius:8px;background:#fff;border:1px solid var(--line)}
-.steps-l{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:18px}
-.steps-l li{display:grid;grid-template-columns:36px 1fr;gap:14px}
-.steps-l .n{width:36px;height:36px;border-radius:10px;background:var(--ink);color:#fff;display:grid;place-items:center;font:600 15px var(--h)}
-.steps-l b{font:600 17px var(--h);display:block}
-.steps-l span{color:var(--mute);font-size:15.5px}
+.steps{background:var(--ice);border-radius:var(--rp);padding:96px 24px 90px;text-align:center;overflow:hidden}
+.cards{display:flex;justify-content:center;gap:22px;margin-top:56px}
+.card{width:300px;background:#fff;border-radius:18px;padding:10px 10px 18px;text-align:left;box-shadow:0 30px 50px -34px rgba(11,26,51,.45);transform:rotate(var(--rot)) translateY(var(--dy,0px));transition:transform .9s var(--ease)}
+.card:hover{transform:rotate(0deg) translateY(-6px)}
+.card .pic{aspect-ratio:4/3.3;border-radius:12px;overflow:hidden}
+.card .pic img{width:100%;height:100%;object-fit:cover}
+.card .cap{display:flex;gap:12px;align-items:flex-start;padding:16px 8px 0}
+.card .cap i{font:500 12px var(--b);font-style:normal;border-radius:8px;background:var(--ice);color:var(--blue);padding:6px 8px;flex:none}
+.card b{display:block;font:500 17px/1.2 var(--h)}
+.card span{display:block;font-size:13.5px;color:var(--mute);margin-top:4px}
+.js .card{--dy:40px;opacity:0}
+.js .cards.seen .card{--dy:0px;opacity:1;transition:transform .9s var(--ease),opacity .5s ease}
+.js .cards.seen .card:nth-child(2){transition-delay:.08s}.js .cards.seen .card:nth-child(3){transition-delay:.14s}
+.files{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:44px;font-size:14px;color:var(--mute);align-items:center}
+.files span{font:500 13px var(--b);padding:6px 10px;border-radius:8px;background:#fff;color:var(--ink)}
 
-/* portal preview (dark) */
-.portal{background:var(--ink);color:#fff}
-.portal .sec-p{color:#B8C3C7}
+.portal{background:var(--navy);color:#fff;border-radius:var(--rp);margin-top:12px;padding:96px 0}
 .portal-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.portal .label{color:#9CC0FF}
+.portal .sec-p{color:#AFC0DC;margin-top:16px;max-width:46ch;font-size:17px}
 .sec-list{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:14px}
-.sec-list li{display:flex;gap:12px;align-items:flex-start;font-size:16px;color:#DCE4E6}
-.sec-list svg{flex:none;margin-top:3px;color:#5FD0BF}
-.demo-tag{display:inline-block;font:600 12.5px var(--h);color:#5FD0BF;border:1px solid rgba(95,208,191,.4);border-radius:7px;padding:5px 9px;margin-bottom:18px}
+.sec-list li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;color:#D9E3F3}
+.sec-list svg{flex:none;margin-top:3px;color:#9CC0FF}
+.demo-tag{display:inline-block;font:500 12.5px var(--b);color:#9CC0FF;border:1px solid rgba(156,192,255,.35);border-radius:7px;padding:5px 9px;margin-bottom:16px}
 .app{background:#fff;color:var(--ink);border-radius:16px;overflow:hidden;box-shadow:0 40px 90px -40px rgba(0,0,0,.8)}
-.app-top{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--paper)}
-.app-top .dots{display:flex;gap:6px}.app-top .dots i{width:10px;height:10px;border-radius:50%;background:#D4D9D8}
-.app-top b{font:600 14px var(--h);margin-left:8px}
+.app-top{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--soft)}
+.app-top .dots{display:flex;gap:6px}.app-top .dots i{width:10px;height:10px;border-radius:50%;background:#D2DAE6}
+.app-top b{font:500 14px var(--h);margin-left:8px}
 .app-top span{margin-left:auto;font-size:13px;color:var(--mute)}
 .app-body{display:grid;grid-template-columns:170px 1fr;min-height:380px}
 .app-side{border-right:1px solid var(--line);padding:14px 10px;display:flex;flex-direction:column;gap:4px;font-size:14px}
-.app-side a{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:8px;text-decoration:none;color:var(--mute)}
-.app-side a.on{background:var(--acc-t);color:var(--acc);font-weight:700}
-.app-main{padding:20px 22px;position:relative}
-.app-main h3{font-size:18px}
+.app-side a{padding:9px 10px;border-radius:8px;text-decoration:none;color:var(--mute)}
+.app-side a.on{background:var(--ice);color:var(--blue);font-weight:600}
+.app-main{padding:20px 22px}
+.app-main h3{font-size:19px}
 .app-main .meta{font-size:13.5px;color:var(--mute);margin-top:2px}
 .field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .fake{border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:13.5px}
 .fake small{display:block;font-size:11.5px;color:var(--mute)}
-.drop{width:100%;text-align:left;font:inherit;color:inherit;background:#fff;margin-top:12px;border:1.5px dashed #BFCAC8;border-radius:12px;padding:16px;display:flex;gap:14px;align-items:center;cursor:pointer;transition:border-color .2s ease,background .2s ease}
-.drop:hover,.drop.on{border-color:var(--acc);background:var(--acc-t)}
-.drop .ico{flex:none;width:40px;height:40px;border-radius:10px;background:var(--ink);color:#fff;display:grid;place-items:center}
-.drop b{font:600 14.5px var(--h);display:block}
+.drop{width:100%;text-align:left;font:inherit;color:inherit;background:#fff;margin-top:12px;border:1.5px dashed #B9C8DE;border-radius:12px;padding:16px;display:flex;gap:14px;align-items:center;cursor:pointer;transition:border-color .2s ease,background .2s ease}
+.drop:hover,.drop.on{border-color:var(--blue);background:var(--ice)}
+.drop .ico{flex:none;width:40px;height:40px;border-radius:10px;background:var(--blue);color:#fff;display:grid;place-items:center}
+.drop b{font:500 14.5px var(--h);display:block}
 .drop span{font-size:13px;color:var(--mute)}
 .upl{margin-top:12px;display:grid;gap:8px}
 .upl-row{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font-size:13.5px}
-.upl-row .f{width:30px;height:30px;border-radius:8px;background:var(--paper);display:grid;place-items:center;font:700 10px var(--h);color:var(--mute)}
+.upl-row .f{width:30px;height:30px;border-radius:8px;background:var(--soft);display:grid;place-items:center;font:600 10px var(--b);color:var(--mute)}
 .bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:4px}
-.bar i{display:block;height:100%;width:0;background:var(--acc);border-radius:9px}
+.bar i{display:block;height:100%;width:0;background:var(--blue);border-radius:9px}
 .upl-row em{font-style:normal;color:var(--mute);font-size:12.5px;min-width:44px;text-align:right}
-.receipt{position:relative;margin-top:12px;display:flex;gap:12px;align-items:center;background:#0F3A35;color:#fff;border-radius:12px;padding:12px 14px;opacity:0;transform:translateY(8px);transition:opacity .35s var(--ease),transform .35s var(--ease)}
+.receipt{margin-top:12px;display:flex;gap:12px;align-items:center;background:var(--navy);color:#fff;border-radius:12px;padding:12px 14px;opacity:0;transform:translateY(8px);transition:opacity .35s var(--ease),transform .35s var(--ease)}
 .receipt.show{opacity:1;transform:none}
-.receipt b{font:600 14.5px var(--h);display:block}
-.receipt span{font-size:13px;color:#B9DCD6}
-.app-btn{margin-top:14px}
+.receipt b{font:500 14.5px var(--h);display:block}
+.receipt span{font-size:13px;color:#AFC0DC}
 
-/* forms */
-.contact{background:var(--paper)}
-.forms{max-width:820px;margin:44px auto 0;background:#fff;border:1px solid var(--line);border-radius:20px;padding:10px 10px 0;box-shadow:0 30px 70px -45px rgba(13,27,34,.45)}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--paper);border-radius:12px;padding:5px}
-.tabs button{appearance:none;border:0;background:transparent;border-radius:9px;min-height:46px;font:600 15px var(--h);color:var(--mute);cursor:pointer;transition:background .15s ease,color .15s ease}
-.tabs button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
-.panels{position:relative;padding:22px 18px 24px}
+.contact{background:var(--blue);color:#fff;border-radius:var(--rp);margin-top:12px;padding:96px 24px;text-align:center}
+.contact .label{color:#BFD3F5}
+.contact .sec-p{color:#D6E2F7;margin:16px auto 0;max-width:52ch;font-size:17px}
+.contact .sec-h{margin:0 auto}
+.forms{max-width:820px;margin:44px auto 0;background:#fff;color:var(--ink);border-radius:22px;padding:10px 10px 0;text-align:left;box-shadow:0 40px 80px -50px rgba(5,20,50,.8)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--soft);border-radius:13px;padding:5px}
+.tabs button{appearance:none;border:0;background:transparent;border-radius:9px;min-height:46px;font:500 15px var(--b);color:var(--mute);cursor:pointer;transition:background .15s ease,color .15s ease}
+.tabs button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(11,26,51,.1)}
+.panels{padding:22px 18px 24px}
 .panel{animation:fadeIn .25s var(--ease)}
 @keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 .panel p.hint{color:var(--mute);font-size:15px;margin-bottom:4px}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.lbl{display:block;font-weight:700;font-size:14.5px;margin:14px 0 6px}
-.in{width:100%;font:400 16.5px var(--b);color:var(--ink);background:#FBFCFC;border:1px solid #CBD3D2;border-radius:var(--r);padding:12px 13px;min-height:48px}
-.in:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(14,124,112,.2)}
+.lbl{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+.in{width:100%;font:400 16px var(--b);color:var(--ink);background:#FBFCFE;border:1px solid #C9D3E2;border-radius:var(--r);padding:12px 13px;min-height:48px}
+.in:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(21,70,160,.18)}
 .in[aria-invalid=true]{border-color:#B42318}
 textarea.in{min-height:92px;resize:vertical}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .opt{position:relative}
 .opt input{position:absolute;opacity:0;inset:0;cursor:pointer}
-.opt span{display:flex;gap:10px;align-items:center;border:1px solid #CBD3D2;border-radius:var(--r);padding:12px 13px;min-height:52px;font-weight:700;font-size:15px}
-.opt span i{width:18px;height:18px;border-radius:50%;border:2px solid #9AA6A5;flex:none}
-.opt input:checked+span{border-color:var(--acc);background:var(--acc-t)}
-.opt input:checked+span i{border:6px solid var(--acc)}
-.opt input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+.opt span{display:flex;gap:10px;align-items:center;border:1px solid #C9D3E2;border-radius:var(--r);padding:12px 13px;min-height:52px;font-weight:600;font-size:15px}
+.opt span i{width:18px;height:18px;border-radius:50%;border:2px solid #98A6BD;flex:none}
+.opt input:checked+span{border-color:var(--blue);background:var(--ice)}
+.opt input:checked+span i{border:6px solid var(--blue)}
+.opt input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
 .err-sum{color:#B42318;font-size:14px;min-height:20px;margin-top:10px}
 .form-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:6px}
 .form-foot small{color:var(--mute);font-size:13px;max-width:44ch}
-.done{text-align:left;padding:8px 4px}
-.done .tick{width:52px;height:52px;border-radius:14px;background:var(--acc-t);color:var(--acc);display:grid;place-items:center;margin-bottom:14px}
-.done h3{font-size:23px}
+.done{padding:8px 4px}
+.done .tick{width:52px;height:52px;border-radius:14px;background:var(--ice);color:var(--blue);display:grid;place-items:center;margin-bottom:14px}
+.done h3{font-size:24px}
 .done p{color:var(--mute);margin-top:6px}
 
-footer{background:var(--ink);color:#B8C3C7;padding:44px 0 36px;font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between}
-footer b{color:#fff;font:600 16px var(--h)}
-footer .note{color:#8C9A9F;font-size:12.5px;margin-top:8px;max-width:60ch}
+.faq{padding:110px 24px}
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+.faq .side p{color:var(--mute);margin-top:16px;max-width:34ch}
+.faq .side .pic{margin-top:28px;border-radius:18px;overflow:hidden;aspect-ratio:4/3;max-width:300px}
+.faq .side .pic img{width:100%;height:100%;object-fit:cover}
+.faq .acc{margin-top:0}
+.faq .ai-btn{grid-template-columns:1fr 40px;padding:18px 22px}
+.faq .ai-btn .t{font:500 17.5px/1.35 var(--b);letter-spacing:-.01em}
+.faq .ai-in{display:block;padding:0 22px 20px;color:var(--mute);font-size:15.5px;max-width:62ch}
+
+.foot{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-bottom:var(--gut)}
+.fp{border-radius:var(--rp);padding:40px;min-height:420px;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.fp.ice{background:var(--ice)}
+.fp.blue{background:var(--blue);color:#fff}
+.fp.ice h2{font-size:clamp(28px,2.6vw,38px);max-width:14ch}
+.fp.ice .btn{align-self:flex-start;margin-top:20px}
+.word{margin-top:auto;font:600 clamp(110px,16vw,230px)/.78 var(--h);letter-spacing:-.06em;color:var(--blue);margin-bottom:-.12em}
+.fcols{display:grid;grid-template-columns:1fr 1fr;gap:24px;font-size:14.5px}
+.fcols b{display:block;font:500 15px var(--h);margin-bottom:10px;color:#fff}
+.fcols a{display:block;text-decoration:none;color:#D6E2F7;padding:4px 0}.fcols a:hover{color:#fff}
+.legal{margin-top:auto;padding-top:30px;font-size:13.5px;color:#C4D4F0}
+.legal .note{font-size:12.5px;color:#B5C8EA;margin-top:8px;max-width:56ch}
 
 .mbar{display:none}
 
-/* motion: one load sequence, image wipes */
 .js [data-in]{opacity:0;transform:translateY(var(--y,10px));transition:opacity .6s var(--ease),transform .7s var(--ease);transition-delay:var(--t,0ms)}
 .js.loaded [data-in]{opacity:1;transform:none}
-.js .hero-art img{transform:scale(1.06);transition:transform 1.6s var(--ease)}
-.js.loaded .hero-art img{transform:none}
-.js [data-wipe]{clip-path:inset(100% 0 0 0 round var(--r-lg));transition:clip-path 1s var(--ease);transition-delay:var(--t,0ms)}
-.js [data-wipe].seen{clip-path:inset(0 0 0 0 round var(--r-lg))}
+.js .ph-panel img{transform:scale(1.07);transition:transform 1.8s var(--ease)}
+.js.loaded .ph-panel img{transform:none}
+.js [data-rv]{opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease),transform .7s var(--ease);transition-delay:var(--t,0ms)}
+.js [data-rv].seen{opacity:1;transform:none}
 
-@media (max-width:1040px){.nav{display:none}}
-@media (max-width:900px){
-  .hero-grid,.dig-grid,.portal-grid{grid-template-columns:1fr;gap:36px}
-  .hero-art{aspect-ratio:4/3.6}
-  .svc{grid-template-columns:repeat(2,1fr)}
-  .app-body{grid-template-columns:1fr}
-  .app-side{display:none}
-  section.band{padding:72px 0}
+@media (max-width:1100px){.nav{display:none}}
+@media (max-width:1000px){
+  .hero{grid-template-columns:1fr}
+  .ph-panel{min-height:0;aspect-ratio:4/3.4}
+  .bento{grid-template-columns:1fr 1fr}.bc.photo{grid-column:span 2;min-height:300px;border-radius:22px}
+  .ai-in{grid-template-columns:1fr 1fr;padding-left:24px}.ai-in>p{grid-column:span 2}
+  .cards{flex-direction:column;align-items:center}
+  .card{width:min(360px,100%)}
+  .portal-grid,.faq-grid{grid-template-columns:1fr;gap:36px}
+  .app-body{grid-template-columns:1fr}.app-side{display:none}
+  .foot{grid-template-columns:1fr}
 }
-@media (max-width:600px){
-  body{font-size:16.5px}
-  .top .wrap{height:64px;gap:14px}
-  .signin{display:none}
-  .top .btn{display:none}
-  .hero{padding:36px 0 48px}
-  .ways,.g2,.opts{grid-template-columns:1fr}
-  .svc{gap:10px}
-  .tile .tx{padding:14px}
-  .tile p{display:none}
-  .tile h3{font-size:17px}
+@media (max-width:640px){
+  :root{--gut:10px;--rp:20px}
+  .top .frame{height:62px;gap:14px}
+  .signin,.top .btn{display:none}
+  .hp{padding:44px 20px 20px}
+  .hp .lede{font-size:16.5px}
+  .mini{grid-template-columns:1fr;padding-top:34px}
+  .mc{min-height:0;flex-direction:row;align-items:center;gap:12px;padding:14px}
+  .mc .ic{margin:0 0 0 auto;padding:0}.mc .art{display:none}
+  .mc>div{min-width:0}
+  .badge{left:12px;right:12px;bottom:12px}
+  .about{padding:72px 16px 24px}
+  .bento{grid-template-columns:1fr}.bc.photo{grid-column:auto}.bc{min-height:220px}
+  .svc{padding:56px 16px 64px}
+  .svc-head{flex-direction:column;align-items:flex-start}
+  .ai-btn{grid-template-columns:34px 1fr 34px;padding:18px 16px}
+  .ai-in{grid-template-columns:1fr;padding:0 16px 16px}.ai-in>p{grid-column:auto}
+  .steps,.contact{padding:64px 12px}
+  .portal{padding:64px 0}
+  .in-w{padding:0 16px}
   .tabs{grid-template-columns:1fr}
-  .field-row{grid-template-columns:1fr}
-  .receipt{position:static;margin-top:12px}
-  section.band{padding:56px 0}
+  .g2,.opts,.field-row{grid-template-columns:1fr}
+  .faq{padding:72px 16px}
+  .fp{padding:28px 22px;min-height:320px}
   .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
-  .mbar .btn{min-height:48px;font-size:15.5px;padding:0 10px}
-  footer{padding-bottom:96px}
+  .mbar .btn{min-height:48px;font-size:15px;padding:0 10px}
+  .foot{padding-bottom:84px}
 }
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
-  .js [data-in]{opacity:1;transform:none}.js [data-wipe]{clip-path:none}.js .hero-art img{transform:none}
+  .js [data-in],.js [data-rv],.js .card{opacity:1;transform:none}
+  .js .ph-panel img{transform:none}
 }
 </style>
 </head>
@@ -236,113 +293,150 @@ footer .note{color:#8C9A9F;font-size:12.5px;margin-top:8px;max-width:60ch}
 <script>document.documentElement.classList.add('js')</script>
 
 <header class="top">
-  <div class="wrap">
+  <div class="frame">
     <a class="logo" href="#top" aria-label="GMG Dental Laboratory home">
-      <span class="logo-m"><svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><path d="M22 18c-5 0-8 4-7 10 1 8 3 18 6 18 2 0 3-7 5-7h12c2 0 3 7 5 7 3 0 5-10 6-18 1-6-2-10-7-10-4 0-6 2-9 2s-5-2-11-2z" fill="#fff"/></svg></span>
-      <span class="logo-t">GMG<small>Dental Laboratory</small></span>
+      <span class="logo-m"><svg width="20" height="20" viewBox="0 0 64 64" aria-hidden="true"><path d="M22 18c-5 0-8 4-7 10 1 8 3 18 6 18 2 0 3-7 5-7h12c2 0 3 7 5 7 3 0 5-10 6-18 1-6-2-10-7-10-4 0-6 2-9 2s-5-2-11-2z" fill="#fff"/></svg></span>
+      <span class="logo-t">GMG<span>Dental Laboratory</span></span>
     </a>
     <nav class="nav" aria-label="Main">
       <a href="#services">Services</a>
-      <a href="#digital">Digital cases</a>
-      <a href="#portal">Dentist portal</a>
-      <a href="#contact">Contact</a>
+      <a href="#how">How it works</a>
+      <a href="#portal">Portal</a>
+      <a href="#faq">FAQs</a>
     </nav>
-    <a class="signin" href="#portal">Portal sign in</a>
-    <a class="btn btn-acc" href="#contact" data-open-tab="collect">Send a case</a>
+    <a class="signin" href="#portal">Sign in</a>
+    <a class="btn btn-navy" href="#contact" data-open-tab="collect">Send a case</a>
   </div>
 </header>
 
 <main id="top">
-<section class="hero" aria-labelledby="h1">
-  <div class="wrap hero-grid">
-    <div>
-      <span class="kick" data-in style="--t:80ms">Dental laboratory · Made to your prescription</span>
-      <h1 id="h1" data-in style="--y:20px;--t:140ms">Crowns, implants and dentures for UK practices.</h1>
-      <p class="lede" data-in style="--y:12px;--t:240ms">Send a scan through our secure portal, or post an impression with a label we send you. Every case is made to your prescription.</p>
-      <div class="hero-cta" data-in style="--y:8px;--t:320ms">
-        <a class="btn btn-acc" href="#contact" data-open-tab="collect">Send a case<svg class="arr" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn btn-line" href="#contact" data-open-tab="price">Request our price list</a>
+<div class="frame">
+  <section class="hero" aria-labelledby="h1">
+    <div class="hp">
+      <span class="label" data-in style="--t:60ms">Dental laboratory</span>
+      <h1 id="h1" data-in style="--y:18px;--t:120ms">Dental lab work, made to your prescription.</h1>
+      <p class="lede" data-in style="--y:12px;--t:220ms">Crowns, bridges, implants and dentures for UK practices. Send a scan through our secure portal, or post an impression with a label we send you.</p>
+      <div class="cta" data-in style="--y:8px;--t:300ms">
+        <a class="btn btn-white" href="#contact" data-open-tab="collect">Send a case<svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="#contact" data-open-tab="price">Request our price list</a>
       </div>
-      <div class="ways" data-in style="--y:0px;--t:420ms">
-        <div class="way"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span><div><b>Digital scans</b><span>Upload STL and scan files in the secure portal</span></div></div>
-        <div class="way"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.4"/><path d="M3 11h18M8 4h8l2 3H6z"/></svg></span><div><b>Physical impressions</b><span>Request a postage label or a collection</span></div></div>
+      <div class="mini">
+        <div class="mc" data-in style="--y:18px;--t:380ms"><div><b><a href="#portal">Digital scans</a></b><span>STL and scan files through the portal</span></div><div class="ic"><svg class="art" width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="10" width="32" height="24" rx="4"/><path d="M24 28V16M19 21l5-5 5 5M16 40h16"/></svg><span class="go"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></div>
+        <div class="mc" data-in style="--y:18px;--t:430ms"><div><b><a href="#contact" data-open-tab="collect">Impressions by post</a></b><span>We send a label or arrange collection</span></div><div class="ic"><svg class="art" width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 17l16-8 16 8v16l-16 8-16-8z"/><path d="M8 17l16 8 16-8M24 25v16M16 13l16 8"/></svg><span class="go"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></div>
+        <div class="mc" data-in style="--y:18px;--t:480ms"><div><b><a href="#portal">Secure case portal</a></b><span>Your practice sees only its own cases</span></div><div class="ic"><svg class="art" width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 6l14 5v11c0 9-6 16-14 19-8-3-14-10-14-19V11z"/><path d="M18 24l4 4 8-8"/></svg><span class="go"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></div>
       </div>
     </div>
-    <div class="hero-art" data-in style="--y:16px;--t:200ms">
+    <div class="ph-panel" data-in style="--y:0px;--t:150ms">
       <img src="https://images.unsplash.com/photo-1675285657370-541bd9616b85?w=1200&q=70&auto=format" alt="A ceramic implant crown on a black background" width="1200" height="1300" fetchpriority="high">
-      <div class="chip"><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>Already working with practices in Italy</b><span>Now welcoming new practices across the UK</span></div></div>
+      <div class="badge"><span class="flag"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>Already working with practices in Italy</b><span>Now welcoming UK practices</span></div></div>
+    </div>
+  </section>
+</div>
+
+<section class="about in-w" aria-label="About GMG">
+  <h2 class="label">About GMG</h2>
+  <p class="stmt" data-rv>GMG is a dental laboratory that works to your prescription. <em>Send a scan or an impression, tell us what you need, and we'll check anything unclear before we start.</em></p>
+  <div class="bento">
+    <div class="bc ice" data-rv style="--t:0ms"><span class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h10l4 4v12H5z"/><path d="M9 12h6M9 16h4"/></svg></span><h3>Made to your prescription</h3><p>Shade, material and design notes go with every case, in the portal or with the impression.</p></div>
+    <div class="bc photo" data-rv style="--t:80ms"><img src="https://images.unsplash.com/photo-1555085575-47bd89db1be4?w=900&q=65&auto=format" alt="A dental milling machine at work" loading="lazy" width="900" height="900"><span>Digital design and milling</span></div>
+    <div class="bc navy" data-rv style="--t:140ms"><span class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span><h3>Italy, and now the UK</h3><p>Already working with practices in Italy, and now opening to dental practices across the UK.</p></div>
+  </div>
+</section>
+
+<section class="svc in-w" id="services" aria-labelledby="svc-h">
+  <div class="svc-head">
+    <div><span class="label">What we make</span><h2 class="sec-h" id="svc-h">Everything your practice sends us.</h2></div>
+    <a class="btn btn-navy" href="#contact" data-open-tab="price">Request our price list</a>
+  </div>
+  <div class="acc" data-acc>
+    <div class="ai open">
+      <button class="ai-btn" aria-expanded="true" aria-controls="s1" id="s1b"><span class="n">01</span><span class="t">Crowns and bridges</span><span class="pm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button>
+      <div class="ai-body" id="s1" role="region" aria-labelledby="s1b"><div><div class="ai-in">
+        <p>Single units to full-arch bridgework, made from your scan or impression and your prescription.</p>
+        <div class="pic"><img src="https://images.unsplash.com/photo-1777444270707-850bfe730c10?w=800&q=65&auto=format" alt="" loading="lazy"></div>
+        <div class="send"><b>What to send us</b><ul><li>Scan files or an impression</li><li>Shade and material</li><li>Your prescription and any notes</li></ul><a href="#contact" data-open-tab="price">Ask for prices</a></div>
+      </div></div></div>
+    </div>
+    <div class="ai">
+      <button class="ai-btn" aria-expanded="false" aria-controls="s2" id="s2b"><span class="n">02</span><span class="t">Implant work</span><span class="pm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button>
+      <div class="ai-body" id="s2" role="region" aria-labelledby="s2b"><div><div class="ai-in">
+        <p>Implant crowns, bridges and restorations. Tell us the implant system and connection in your case notes.</p>
+        <div class="pic"><img src="https://images.unsplash.com/photo-1771442873035-474765b40ac6?w=800&q=65&auto=format" alt="" loading="lazy"></div>
+        <div class="send"><b>What to send us</b><ul><li>Scan with scan body, or an impression</li><li>Implant system and connection</li><li>Screw or cement retained</li></ul><a href="#contact" data-open-tab="price">Ask for prices</a></div>
+      </div></div></div>
+    </div>
+    <div class="ai">
+      <button class="ai-btn" aria-expanded="false" aria-controls="s3" id="s3b"><span class="n">03</span><span class="t">Dentures</span><span class="pm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button>
+      <div class="ai-body" id="s3" role="region" aria-labelledby="s3b"><div><div class="ai-in">
+        <p>Full and partial dentures, with each stage agreed with your practice.</p>
+        <div class="pic"><img src="https://images.unsplash.com/photo-1562330743-fbc6ef07ca78?w=800&q=65&auto=format" alt="" loading="lazy"></div>
+        <div class="send"><b>What to send us</b><ul><li>Impressions or scans</li><li>Bite registration</li><li>Tooth shade and mould</li></ul><a href="#contact" data-open-tab="price">Ask for prices</a></div>
+      </div></div></div>
+    </div>
+    <div class="ai">
+      <button class="ai-btn" aria-expanded="false" aria-controls="s4" id="s4b"><span class="n">04</span><span class="t">Digital design</span><span class="pm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button>
+      <div class="ai-body" id="s4" role="region" aria-labelledby="s4b"><div><div class="ai-in">
+        <p>CAD design from your intraoral scans, uploaded straight to the secure portal.</p>
+        <div class="pic"><img src="https://images.unsplash.com/photo-1600170311833-c2cf5280ce49?w=800&q=65&auto=format" alt="" loading="lazy"></div>
+        <div class="send"><b>What to send us</b><ul><li>STL, PLY or OBJ files</li><li>Photos if useful</li><li>PDF prescription</li></ul><a href="#how">How it works</a></div>
+      </div></div></div>
     </div>
   </div>
 </section>
 
-<section class="band" id="services" aria-labelledby="svc-h">
-  <div class="wrap">
-    <h2 class="sec-h" id="svc-h">Everything your practice sends us.</h2>
-    <p class="sec-p">Tell us what you need in the case instructions, and we'll come back to you with any questions before we start.</p>
-    <div class="svc">
-      <article class="tile" data-wipe style="--t:0ms"><div class="ph"><img src="https://images.unsplash.com/photo-1777444270707-850bfe730c10?w=700&q=65&auto=format" alt="" loading="lazy" width="700" height="560"></div><div class="tx"><h3><a href="#contact" data-open-tab="price">Crowns &amp; bridges</a></h3><p>Single units to full-arch bridgework.</p><span class="go" aria-hidden="true">Ask for prices <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></article>
-      <article class="tile" data-wipe style="--t:90ms"><div class="ph"><img src="https://images.unsplash.com/photo-1771442873035-474765b40ac6?w=700&q=65&auto=format" alt="" loading="lazy" width="700" height="560"></div><div class="tx"><h3><a href="#contact" data-open-tab="price">Implant work</a></h3><p>Implant crowns, bridges and restorations.</p><span class="go" aria-hidden="true">Ask for prices <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></article>
-      <article class="tile" data-wipe style="--t:160ms"><div class="ph"><img src="https://images.unsplash.com/photo-1562330743-fbc6ef07ca78?w=700&q=65&auto=format" alt="" loading="lazy" width="700" height="560"></div><div class="tx"><h3><a href="#contact" data-open-tab="price">Dentures</a></h3><p>Full and partial dentures.</p><span class="go" aria-hidden="true">Ask for prices <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></article>
-      <article class="tile" data-wipe style="--t:210ms"><div class="ph"><img src="https://images.unsplash.com/photo-1600170311833-c2cf5280ce49?w=700&q=65&auto=format" alt="" loading="lazy" width="700" height="560"></div><div class="tx"><h3><a href="#digital">Digital design</a></h3><p>CAD design from your intraoral scans.</p><span class="go" aria-hidden="true">How it works <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></article>
+<div class="frame">
+  <section class="steps" id="how" aria-labelledby="how-h">
+    <span class="label">How it works</span>
+    <h2 class="sec-h" id="how-h" style="margin:0 auto">Send a digital case in three steps.</h2>
+    <div class="cards" data-cards>
+      <div class="card" style="--rot:-4deg"><div class="pic"><img src="https://images.unsplash.com/photo-1600170311833-c2cf5280ce49?w=700&q=65&auto=format" alt="" loading="lazy"></div><div class="cap"><i>01</i><div><b>Create your practice account</b><span>One login for your team, every case in one place.</span></div></div></div>
+      <div class="card" style="--rot:1.5deg"><div class="pic"><img src="https://images.unsplash.com/photo-1555085575-47bd89db1be4?w=700&q=65&auto=format" alt="" loading="lazy"></div><div class="cap"><i>02</i><div><b>Upload the scan and notes</b><span>Large files upload in the background and resume if the connection drops.</span></div></div></div>
+      <div class="card" style="--rot:4deg"><div class="pic"><img src="https://images.unsplash.com/photo-1777444270707-850bfe730c10?w=700&q=65&auto=format" alt="" loading="lazy"></div><div class="cap"><i>03</i><div><b>Get a "case received" email</b><span>Sent the moment your case reaches us.</span></div></div></div>
     </div>
-  </div>
-</section>
+    <div class="files" aria-label="Accepted files">We accept <span>STL</span><span>PLY</span><span>OBJ</span><span>Photos</span><span>PDF prescriptions</span></div>
+  </section>
 
-<section class="band digital" id="digital" aria-labelledby="dig-h">
-  <div class="wrap dig-grid">
-    <div class="dig-ph" data-wipe><img src="https://images.unsplash.com/photo-1555085575-47bd89db1be4?w=1100&q=65&auto=format" alt="A dental milling machine at work" loading="lazy" width="1100" height="880"></div>
-    <div>
-      <h2 class="sec-h" id="dig-h">Send digital cases in three steps.</h2>
-      <ol class="steps-l">
-        <li><span class="n">1</span><div><b>Create your practice account</b><span>One login for your team, with every case in one place.</span></div></li>
-        <li><span class="n">2</span><div><b>Upload the scan and instructions</b><span>Large files upload in the background and resume if the connection drops.</span></div></li>
-        <li><span class="n">3</span><div><b>Get a "case received" confirmation</b><span>By email, the moment your case reaches us.</span></div></li>
-      </ol>
-      <div class="files" aria-label="Accepted files"><span>STL</span><span>PLY</span><span>OBJ</span><span>Photos</span><span>PDF prescriptions</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="band portal" id="portal" aria-labelledby="po-h">
-  <div class="wrap portal-grid">
-    <div>
-      <h2 class="sec-h" id="po-h">A secure portal for your cases.</h2>
-      <p class="sec-p">Your practice sees only its own cases. Files are stored in the UK and never shared by public link.</p>
-      <ul class="sec-list">
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2.4"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Files encrypted in transit and at rest, stored in a UK data centre</li>
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.3-3.6 4-5 7-5s5.7 1.4 7 5"/></svg>Each practice sees only its own cases, with two-factor login</li>
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h10l4 4v12H5z"/><path d="M9 12h6M9 16h4"/></svg>Every upload and download is logged</li>
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Built for UK GDPR: case references instead of patient names</li>
-      </ul>
-    </div>
-    <div>
-      <span class="demo-tag">Interactive preview, demo data only</span>
-      <div class="app" role="group" aria-label="Portal preview">
-        <div class="app-top"><span class="dots"><i></i><i></i><i></i></span><b>GMG Portal</b><span>Example Dental Practice</span></div>
-        <div class="app-body">
-          <div class="app-side"><a href="#portal" class="on">New case</a><a href="#portal">My cases</a><a href="#portal">Invoices</a><a href="#portal">Practice team</a></div>
-          <div class="app-main">
-            <h3>New case</h3><p class="meta">Case reference GMG-2027-0142</p>
-            <div class="field-row"><div class="fake"><small>Work type</small>Implant crown, UR6</div><div class="fake"><small>Shade</small>A2</div></div>
-            <div class="fake" style="margin-top:10px"><small>Instructions</small>Screw-retained, zirconia. Please call before finishing.</div>
-            <button class="drop" type="button" id="drop"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span><span><b>Upload scan files</b><span>Click to try the demo upload</span></span></button>
-            <div class="upl" id="upl" hidden>
-              <div class="upl-row"><span class="f">STL</span><div><div>upper_arch.stl</div><div class="bar"><i></i></div></div><em>0%</em></div>
-              <div class="upl-row"><span class="f">STL</span><div><div>lower_arch.stl</div><div class="bar"><i></i></div></div><em>0%</em></div>
+  <section class="portal" id="portal" aria-labelledby="po-h">
+    <div class="in-w portal-grid">
+      <div>
+        <span class="label">Dentist portal</span>
+        <h2 class="sec-h" id="po-h">A secure home for your cases.</h2>
+        <p class="sec-p">Your practice sees only its own cases. Files are stored in the UK and never shared by public link.</p>
+        <ul class="sec-list">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2.4"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Files encrypted in transit and at rest, stored in a UK data centre</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.3-3.6 4-5 7-5s5.7 1.4 7 5"/></svg>Each practice sees only its own cases, with two-factor login</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h10l4 4v12H5z"/><path d="M9 12h6M9 16h4"/></svg>Every upload and download is logged</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Built for UK GDPR: case references instead of patient names</li>
+        </ul>
+      </div>
+      <div>
+        <span class="demo-tag">Interactive preview, demo data only</span>
+        <div class="app" role="group" aria-label="Portal preview">
+          <div class="app-top"><span class="dots"><i></i><i></i><i></i></span><b>GMG Portal</b><span>Example Dental Practice</span></div>
+          <div class="app-body">
+            <div class="app-side"><a href="#portal" class="on">New case</a><a href="#portal">My cases</a><a href="#portal">Invoices</a><a href="#portal">Practice team</a></div>
+            <div class="app-main">
+              <h3>New case</h3><p class="meta">Case reference GMG-2027-0142</p>
+              <div class="field-row"><div class="fake"><small>Work type</small>Implant crown, UR6</div><div class="fake"><small>Shade</small>A2</div></div>
+              <div class="fake" style="margin-top:10px"><small>Instructions</small>Screw-retained, zirconia. Please call before finishing.</div>
+              <button class="drop" type="button" id="drop"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span><span><b>Upload scan files</b><span>Click to try the demo upload</span></span></button>
+              <div class="upl" id="upl" hidden>
+                <div class="upl-row"><span class="f">STL</span><div><div>upper_arch.stl</div><div class="bar"><i></i></div></div><em>0%</em></div>
+                <div class="upl-row"><span class="f">STL</span><div><div>lower_arch.stl</div><div class="bar"><i></i></div></div><em>0%</em></div>
+              </div>
+              <div class="receipt" id="receipt" role="status"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9CC0FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Case received by GMG</b><span>Confirmation sent to the practice email</span></div></div>
             </div>
-            <div class="receipt" id="receipt" role="status"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5FD0BF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Case received by GMG</b><span>Confirmation sent to the practice email</span></div></div>
           </div>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="band contact" id="contact" aria-labelledby="ct-h">
-  <div class="wrap center">
+  <section class="contact" id="contact" aria-labelledby="ct-h">
+    <span class="label">Get started</span>
     <h2 class="sec-h" id="ct-h">Start working with GMG.</h2>
     <p class="sec-p">Ask for our price list, request a postage label or collection for impressions, or send us a question.</p>
-    <div class="forms" style="text-align:left">
+    <div class="forms">
       <div class="tabs" role="tablist" aria-label="Request type">
         <button role="tab" id="t-price" aria-controls="p-price" aria-selected="true" data-tab="price">Price list</button>
         <button role="tab" id="t-collect" aria-controls="p-collect" aria-selected="false" data-tab="collect">Label or collection</button>
@@ -358,7 +452,7 @@ footer .note{color:#8C9A9F;font-size:12.5px;margin-top:8px;max-width:60ch}
             <div><label class="lbl" for="pc">Postcode</label><input class="in" id="pc" name="postcode" autocomplete="postal-code" required></div>
           </div>
           <p class="err-sum" role="alert"></p>
-          <div class="form-foot"><small>We only use these details to reply to you.</small><button class="btn btn-acc" type="submit">Email me the price list</button></div>
+          <div class="form-foot"><small>We only use these details to reply to you.</small><button class="btn btn-blue" type="submit">Email me the price list</button></div>
         </form>
         <form class="panel" role="tabpanel" id="p-collect" aria-labelledby="t-collect" novalidate data-kind="collect" hidden>
           <p class="lbl" id="cw" style="margin-top:0">How would you like to send it?</p>
@@ -373,7 +467,7 @@ footer .note{color:#8C9A9F;font-size:12.5px;margin-top:8px;max-width:60ch}
             <div><label class="lbl" for="cpc">Postcode</label><input class="in" id="cpc" name="postcode" autocomplete="postal-code" required></div>
           </div>
           <p class="err-sum" role="alert"></p>
-          <div class="form-foot"><small>Please don't include patient names here. Use your own case reference.</small><button class="btn btn-acc" type="submit">Send my request</button></div>
+          <div class="form-foot"><small>Please don't include patient names here. Use your own case reference.</small><button class="btn btn-blue" type="submit">Send my request</button></div>
         </form>
         <form class="panel" role="tabpanel" id="p-ask" aria-labelledby="t-ask" novalidate data-kind="ask" hidden>
           <div class="g2">
@@ -382,24 +476,55 @@ footer .note{color:#8C9A9F;font-size:12.5px;margin-top:8px;max-width:60ch}
           </div>
           <label class="lbl" for="am">Your question</label><textarea class="in" id="am" name="message" required></textarea>
           <p class="err-sum" role="alert"></p>
-          <div class="form-foot"><small>We usually reply by email.</small><button class="btn btn-acc" type="submit">Send question</button></div>
+          <div class="form-foot"><small>We usually reply by email.</small><button class="btn btn-blue" type="submit">Send question</button></div>
         </form>
       </div>
+    </div>
+  </section>
+</div>
+
+<section class="faq in-w" id="faq" aria-labelledby="faq-h">
+  <div class="faq-grid">
+    <div class="side">
+      <span class="label">FAQs</span>
+      <h2 class="sec-h" id="faq-h">Lab questions, answered.</h2>
+      <p>Can't find what you need? Send us a question and we'll reply by email.</p>
+      <div class="pic"><img src="https://images.unsplash.com/photo-1771442873035-474765b40ac6?w=700&q=65&auto=format" alt="" loading="lazy"></div>
+    </div>
+    <div class="acc" data-acc>
+      <div class="ai open"><button class="ai-btn" aria-expanded="true" aria-controls="f1" id="f1b"><span class="t">Do you work with practices across the UK?</span><span class="pm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="ai-body" id="f1" role="region" aria-labelledby="f1b"><div><div class="ai-in">Yes. Digital cases can come from anywhere through the portal, and for impressions we send a postage label or arrange a collection.</div></div></div></div>
+      <div class="ai"><button class="ai-btn" aria-expanded="false" aria-controls="f2" id="f2b"><span class="t">Which scan files do you accept?</span><span class="pm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="ai-body" id="f2" role="region" aria-labelledby="f2b"><div><div class="ai-in">STL, PLY and OBJ files, plus photos and PDF prescriptions. Upload them with the case in the portal.</div></div></div></div>
+      <div class="ai"><button class="ai-btn" aria-expanded="false" aria-controls="f3" id="f3b"><span class="t">How do I send a physical impression?</span><span class="pm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="ai-body" id="f3" role="region" aria-labelledby="f3b"><div><div class="ai-in">Use the "Label or collection" form. Choose a postage label or a collection from your practice, and we'll email you the details.</div></div></div></div>
+      <div class="ai"><button class="ai-btn" aria-expanded="false" aria-controls="f4" id="f4b"><span class="t">How are patient files kept secure?</span><span class="pm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="ai-body" id="f4" role="region" aria-labelledby="f4b"><div><div class="ai-in">Files are encrypted and stored in the UK, each practice sees only its own cases, and cases use your own reference instead of patient names.</div></div></div></div>
+      <div class="ai"><button class="ai-btn" aria-expanded="false" aria-controls="f5" id="f5b"><span class="t">How do I get your prices?</span><span class="pm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="ai-body" id="f5" role="region" aria-labelledby="f5b"><div><div class="ai-in">Request the price list above and we'll email our current UK prices to your practice.</div></div></div></div>
     </div>
   </div>
 </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div><b>GMG Solutions Limited</b><p style="margin-top:6px">Dental laboratory services for UK practices. Registered in England and Wales, company no. 09844901.</p><p class="note">Concept preview made for GMG's Upwork brief. Photos are stock, the portal is a demo with sample data, and wording is a draft for Cesare to edit.</p></div>
-    <div style="display:flex;gap:22px;align-items:flex-start"><a href="#">Privacy</a><a href="#">Terms</a><a href="#contact">Contact</a></div>
-  </div>
-</footer>
+<div class="frame">
+  <footer class="foot">
+    <div class="fp ice">
+      <h2>Ready to send your first case?</h2>
+      <a class="btn btn-blue" href="#contact" data-open-tab="collect">Send a case</a>
+      <div class="word" aria-hidden="true">GMG</div>
+    </div>
+    <div class="fp blue">
+      <div class="fcols">
+        <div><b>Services</b><a href="#services">Crowns and bridges</a><a href="#services">Implant work</a><a href="#services">Dentures</a><a href="#services">Digital design</a></div>
+        <div><b>Practices</b><a href="#portal">Portal sign in</a><a href="#contact" data-open-tab="collect">Label or collection</a><a href="#contact" data-open-tab="price">Price list</a><a href="#faq">FAQs</a></div>
+      </div>
+      <div class="legal">
+        <p>GMG Solutions Limited. Registered in England and Wales, company no. 09844901.</p>
+        <p class="note">Concept preview made for GMG's Upwork brief. Photos are stock, the portal is a demo with sample data, and wording is a draft for Cesare to edit.</p>
+      </div>
+    </div>
+  </footer>
+</div>
 
 <div class="mbar" role="region" aria-label="Quick actions">
   <a class="btn btn-line" href="#contact" data-open-tab="price">Price list</a>
-  <a class="btn btn-acc" href="#contact" data-open-tab="collect">Send a case</a>
+  <a class="btn btn-blue" href="#contact" data-open-tab="collect">Send a case</a>
 </div>
 
 <script>
@@ -408,15 +533,24 @@ footer .note{color:#8C9A9F;font-size:12.5px;margin-top:8px;max-width:60ch}
   var top = document.querySelector('.top');
   addEventListener('scroll', function(){ top.classList.toggle('scrolled', scrollY > 8); }, {passive:true});
 
-  // image wipes: watch the parent, since clipped elements are invisible to the observer
-  var wipes = document.querySelectorAll('[data-wipe]');
+  var rv = document.querySelectorAll('[data-rv],[data-cards]');
   if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (!e.isIntersecting) return; io.unobserve(e.target); (e.target.__w||[]).forEach(function(el){ el.classList.add('seen'); }); }); }, {threshold:.12});
-    wipes.forEach(function(el){ var p = el.parentElement; (p.__w = p.__w || []).push(el); });
-    new Set([].map.call(wipes, function(el){ return el.parentElement; })).forEach(function(p){ io.observe(p); });
-  } else wipes.forEach(function(el){ el.classList.add('seen'); });
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } }); }, {threshold:.15});
+    rv.forEach(function(el){ io.observe(el); });
+  } else rv.forEach(function(el){ el.classList.add('seen'); });
 
-  // tabs with a fixed panel height (tallest panel) so the section never jumps
+  document.querySelectorAll('[data-acc]').forEach(function(acc){
+    var items = [].slice.call(acc.querySelectorAll('.ai'));
+    items.forEach(function(it){
+      var b = it.querySelector('.ai-btn');
+      b.addEventListener('click', function(){
+        var open = !it.classList.contains('open');
+        items.forEach(function(o){ o.classList.remove('open'); o.querySelector('.ai-btn').setAttribute('aria-expanded','false'); });
+        if (open) { it.classList.add('open'); b.setAttribute('aria-expanded','true'); }
+      });
+    });
+  });
+
   var tabs = [].slice.call(document.querySelectorAll('[role=tab]')), panels = document.getElementById('panels');
   function lock(){
     panels.style.minHeight = '';
@@ -434,7 +568,6 @@ footer .note{color:#8C9A9F;font-size:12.5px;margin-top:8px;max-width:60ch}
   select('price'); lock(); addEventListener('resize', lock); if (document.fonts) document.fonts.ready.then(lock);
   document.querySelectorAll('[data-open-tab]').forEach(function(a){ a.addEventListener('click', function(){ select(a.dataset.openTab); }); });
 
-  // forms: validate, then a real thank-you
   var MSG = { price:['Price list on its way.','We\'ll email our current UK price list to {email}.'], collect:['Request received.','We\'ll email {email} with your postage label or collection details.'], ask:['Thanks, we\'ve got your question.','We\'ll reply to {email} as soon as we can.'] };
   document.querySelectorAll('.panel').forEach(function(f){
     f.addEventListener('submit', function(e){
@@ -452,7 +585,6 @@ footer .note{color:#8C9A9F;font-size:12.5px;margin-top:8px;max-width:60ch}
   });
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 
-  // portal demo: fake upload with progress, then the receipt
   var drop = document.getElementById('drop'), upl = document.getElementById('upl'), rec = document.getElementById('receipt'), busy = false;
   drop.addEventListener('click', function(){
     if (busy) return; busy = true; drop.classList.add('on'); upl.hidden = false; rec.classList.remove('show');
