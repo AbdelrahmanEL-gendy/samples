@@ -789,7 +789,7 @@ if (FT_IDS.gtm) { (function(w,d,s,l,i){w[l].push({'gtm.start':new Date().getTime
         host.innerHTML = '<div class="done" role="status">' +
           '<div class="tick"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2F6B4F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>' +
           '<h3>' + (out ? 'Thanks, ' + first + '. You\'re on our list.' : 'Thank you, ' + first + '. You\'re booked in.') + '</h3>' +
-          '<p>' + (out ? 'We don\'t serve your ZIP yet, but we\'ll email you as soon as we do.' : 'We\'ll text ' + esc(data.mobile) + ' shortly to confirm a time for your free visit.') + '</p>' +
+          '<p>' + (out ? 'We don\'t serve your ZIP yet, but we\'ll email you as soon as we do.' : 'We\'ll text ' + esc(fmtPhone(data.mobile)) + ' shortly to confirm a time for your free visit.') + '</p>' +
           (out ? '' :
           '<dl class="sum"><div><dt>Floor</dt><dd>' + esc(data.product) + '</dd></div><div><dt>Rooms</dt><dd>' + esc(data.rooms) + '</dd></div><div><dt>ZIP</dt><dd>' + esc(data.zip) + '</dd></div></dl>' +
           '<ol class="next"><li><b>We confirm your visit</b><span>By text, at a time that suits you.</span></li><li><b>Your consultant visits</b><span>Samples, a full measure and a written price on the spot.</span></li></ol>') +
@@ -800,6 +800,7 @@ if (FT_IDS.gtm) { (function(w,d,s,l,i){w[l].push({'gtm.start':new Date().getTime
     });
     show();
   }
+  function fmtPhone(v){ var d = String(v).replace(/\D/g,'').slice(-10); return d.length === 10 ? '(' + d.slice(0,3) + ') ' + d.slice(3,6) + '-' + d.slice(6) : v; }
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 
   var cmp = document.getElementById('compare'), rng = document.getElementById('ba-range');
