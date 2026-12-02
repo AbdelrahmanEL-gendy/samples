@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diggspace hero concept</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#0064f0;--blue-d:#0050c4;--ink:#0f1a2e;--muted:#55607a;--paper:#fbf8f3;--line:rgba(15,26,46,.1);--orange:#f15a24;--sun:#fbb03b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter Tight',system-ui,sans-serif;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:22px 56px;max-width:1440px;margin:0 auto}
+.nav img{height:30px}
+.links{display:flex;gap:34px;font-size:15px;font-weight:500;color:var(--muted)}
+.ctas{display:flex;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;font-weight:600;font-size:15px;padding:13px 22px;text-decoration:none;white-space:nowrap}
+.btn-p{background:var(--blue);color:#fff;box-shadow:0 10px 24px -10px rgba(0,100,240,.6)}
+.btn-g{border:1.5px solid var(--line);color:var(--ink);background:#fff}
+.burger{display:none}
+.hero{max-width:1440px;margin:0 auto;padding:36px 56px 40px;display:grid;grid-template-columns:1fr 1.05fr;gap:64px;align-items:center}
+h1{font-size:72px;line-height:1.02;letter-spacing:-.035em;font-weight:800;text-wrap:balance;max-width:12ch}
+h1 span{color:var(--blue)}
+.sub{margin-top:22px;font-size:20px;line-height:1.5;color:var(--muted);max-width:30ch}
+.row{display:flex;gap:12px;margin-top:34px}
+.row .btn{font-size:17px;padding:17px 28px}
+.note{margin-top:16px;font-size:14px;color:var(--muted)}
+.video{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:5/4;box-shadow:0 40px 80px -40px rgba(15,26,46,.45)}
+.video img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.video:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(10,20,40,.55))}
+.play{position:absolute;left:24px;bottom:24px;z-index:2;display:flex;align-items:center;gap:14px;color:#fff;font-weight:600;font-size:16px}
+.play i{width:56px;height:56px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.play i:before{content:"";border-left:16px solid var(--blue);border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.play small{display:block;font-weight:500;opacity:.85;font-size:13px}
+.muted{position:absolute;right:20px;top:20px;z-index:2;background:rgba(255,255,255,.9);border-radius:999px;font-size:12px;font-weight:600;padding:7px 12px}
+.switch{max-width:1440px;margin:0 auto;padding:8px 56px 0;display:flex;align-items:center;gap:22px}
+.switch p{font-size:15px;font-weight:600}
+.tabs{display:flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px}
+.tabs b{font-size:15px;font-weight:600;padding:10px 20px;border-radius:999px;color:var(--muted)}
+.tabs b.on{background:var(--ink);color:#fff}
+.logos{max-width:1440px;margin:0 auto;padding:34px 56px 40px;display:flex;align-items:center;gap:40px}
+.logos span{font-size:13px;color:var(--muted);white-space:nowrap}
+.logos img{height:44px;filter:grayscale(1);opacity:.7;mix-blend-mode:multiply}
+@media (max-width:767px){
+ .nav{padding:16px 16px}.nav img{height:24px}.links,.ctas .btn-g,.ctas .btn-p{display:none}
+ .burger{display:block;width:40px;height:40px;border-radius:12px;background:#fff;border:1px solid var(--line);position:relative}
+ .burger:before,.burger:after{content:"";position:absolute;left:11px;right:11px;height:2px;background:var(--ink);top:15px}.burger:after{top:22px}
+ .hero{grid-template-columns:1fr;padding:4px 16px 16px;gap:26px}
+ .video{order:-1;aspect-ratio:4/3;border-radius:22px}
+ .play i{width:46px;height:46px}
+ h1{font-size:40px}
+ .sub{font-size:17px;margin-top:14px}
+ .row{flex-direction:column;margin-top:24px}.row .btn{justify-content:center;padding:16px}
+ .switch{padding:8px 16px 0;flex-direction:column;align-items:flex-start;gap:10px}
+ .tabs{width:100%}.tabs b{flex:1;text-align:center;padding:10px 6px;font-size:13px}
+ .logos{display:none}
+}
+</style></head><body>
+<header class="nav">
+ <img src="logo.svg" alt="Diggspace">
+ <nav class="links"><span>Product</span><span>Pricing</span><span>Customers</span><span>Blog</span><span>About</span></nav>
+ <div class="ctas"><a class="btn btn-g">Start free trial</a><a class="btn btn-p">Book a demo</a><span class="burger"></span></div>
+</header>
+<main class="hero">
+ <div>
+  <h1>Microsoft 365, <span>where your people meet.</span></h1>
+  <p class="sub">One hub for internal communication, engagement and adoption, built on the tools you already pay for.</p>
+  <div class="row"><a class="btn btn-p">Book a demo</a><a class="btn btn-g">Start free trial</a></div>
+ </div>
+ <div class="video">
+  <img src="team-crop.jpg" alt="">
+  <span class="muted">Playing muted</span>
+  <div class="play"><i></i><div>Watch with sound<small>Video for leaders</small></div></div>
+ </div>
+</main>
+<section class="switch">
+ <p>See the video made for you:</p>
+ <div class="tabs"><b class="on">Leaders</b><b>Comms &amp; HR</b><b>IT</b></div>
+</section>
+<section class="logos">
+ <span>Trusted by teams at</span>
+ <img src="msc_logo_a8e2a0adcb.png" alt="MSC"><img src="medway_logo_14dd49672a.png" alt="Medway"><img src="sporttv_logo_389d864d66.png" alt="Sport TV"><img src="nhood_logo_c2d332b636.png" alt="Nhood"><img src="victoria_logo_a393797d75.png" alt="Victoria"><img src="bca_logo_horizontal_91b963404e.png" alt="BCA">
+</section>
+</body></html>
