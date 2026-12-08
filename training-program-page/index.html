@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grant Writing Certificate | Northline Institute (sample program page)</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Sample program page template for a professional training organization: one clear enrollment path per program.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --tint:#f3f6f4; --ink:#17212b; --ink-2:#3b4652; --muted:#5a6470; --rule:#dce2de;
+  --green:#1d5a46; --green-2:#164837; --green-soft:#e3efe9; --sun:#f3cf55;
+  --serif:"Source Serif 4",Georgia,serif; --sans:"Public Sans",system-ui,sans-serif;
+  --wrap:1200px; --gut:clamp(16px,4vw,40px); --r:8px;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--green)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+:focus-visible{outline:3px solid #1d5a46;outline-offset:3px;border-radius:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;text-wrap:balance;line-height:1.15}
+p,li{text-wrap:pretty}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:10px 14px;z-index:30}
+.skip:focus{left:8px}
+.num{font-variant-numeric:tabular-nums}
+
+/* header */
+.top{border-bottom:1px solid var(--rule);background:#fff;position:sticky;top:0;z-index:20}
+.top .wrap{display:flex;align-items:center;gap:28px;height:76px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:600 19px/1.3 var(--serif)}
+.logo svg{width:30px;height:30px;color:var(--green)}
+.logo small{display:block;font:500 12px/1.2 var(--sans);color:var(--muted)}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{color:var(--ink-2);text-decoration:none;font-weight:500;font-size:16px;padding:10px 12px;border-radius:6px}
+.nav a:hover{background:var(--tint);color:var(--ink)}
+.nav a[aria-current]{color:var(--green);box-shadow:inset 0 -2px 0 var(--green);border-radius:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:var(--r);font:600 16px/1.2 var(--sans);text-decoration:none;transition:background-color .18s ease-out,border-color .18s ease-out}
+.btn:active{transform:scale(.97)}
+.btn svg{width:16px;height:16px;flex:none}
+.btn-main{background:var(--green);color:#fff}
+.btn-main:hover{background:var(--green-2)}
+.btn-ghost{border:1.5px solid var(--green);color:var(--green);background:#fff}
+.btn-ghost:hover{background:var(--green-soft)}
+.top .btn{min-height:44px;padding:0 18px;font-size:15px}
+.menu{display:none}
+
+/* breadcrumb + hero */
+.crumbs{padding-top:20px;font-size:14px;color:var(--muted)}
+.crumbs ol{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.crumbs li+li::before{content:"/";margin-right:6px;color:#9aa3ac}
+.crumbs a{color:var(--ink-2)}
+.hero{padding:28px 0 64px;border-bottom:1px solid var(--rule)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:clamp(32px,5vw,72px);align-items:start}
+.cat{font-weight:600;font-size:15px;color:var(--green);margin-bottom:12px}
+.hero h1{font-size:clamp(38px,4.6vw,60px);max-width:18ch}
+.out{font-size:clamp(18px,1.6vw,21px);color:var(--ink-2);margin:20px 0 32px;max-width:52ch}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--rule);border-radius:var(--r);overflow:hidden}
+.facts div{padding:16px 18px;border-left:1px solid var(--rule)}
+.facts div:first-child{border-left:0}
+.facts dt{font-size:14px;color:var(--muted)}
+.facts dd{margin:4px 0 0;font-weight:600;font-size:17px;line-height:1.35}
+
+/* enrollment panel: the one bold thing */
+.enroll{border:2px solid var(--green);border-radius:12px;background:#fff;position:sticky;top:96px;overflow:hidden}
+.enroll header{background:var(--green);color:#fff;padding:18px 22px}
+.enroll header h2{font:600 21px/1.3 var(--serif);color:#fff}
+.enroll header p{font-size:15px;color:#d6e8e0;margin-top:4px}
+.sessions{list-style:none;padding:8px}
+.sessions li{position:relative;display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:14px;border-radius:8px;transition:background-color .18s ease-out}
+.sessions li:hover{background:var(--tint)}
+.sessions li+li{border-top:1px solid var(--rule)}
+.sessions li:hover+li{border-top-color:transparent}
+.sessions a{color:var(--ink);text-decoration:none;font-weight:600}
+.sessions a::after{content:"";position:absolute;inset:0;border-radius:8px}
+.sessions .d{grid-column:1;font-size:15px;color:var(--muted)}
+.seat{grid-row:1/3;grid-column:2;align-self:center;font-size:14px;font-weight:600;padding:6px 10px;border-radius:999px;white-space:nowrap}
+.seat.open{background:var(--green-soft);color:var(--green-2)}
+.seat.low{background:#fdf1c4;color:#6b5200}
+.seat.full{background:#eef0f2;color:var(--muted)}
+.sessions li.is-full a{color:var(--muted)}
+.enroll .go{padding:6px 22px 22px}
+.enroll .go .btn{width:100%}
+.enroll .go p{font-size:14px;color:var(--muted);margin-top:10px;text-align:center}
+.enroll .help{border-top:1px solid var(--rule);padding:14px 22px;font-size:15px;color:var(--ink-2)}
+
+/* sections */
+.sec{padding:clamp(64px,8vw,104px) 0}
+.sec.tint{background:var(--tint)}
+.narrow{max-width:760px}
+.sec h2{font-size:clamp(30px,3.2vw,42px);max-width:22ch}
+.sec .intro{color:var(--ink-2);margin-top:14px;max-width:60ch}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px)}
+.fit{list-style:none;padding:0;margin-top:28px;display:grid;gap:14px}
+.fit li{display:grid;grid-template-columns:24px 1fr;gap:12px}
+.fit svg{width:22px;height:22px;color:var(--green);margin-top:3px}
+
+/* modules: a real sequence */
+.mods{list-style:none;padding:0;margin-top:40px;counter-reset:m;border-top:1px solid var(--rule)}
+.mods li{counter-increment:m;display:grid;grid-template-columns:64px minmax(0,1fr) 120px;gap:8px 24px;padding:24px 0;border-bottom:1px solid var(--rule)}
+.mods li::before{content:counter(m);font:600 28px/1 var(--serif);color:var(--green)}
+.mods h3{font-size:22px}
+.mods p{color:var(--ink-2);margin-top:6px;max-width:60ch}
+.mods .wk{font-size:15px;color:var(--muted);text-align:right}
+
+/* steps */
+.steps{list-style:none;padding:0;margin-top:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;counter-reset:s}
+.steps li{counter-increment:s;background:#fff;border:1px solid var(--rule);border-radius:12px;padding:28px}
+.steps li::before{content:"Step " counter(s);display:block;font-weight:600;font-size:15px;color:var(--green);margin-bottom:10px}
+.steps h3{font-size:21px}
+.steps p{color:var(--ink-2);margin-top:8px}
+
+/* faculty */
+.fac{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px}
+.fac article{display:grid;grid-template-columns:56px 1fr;gap:16px;align-items:start}
+.ini{width:56px;height:56px;border-radius:50%;background:var(--green-soft);color:var(--green-2);display:grid;place-items:center;font:600 19px/1 var(--serif)}
+.fac h3{font:600 18px/1.3 var(--sans)}
+.fac p{font-size:15px;color:var(--ink-2);margin-top:4px}
+
+/* faq */
+.faq{margin-top:32px;border-top:1px solid var(--rule)}
+.faq details{border-bottom:1px solid var(--rule)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:20px 0;font-weight:600;font-size:18px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";width:12px;height:12px;flex:none;margin-top:7px;border-right:2px solid var(--green);border-bottom:2px solid var(--green);transform:rotate(45deg);transition:transform .2s ease-out}
+.faq details[open] summary::after{transform:rotate(-135deg)}
+.faq details p{padding:0 0 22px;color:var(--ink-2);max-width:64ch}
+
+/* related posts: blog template preview */
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px}
+.post{position:relative;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:#fff;transition:border-color .18s ease-out,box-shadow .18s ease-out}
+.post:hover{border-color:var(--green);box-shadow:0 10px 30px -18px rgba(23,33,43,.4)}
+.post:focus-within{border-color:var(--green)}
+.thumb{aspect-ratio:16/9;background:var(--green-soft);display:grid;place-items:center;color:var(--green)}
+.thumb svg{width:48px;height:48px;opacity:.8}
+.post div.b{padding:22px}
+.post .meta{font-size:14px;color:var(--muted)}
+.post h3{font-size:20px;margin-top:8px}
+.post h3 a{color:var(--ink);text-decoration:none}
+.post h3 a::after{content:"";position:absolute;inset:0}
+.post:hover h3 a{text-decoration:underline;text-underline-offset:4px}
+.more{margin-top:28px}
+
+/* closing CTA */
+.close{background:var(--green);color:#fff;padding:clamp(56px,7vw,88px) 0}
+.close .wrap{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+.close h2{color:#fff;font-size:clamp(28px,3vw,40px);max-width:22ch}
+.close p{color:#d6e8e0;margin-top:10px}
+.close .btn{background:#fff;color:var(--green-2)}
+.close .btn:hover{background:var(--sun)}
+
+/* footer */
+footer{background:var(--ink);color:#c9d0d6;padding:56px 0 32px;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:32px}
+footer .logo{color:#fff}
+footer .logo small{color:#aab3bb}
+footer h2{font:600 15px/1.3 var(--sans);color:#fff;margin-bottom:10px}
+footer nav{display:grid;gap:2px}
+footer nav a{color:#c9d0d6;text-decoration:none;padding:5px 0}
+footer nav a:hover{color:#fff;text-decoration:underline}
+footer :focus-visible{outline-color:var(--sun)}
+.legal{grid-column:1/-1;border-top:1px solid #2e3a45;padding-top:22px;display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;color:#aab3bb;font-size:14px}
+
+/* mobile register bar */
+.bar{display:none}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.btn:active{transform:none}}
+
+@media (max-width:1080px){
+  .nav{display:none}
+  .menu{display:block;margin-left:auto;position:relative}
+  .menu summary{list-style:none;cursor:pointer;min-height:44px;padding:0 14px;display:flex;align-items:center;gap:8px;font-weight:600;border:1px solid var(--rule);border-radius:var(--r)}
+  .menu summary::-webkit-details-marker{display:none}
+  .menu nav{position:absolute;right:0;top:54px;width:260px;background:#fff;border:1px solid var(--rule);border-radius:12px;box-shadow:0 18px 40px -20px rgba(23,33,43,.35);padding:8px;display:grid}
+  .menu nav a{color:var(--ink);text-decoration:none;padding:12px;border-radius:6px;font-weight:500}
+  .menu nav a:hover{background:var(--tint)}
+  .hero-grid{grid-template-columns:1fr}
+  .enroll{position:static;max-width:560px}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .facts div:nth-child(3){border-left:0}
+  .facts div:nth-child(n+3){border-top:1px solid var(--rule)}
+  .two{grid-template-columns:1fr}
+  .steps,.fac,.posts{grid-template-columns:1fr 1fr}
+  footer .wrap{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  body{font-size:16px;padding-bottom:76px}
+  .top .wrap{height:64px;gap:12px}
+  .logo small{display:none}
+  .top .btn-main{display:none}
+  .mods li{grid-template-columns:44px minmax(0,1fr)}
+  .mods .wk{grid-column:2;text-align:left}
+  .steps,.fac,.posts{grid-template-columns:1fr}
+  footer .wrap{grid-template-columns:1fr}
+  .bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:25;background:#fff;border-top:1px solid var(--rule);padding:12px 16px;gap:12px;align-items:center;box-shadow:0 -8px 24px -16px rgba(23,33,43,.35)}
+  .bar p{font-size:14px;line-height:1.35;color:var(--ink-2);flex:1}
+  .bar p b{display:block;color:var(--ink)}
+  .bar .btn{min-height:48px;padding:0 18px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 26V10l12-6 12 6v16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M10 26v-9h12v9M4 26h24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <span>Northline Institute<small>Professional education since 1987</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#" aria-current="page">Programs</a>
+      <a href="#">Certifications</a>
+      <a href="#">Events</a>
+      <a href="#">Resources</a>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+    </nav>
+    <details class="menu">
+      <summary>Menu</summary>
+      <nav aria-label="Main mobile"><a href="#" aria-current="page">Programs</a><a href="#">Certifications</a><a href="#">Events</a><a href="#">Resources</a><a href="#">About</a><a href="#">Contact</a></nav>
+    </details>
+    <a class="btn btn-main" href="#register">Register</a>
+  </div>
+</header>
+
+<main id="main">
+<nav class="crumbs wrap" aria-label="Breadcrumb">
+  <ol><li><a href="#">Programs</a></li><li><a href="#">Nonprofit management</a></li><li aria-current="page">Grant Writing Certificate</li></ol>
+</nav>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="cat">Certificate program, live online</p>
+      <h1>Grant Writing Certificate</h1>
+      <p class="out">Write funder-ready proposals from the first prospect search to the final budget narrative, with feedback from working grant professionals on every draft.</p>
+      <dl class="facts">
+        <div><dt>Format</dt><dd>Live online, Tuesdays</dd></div>
+        <div><dt>Length</dt><dd>6 weeks, 18 hours</dd></div>
+        <div><dt>Credits</dt><dd>1.8 CEUs</dd></div>
+        <div><dt>Tuition</dt><dd class="num">$695</dd></div>
+      </dl>
+    </div>
+
+    <aside class="enroll" id="register" aria-labelledby="reg-h">
+      <header>
+        <h2 id="reg-h">Choose a session to register</h2>
+        <p>Registration opens on our course platform.</p>
+      </header>
+      <ul class="sessions">
+        <li><a href="#">March 3 to April 7</a><span class="d">Tuesdays, 6 to 9 pm ET</span><span class="seat open">Open</span></li>
+        <li><a href="#">April 21 to May 26</a><span class="d">Tuesdays, 6 to 9 pm ET</span><span class="seat low">4 seats left</span></li>
+        <li class="is-full"><a href="#">January 13 to February 17</a><span class="d">Waitlist only</span><span class="seat full">Full</span></li>
+      </ul>
+      <div class="go">
+        <a class="btn btn-main" href="#">Register for March 3
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="sr">(opens the course platform)</span></a>
+        <p>Group of 5 or more? <a href="#">Ask about team pricing</a></p>
+      </div>
+      <p class="help">Questions before you enroll? Call <a href="#" style="white-space:nowrap">(555) 014-2290</a> or <a href="#">send us a message</a>.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap two">
+    <div>
+      <h2>Is this program right for you?</h2>
+      <p class="intro">Built for people who write or manage proposals as part of their job and want a repeatable process, not a template.</p>
+    </div>
+    <ul class="fit">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Nonprofit staff who have been handed grant writing on top of another role</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Development officers moving from individual giving to foundation and government funding</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Consultants who want a credential to show clients</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>No prior grant experience needed. You will need about 2 hours a week outside class.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec tint">
+  <div class="wrap">
+    <h2>What you will cover, week by week</h2>
+    <p class="intro">Each week ends with a draft you submit for written feedback. By week 6 you have a complete proposal you can send.</p>
+    <ol class="mods">
+      <li><div><h3>Finding the right funders</h3><p>Prospect research, reading 990s, and deciding which opportunities are worth your time.</p></div><span class="wk">Week 1</span></li>
+      <li><div><h3>The need statement</h3><p>Turning program data into a case a reviewer can score.</p></div><span class="wk">Week 2</span></li>
+      <li><div><h3>Goals, outcomes and evaluation</h3><p>Writing objectives that are measurable and that your team can actually report on.</p></div><span class="wk">Week 3</span></li>
+      <li><div><h3>Budgets and budget narratives</h3><p>Direct and indirect costs, in-kind support, and explaining every line.</p></div><span class="wk">Week 4</span></li>
+      <li><div><h3>Government applications</h3><p>Navigating federal and state portals, compliance sections and scoring rubrics.</p></div><span class="wk">Week 5</span></li>
+      <li><div><h3>Final proposal review</h3><p>A full peer and instructor review of your complete proposal.</p></div><span class="wk">Week 6</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <h2>How enrollment works</h2>
+    <ol class="steps">
+      <li><h3>Pick a session</h3><p>Choose a start date above. Every session covers the same material with the same instructors.</p></li>
+      <li><h3>Register on our course platform</h3><p>You will create a learner account and pay by card or invoice. Employers can pay on your behalf.</p></li>
+      <li><h3>Get your welcome pack</h3><p>Within one business day you receive the class link, the reading list and your first assignment.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec tint">
+  <div class="wrap">
+    <h2>Your instructors</h2>
+    <div class="fac">
+      <article><span class="ini" aria-hidden="true">JR</span><div><h3>J. Ramos, GPC</h3><p>Grant consultant, 14 years writing for health and human services funders.</p></div></article>
+      <article><span class="ini" aria-hidden="true">DK</span><div><h3>D. Kowalski</h3><p>Former program officer at a regional community foundation.</p></div></article>
+      <article><span class="ini" aria-hidden="true">AT</span><div><h3>A. Thompson, CFRE</h3><p>Director of development for a statewide education nonprofit.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap narrow">
+    <h2>Common questions</h2>
+    <div class="faq">
+      <details><summary>Do I need to attend every live class?</summary><p>Each class is recorded and posted within 24 hours. To earn the certificate you need to attend at least four of the six sessions live and submit all six assignments.</p></details>
+      <details><summary>Can my employer pay?</summary><p>Yes. Choose "Pay by invoice" at checkout on the course platform and enter your employer's billing contact. We send the invoice the same day.</p></details>
+      <details><summary>What if I need to switch sessions?</summary><p>You can move to a later session at no charge up to 7 days before your start date. Contact us and we will transfer your registration.</p></details>
+      <details><summary>Are the CEUs accepted by my licensing board?</summary><p>Our CEUs follow the IACET standard. Check with your board for its own rules, and we can send a course outline if they ask for one.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec tint">
+  <div class="wrap">
+    <h2>From the blog</h2>
+    <div class="posts">
+      <article class="post"><div class="thumb" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M10 8h20l8 8v24H10z M30 8v8h8 M16 24h16 M16 30h16 M16 36h10" fill="none" stroke="currentColor" stroke-width="2"/></svg></div><div class="b"><p class="meta">Grant writing, 6 min read</p><h3><a href="#">Five things reviewers check before they read your narrative</a></h3></div></article>
+      <article class="post"><div class="thumb" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 38h32 M12 38V24 M20 38V16 M28 38V20 M36 38V10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div><div class="b"><p class="meta">Evaluation, 8 min read</p><h3><a href="#">Outputs vs outcomes, with real examples</a></h3></div></article>
+      <article class="post"><div class="thumb" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="14" fill="none" stroke="currentColor" stroke-width="2"/><path d="M24 16v8l6 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div><div class="b"><p class="meta">Career, 5 min read</p><h3><a href="#">Building a grant calendar your team will keep</a></h3></div></article>
+    </div>
+    <p class="more"><a href="#">Read all articles</a></p>
+  </div>
+</section>
+
+<section class="close">
+  <div class="wrap">
+    <div><h2>The next session starts March 3.</h2><p>Seats are limited to 24 so every draft gets real feedback.</p></div>
+    <a class="btn" href="#register">Choose your session</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="logo" href="#"><svg viewBox="0 0 32 32" aria-hidden="true" style="color:#9fd1bd"><path d="M4 26V10l12-6 12 6v16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M10 26v-9h12v9M4 26h24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Northline Institute<small>Professional education since 1987</small></span></a>
+    </div>
+    <nav aria-labelledby="f1"><h2 id="f1">Learn</h2><a href="#">Programs</a><a href="#">Certifications</a><a href="#">Events</a></nav>
+    <nav aria-labelledby="f2"><h2 id="f2">Resources</h2><a href="#">Blog</a><a href="#">Learner FAQ</a><a href="#">Course platform login</a></nav>
+    <nav aria-labelledby="f3"><h2 id="f3">Organization</h2><a href="#">About</a><a href="#">Contact</a><a href="#">Accessibility</a></nav>
+    <div class="legal"><span>Sample program page template. Northline Institute is a fictional organization; names, dates and prices are placeholders.</span><span>WordPress block theme concept</span></div>
+  </div>
+</footer>
+
+<div class="bar" role="region" aria-label="Register">
+  <p><b>Next session: March 3</b>$695, live online</p>
+  <a class="btn btn-main" href="#register">Register</a>
+</div>
+</body>
+</html>
