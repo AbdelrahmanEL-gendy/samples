@@ -9,822 +9,512 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#08090b; --bg-2:#0e1013; --panel:#13161a; --panel-2:#181c21; --line:#232830; --line-2:#2f353e;
-  --text:#ecebe6; --soft:#c4c3bd; --muted:#9a9993;
-  --gold:#d6b25a; --gold-2:#f0d48a; --red:#f0614f; --green:#46b98c;
-  --sans:"DM Sans",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
-  --wrap:1240px; --gut:clamp(16px,4vw,40px);
-}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;overflow-x:clip}
-body{background:var(--bg);color:var(--text);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit}
-img{display:block;max-width:100%}
-.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
-:focus-visible{outline:2px solid var(--gold-2);outline-offset:3px;border-radius:4px}
-h1,h2,h3{font-weight:600;letter-spacing:-.025em;line-height:1.08;text-wrap:balance}
-p{text-wrap:pretty}
-.num{font-variant-numeric:tabular-nums}
-.mono{font-family:var(--mono)}
-.skip{position:absolute;left:-999px;top:8px;z-index:50;background:var(--gold);color:#111;padding:10px 14px}
-.skip:focus{left:8px}
-
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font:600 15px/1.2 var(--sans);text-decoration:none;transition:background-color .2s ease-out,color .2s ease-out,border-color .2s ease-out,transform .15s ease-out}
-.btn:active{transform:scale(.97)}
-.btn-gold{background:var(--gold);color:#15120a}
-.btn-gold:hover{background:var(--gold-2)}
-.btn-line{border:1px solid var(--line-2);color:var(--text)}
-.btn-line:hover{border-color:var(--muted);background:rgba(255,255,255,.04)}
-
-/* nav */
-.nav{position:fixed;inset:16px 0 auto;z-index:40;pointer-events:none}
-.nav .bar{pointer-events:auto;display:flex;align-items:center;gap:24px;height:64px;padding:0 10px 0 20px;border:1px solid var(--line);border-radius:999px;background:rgba(14,16,19,.75);backdrop-filter:blur(14px)}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:19px;letter-spacing:-.02em}
-.brand svg{width:26px;height:26px}
-.links{display:flex;gap:6px;margin:0 auto}
-.links a{text-decoration:none;color:var(--soft);font-size:15px;font-weight:500;padding:10px 14px;border-radius:999px}
-.links a:hover{color:var(--text);background:rgba(255,255,255,.06)}
-.nav .act{display:flex;gap:6px;align-items:center}
-.nav .act .login{color:var(--soft);text-decoration:none;font-weight:500;font-size:15px;padding:12px 14px}
-.nav .act .login:hover{color:var(--text)}
-.nav .btn{min-height:44px}
-.burger{display:none}
-
-/* hero */
-.hero{position:relative;padding:168px 0 0;text-align:center;isolation:isolate}
-.hero::before{content:"";position:absolute;inset:0 0 auto;height:900px;z-index:-1;
-  background:radial-gradient(60% 50% at 50% 0%,rgba(214,178,90,.16),transparent 70%),
-  linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 64px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/64px 100%;
-  -webkit-mask:radial-gradient(70% 60% at 50% 20%,#000 30%,transparent 80%);mask:radial-gradient(70% 60% at 50% 20%,#000 30%,transparent 80%);opacity:.55}
-.live{display:inline-flex;align-items:center;gap:10px;font:500 14px/1.2 var(--sans);color:var(--soft);padding:9px 14px 9px 12px;border:1px solid var(--line-2);border-radius:999px;background:rgba(255,255,255,.03)}
-.live i{width:8px;height:8px;border-radius:50%;background:var(--green);animation:ping 2s infinite}
-@keyframes ping{0%{box-shadow:0 0 0 0 rgba(70,185,140,.5)}70%,100%{box-shadow:0 0 0 8px rgba(70,185,140,0)}}
-.hero h1{font-size:clamp(44px,5.8vw,84px);max-width:24ch;margin:28px auto 0}
-.hero h1 .w{display:inline-block}
-.hero .sub{font-size:clamp(18px,1.6vw,21px);color:var(--soft);max-width:54ch;margin:26px auto 0}
-.hero .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:36px}
-
-/* terminal mockup */
-.stage{perspective:1600px;margin-top:72px}
-.frame{max-width:1180px;margin:0 auto;padding:10px;border-radius:24px;background:linear-gradient(160deg,rgba(214,178,90,.55),rgba(214,178,90,.06) 40%,rgba(240,97,79,.25));transform-origin:50% 0}
-.term{display:grid;grid-template-columns:210px minmax(0,1fr);background:var(--bg-2);border-radius:16px;overflow:hidden;text-align:left;font-size:14px}
-.side{border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;gap:4px}
-.side .tb{display:flex;align-items:center;gap:8px;font-weight:700;padding:0 8px 16px}
-.side .tb svg{width:20px;height:20px}
-.side a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 10px;border-radius:8px;color:var(--muted);text-decoration:none;font-weight:500}
-.side a.on{background:var(--panel-2);color:var(--text)}
-.side a b{font:500 12px/1.2 var(--mono);color:var(--gold);background:rgba(214,178,90,.12);padding:4px 6px;border-radius:5px}
-.side .grp{font:500 12px/1.3 var(--sans);color:var(--muted);padding:16px 10px 6px}
-.main{padding:18px;display:grid;gap:14px;min-width:0}
-.mtop{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.mtop h2{font-size:18px;letter-spacing:-.01em}
-.mtop .pill{font:500 12px/1.2 var(--mono);color:var(--muted);border:1px solid var(--line-2);border-radius:999px;padding:7px 10px}
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-.kpi span{font-size:13px;color:var(--muted)}
-.kpi b{display:block;font:600 26px/1.15 var(--sans);letter-spacing:-.02em;margin-top:8px}
-.kpi small{display:inline-block;margin-top:8px;font:500 12px/1.3 var(--mono);color:var(--green)}
-.kpi small.r{color:var(--red)}
-.grid2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
-.card h3{font-size:15px;letter-spacing:-.01em;line-height:1.3}
-.card .ch{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:12px}
-.card .ch span{font-size:12px;color:var(--muted)}
-.chart{position:relative}
-.chart svg{width:100%;height:auto;display:block;overflow:visible}
-.legend{display:flex;gap:16px;font-size:12px;color:var(--muted);margin-top:8px}
-.legend i{display:inline-block;width:10px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
-.flag-pin{position:absolute;right:7%;top:34%;background:rgba(40,16,14,.85);border:1px solid rgba(240,97,79,.5);color:#ffb3a8;font:500 12px/1.35 var(--sans);padding:8px 10px;border-radius:8px;max-width:200px}
-.flag-pin b{display:block;color:#fff;font-weight:600}
-.feed{display:grid;gap:2px}
-.feed div{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:9px 6px;border-radius:8px}
-.feed .tk{font:500 12px/1.2 var(--mono);color:var(--soft);background:var(--panel-2);border:1px solid var(--line-2);padding:5px 6px;border-radius:5px;min-width:72px;text-align:center}
-.feed p{font-size:13px;line-height:1.3;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.st{font:600 11px/1.2 var(--sans);padding:5px 8px;border-radius:999px;white-space:nowrap}
-.st.s{color:#ffb3a8;background:rgba(240,97,79,.14)}
-.st.f{color:var(--gold-2);background:rgba(214,178,90,.14)}
-.checks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 18px}
-.checks div{font-size:12px;color:var(--muted)}
-.checks .trk{height:6px;border-radius:4px;background:var(--panel-2);margin-top:6px;overflow:hidden}
-.checks .trk i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--gold),var(--red));transform-origin:0 50%}
-
-/* sources marquee */
-.sources{padding:96px 0 0;text-align:center}
-.sources p{color:var(--muted);font-size:15px}
-.mq{overflow:hidden;margin-top:24px;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-.mq ul{display:flex;gap:56px;width:max-content;list-style:none;padding:0;animation:mq 38s linear infinite}
-.mq li{font:600 22px/1.3 var(--sans);letter-spacing:-.02em;color:#86857f;white-space:nowrap;display:flex;align-items:center;gap:12px}
-.mq li svg{width:22px;height:22px}
-@keyframes mq{to{transform:translateX(-50%)}}
-
-/* sections */
-.sec{padding:clamp(96px,11vw,150px) 0}
-.sec.tight{padding-top:0}
-.head{text-align:center;max-width:760px;margin:0 auto 56px}
-.head h2{font-size:clamp(36px,4.4vw,60px)}
-.head p{color:var(--soft);margin:18px auto 0;max-width:56ch;font-size:18px}
-
-/* reasoning record */
-.orbit-wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:stretch}
-.orb-card{position:relative;contain:paint;background:var(--bg-2);border:1px solid var(--line);border-radius:24px;overflow:hidden;padding:clamp(20px,3vw,40px);display:flex;flex-direction:column;justify-content:center;gap:16px}
-.doc{position:relative;background:#f3f1ea;color:#23221f;border-radius:14px;padding:22px 24px 18px;box-shadow:0 30px 60px -30px rgba(0,0,0,.8);overflow:hidden}
-.doc-h{display:flex;justify-content:space-between;gap:12px;font:500 11px/1.4 var(--mono);color:#77746b;border-bottom:1px solid #d9d5c9;padding-bottom:10px;margin-bottom:6px}
-.doc-h b{color:#23221f;font-weight:600}
-.drow{position:relative;display:grid;grid-template-columns:1fr auto 64px;gap:14px;align-items:center;padding:9px 8px;margin:0 -8px;border-radius:6px;font-size:14px}
-.drow + .drow{border-top:1px dashed #e2ded3}
-.drow .v{font:500 13px/1 var(--mono);color:#23221f}
-.drow .d{font:600 12px/1 var(--mono);text-align:right;color:#77746b}
-.drow .hl{position:absolute;inset:0;border-radius:6px;background:rgba(240,97,79,.16);box-shadow:inset 3px 0 0 #d9483a;transform-origin:0 50%}
-.drow > span:not(.hl){position:relative}
-.scan{position:absolute;left:0;right:0;top:0;height:46px;background:linear-gradient(180deg,rgba(214,178,90,0),rgba(214,178,90,.28) 85%,rgba(214,178,90,.9));pointer-events:none}
-.note{position:relative;background:var(--panel);border:1px solid rgba(240,97,79,.45);border-radius:14px;padding:16px 18px}
-.note small{display:inline-flex;align-items:center;gap:8px;font:600 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
-.note small i{width:7px;height:7px;border-radius:50%;background:var(--red)}
-.note p{margin-top:8px;font-size:15px;color:var(--soft)}
-.seal{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid var(--line);border-radius:14px;padding:12px 16px;background:var(--bg);font:500 12px/1.4 var(--mono);color:var(--muted)}
-.seal b{color:var(--gold-2);font-weight:600}
-.seal .hash{color:var(--soft)}
-.orb-text{background:var(--bg-2);border:1px solid var(--line);border-radius:24px;padding:clamp(28px,4vw,48px);display:flex;flex-direction:column;justify-content:space-between;gap:32px}
-.orb-text h3{font-size:clamp(28px,2.8vw,38px)}
-.orb-text p{color:var(--soft);margin-top:16px}
-.steps{list-style:none;padding:0;display:grid;gap:12px;counter-reset:s}
-.steps li{counter-increment:s;transition:none;display:grid;grid-template-columns:36px 1fr;gap:14px;align-items:start;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
-.steps li::before{content:counter(s);width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:rgba(214,178,90,.12);color:var(--gold-2);font-weight:700}
-.steps b{display:block;font-weight:600}
-.steps span{font-size:15px;color:var(--muted)}
-
-/* bento */
-.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
-.bx{position:relative;background:var(--bg-2);border:1px solid var(--line);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:22px;overflow:hidden}
-.bx.w3{grid-column:span 3}.bx.w2{grid-column:span 2}
-.bx h3{font-size:24px}
-.bx p{color:var(--soft);margin-top:10px;font-size:16px}
-.ui{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:auto}
-.bars{display:grid;gap:14px}
-.bars div{display:grid;grid-template-columns:150px 1fr 56px;gap:12px;align-items:center;font-size:14px;color:var(--soft)}
-.bars .t{height:10px;border-radius:6px;background:var(--panel-2);overflow:hidden}
-.bars .t i{display:block;height:100%;border-radius:6px;transform-origin:0 50%}
-.bars b{font:500 14px/1.2 var(--mono);text-align:right}
-.cl{list-style:none;display:grid;gap:10px}
-.cl li{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--soft)}
-.cl svg{width:20px;height:20px;flex:none;color:var(--green)}
-.hash{font:500 13px/1.7 var(--mono);color:var(--soft)}
-.hash b{color:var(--gold-2);font-weight:500}
-.hash .row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
-.hash .row:last-child{border:0}
-.hash .row span{color:var(--muted)}
-.anno{display:grid;gap:12px}
-.anno .who{display:flex;align-items:center;gap:10px;font-size:14px;line-height:1.35}
-.anno .av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--panel-2);border:1px solid var(--line-2);font:600 11px/1.2 var(--mono);color:var(--gold-2)}
-.anno .who small{display:block;color:var(--muted);font-size:12px}
-.anno blockquote{font-size:14px;color:var(--soft);border-left:2px solid var(--gold);padding-left:12px}
-.anno .sig{display:flex;justify-content:space-between;font:500 12px/1.3 var(--mono);color:var(--muted)}
-.anno .sig b{color:var(--green);font-weight:500}
-.photo-bx{padding:0;min-height:360px}
-.photo-bx img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6}
-.photo-bx::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,9,11,.05),rgba(8,9,11,.94) 72%)}
-.photo-bx .in{position:relative;z-index:1;margin-top:auto;padding:28px}
-
-/* investigations */
-.inv{border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--bg-2)}
-.inv-head,.inv-row{display:grid;grid-template-columns:110px minmax(0,1fr) 150px 90px 100px;gap:24px;align-items:center;padding:18px 28px}
-.inv-head{font-size:13px;color:var(--muted);border-bottom:1px solid var(--line)}
-.inv-row{position:relative;border-bottom:1px solid var(--line);transition:background-color .2s ease-out}
-.inv-row:last-child{border-bottom:0}
-.inv-row:hover{background:var(--panel)}
-.inv-row:hover h3 a{text-decoration:underline;text-underline-offset:4px}
-.inv-row .tk{font:500 14px/1.2 var(--mono);color:var(--gold-2)}
-.inv-row h3{font-size:19px;letter-spacing:-.01em;line-height:1.3}
-.inv-row h3 a{text-decoration:none}
-.inv-row h3 a::after{content:"";position:absolute;inset:0}
-.inv-row p{color:var(--muted);font-size:15px;margin-top:4px;line-height:1.5}
-.inv-row .sp{width:150px;height:40px}
-.inv-row .st{justify-self:start}
-.inv-row .wk{font:500 13px/1.2 var(--mono);color:var(--muted)}
-.inv-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:28px;color:var(--soft)}
-
-/* stats */
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.stat{background:var(--bg-2);border:1px solid var(--line);border-radius:24px;padding:32px 28px}
-.stat b{display:block;font:600 clamp(32px,3.3vw,48px)/1.1 var(--sans);letter-spacing:-.035em;color:var(--text)}
-.stat span{display:block;color:var(--muted);margin-top:14px;font-size:15px}
-
-/* case */
-.case{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line);isolation:isolate}
-.case>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.55}
-.case::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,9,11,.96) 30%,rgba(8,9,11,.7) 65%,rgba(8,9,11,.85))}
-.case-in{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,5vw,72px);padding:clamp(28px,5vw,64px)}
-.case h2{font-size:clamp(34px,3.8vw,52px)}
-.case-in>div>p{color:var(--soft);margin-top:18px;max-width:44ch}
-.case .big{display:flex;gap:32px;margin-top:32px;flex-wrap:wrap}
-.case .big b{display:block;font:600 40px/1.1 var(--sans);letter-spacing:-.03em;color:var(--red)}
-.case .big span{font-size:14px;color:var(--muted)}
-.price{background:rgba(14,16,19,.82);backdrop-filter:blur(8px);border:1px solid var(--line-2);border-radius:18px;padding:20px}
-.price .ch{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted);margin-bottom:8px}
-.price svg{width:100%;height:auto;display:block;overflow:visible}
-.ev{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
-.ev li{font-size:13px;line-height:1.4;color:var(--soft);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:rgba(19,22,26,.7)}
-.ev li b{display:block;font:500 12px/1.2 var(--mono);color:var(--muted);margin-bottom:6px}
-.ev li.key{border-color:rgba(240,97,79,.5)}
-.ev li.key b{color:var(--red)}
-
-/* products */
-.prods{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.prod{position:relative;background:var(--bg-2);border:1px solid var(--line);border-radius:24px;padding:36px;display:flex;flex-direction:column;gap:18px;transition:border-color .2s ease-out,transform .2s ease-out}
-.prod:hover{border-color:var(--line-2);transform:translateY(-3px)}
-.prod.hi{background:linear-gradient(180deg,rgba(214,178,90,.1),var(--bg-2) 45%);border-color:rgba(214,178,90,.45)}
-.prod .tag{align-self:flex-start;font:600 13px/1.2 var(--sans);color:var(--gold-2);background:rgba(214,178,90,.12);padding:8px 12px;border-radius:999px}
-.prod h3{font-size:32px}
-.prod>p{color:var(--soft)}
-.prod ul{list-style:none;padding:20px 0 0;border-top:1px solid var(--line);display:grid;gap:12px}
-.prod li{display:flex;gap:10px;font-size:15px;color:var(--soft)}
-.prod li svg{width:20px;height:20px;flex:none;color:var(--gold)}
-.prod .for{font-size:14px;color:var(--muted)}
-.prod .btn{margin-top:auto;align-self:flex-start}
-.prod .btn::after{content:"";position:absolute;inset:0;border-radius:24px}
-
-/* experts */
-.ex{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
-.ex-img{position:relative;border-radius:24px;overflow:hidden;min-height:480px;border:1px solid var(--line)}
-.ex-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.sigcard{position:absolute;left:24px;right:24px;bottom:24px;background:rgba(14,16,19,.88);backdrop-filter:blur(10px);border:1px solid var(--line-2);border-radius:16px;padding:16px 18px;display:flex;justify-content:space-between;gap:16px;align-items:center;font-size:14px;line-height:1.4}
-.sigcard b{display:block;font-weight:600}
-.sigcard span{color:var(--muted);font-size:13px}
-.sigcard em{font:500 12px/1.2 var(--mono);font-style:normal;color:var(--green);white-space:nowrap}
-.ex-text{background:var(--bg-2);border:1px solid var(--line);border-radius:24px;padding:clamp(32px,4vw,56px);display:flex;flex-direction:column;gap:20px;justify-content:center}
-.ex-text h2{font-size:clamp(34px,3.8vw,52px)}
-.ex-text p{color:var(--soft)}
-.tracks{display:flex;gap:10px;flex-wrap:wrap}
-.tracks span{font:500 14px/1.2 var(--sans);padding:10px 14px;border:1px solid var(--line-2);border-radius:999px;color:var(--soft)}
-.ex-text small{color:var(--muted);font-size:14px}
-
-/* insights */
-.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.post{position:relative;background:var(--bg-2);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:border-color .2s ease-out}
-.post:hover{border-color:var(--line-2)}
-.post .im{aspect-ratio:16/10;overflow:hidden}
-.post img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,0,0,1)}
-.post:hover img{transform:scale(1.04)}
-.post .b{padding:22px 24px 26px}
-.post .m{font-size:13px;color:var(--muted)}
-.post h3{font-size:20px;letter-spacing:-.015em;margin-top:10px;line-height:1.3}
-.post h3 a{text-decoration:none}
-.post h3 a::after{content:"";position:absolute;inset:0}
-.post-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:40px;flex-wrap:wrap}
-.post-head h2{font-size:clamp(34px,3.8vw,52px);max-width:16ch}
-
-/* faq */
-.faq{max-width:820px;margin:0 auto}
-.faq details{border:1px solid var(--line);border-radius:16px;background:var(--bg-2);margin-bottom:12px;transition:border-color .2s ease-out}
-.faq details[open]{border-color:var(--line-2)}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 24px;font-weight:600;font-size:18px}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary i{width:28px;height:28px;flex:none;border-radius:50%;border:1px solid var(--line-2);position:relative;transition:transform .25s ease-out}
-.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:var(--text);transform:translate(-50%,-50%)}
-.faq summary i::after{transform:translate(-50%,-50%) rotate(90deg)}
-.faq details[open] summary i{transform:rotate(45deg)}
-.faq details p{padding:0 24px 22px;color:var(--soft);max-width:66ch}
-
-/* final cta */
-.final{position:relative;border-radius:32px;overflow:hidden;text-align:center;padding:clamp(64px,8vw,112px) 24px;border:1px solid rgba(214,178,90,.35);
-  background:radial-gradient(80% 120% at 50% 120%,rgba(214,178,90,.35),transparent 60%),radial-gradient(40% 60% at 85% 0%,rgba(240,97,79,.18),transparent 70%),var(--bg-2)}
-.final h2{font-size:clamp(38px,5vw,72px);max-width:16ch;margin:0 auto}
-.final p{color:var(--soft);margin:20px auto 0;max-width:52ch;font-size:18px}
-.final .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:36px}
-
-/* footer */
-footer{padding:80px 0 40px;color:var(--muted);font-size:15px}
-footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
-footer p{margin-top:14px;max-width:36ch}
-footer h2{font-size:15px;font-weight:600;color:var(--text);letter-spacing:0;margin-bottom:12px;line-height:1.3}
-footer nav{display:grid;gap:2px;align-content:start}
-footer nav a{text-decoration:none;padding:5px 0}
-footer nav a:hover{color:var(--text)}
-.legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:24px;display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;font-size:14px}
-
-.js .rv{opacity:0;transform:translateY(48px)}
-
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition:none!important}
-}
-
-@media (max-width:1080px){
-  .links,.nav .act .login{display:none}
-  .nav .act{margin-left:auto}
-  .burger{display:block;position:relative}
-  .burger summary{list-style:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;cursor:pointer}
-  .burger summary::-webkit-details-marker{display:none}
-  .burger summary svg{width:20px;height:20px}
-  .burger nav{position:absolute;right:0;top:56px;width:260px;padding:8px;border:1px solid var(--line-2);border-radius:18px;background:var(--bg-2);display:grid}
-  .burger nav a{text-decoration:none;padding:12px 14px;border-radius:10px;color:var(--soft)}
-  .burger nav a:hover{background:var(--panel)}
-  .term{grid-template-columns:1fr}
-  .side{display:none}
-  .orbit-wrap,.ex,.case-in{grid-template-columns:1fr}
-  .bx.w3,.bx.w2{grid-column:span 6}
-  .stats{grid-template-columns:1fr 1fr}
-  .inv-head{display:none}
-  .inv-row{grid-template-columns:100px minmax(0,1fr) 90px;padding:20px 24px}
-  .inv-row .sp,.inv-row .wk{display:none}
-  .posts{grid-template-columns:1fr 1fr}
-  footer .wrap{grid-template-columns:1fr 1fr}
-}
-@media (max-width:640px){
-  body{font-size:16px}
-  .nav{inset:10px 0 auto}
-  .nav .bar{height:58px;padding:0 8px 0 16px;gap:10px}
-  .nav .btn-gold{padding:0 16px;font-size:14px}
-  .hero{padding-top:128px}
-  .hero h1{font-size:42px}
-  .hero .cta .btn{flex:1 1 100%}
-  .stage{margin-top:48px}
-  .frame{padding:6px;border-radius:18px}
-  .main{padding:12px}
-  .kpis{grid-template-columns:1fr 1fr}
-  .kpi b{font-size:21px}
-  .grid2{grid-template-columns:1fr}
-  .flag-pin{position:static;margin-top:10px;max-width:none}
-  .checks{grid-template-columns:1fr 1fr}
-  .drow{font-size:13px;grid-template-columns:1fr auto 52px;gap:10px}
-  .doc{padding:18px 16px 14px}
-
-  .bars div{grid-template-columns:110px 1fr 48px;font-size:13px}
-  .stats{gap:12px}
-  .stat{padding:24px 18px}
-  .stat b{font-size:30px}
-  .inv-row{grid-template-columns:1fr;gap:8px}
-  .ev{grid-template-columns:1fr 1fr}
-  .prods,.posts{grid-template-columns:1fr}
-  .prod{padding:28px 22px}
-  .ex-img{min-height:380px}
-  footer .wrap>div:first-child{grid-column:1/-1}
-}
-</style>
+<link rel="stylesheet" href="wf.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<div class="page-wrapper">
+<a class="skip-link" href="#main">Skip to content</a>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="logo" viewBox="0 0 26 26"><rect width="26" height="26" rx="7" fill="#d6b25a"/><path d="M6 19V11m4.7 8V7m4.6 12v-5m4.7 5V9" stroke="#15120a" stroke-width="2.4" stroke-linecap="round"/></symbol>
-  <symbol id="ok" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".16"/><path d="m6 10.5 2.6 2.5L14 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="doc" viewBox="0 0 22 22"><path d="M5 2h8l4 4v14H5z M13 2v4h4 M8 11h6 M8 15h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
-</svg>
+<div class="navbar_component">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="navbar_bar">
+        <a class="navbar_logo-link" href="#main" aria-label="BearSignal home"><div class="navbar_logo"><svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#d6b25a"/><path d="M6 19V11m4.7 8V7m4.6 12v-5m4.7 5V9" stroke="#15120a" stroke-width="2.4" stroke-linecap="round"/></svg></div><span class="navbar_logo-text">BearSignal</span></a>
+        <nav class="navbar_menu" aria-label="Main">
+          <a class="navbar_link" href="#files">Investigations</a>
+          <a class="navbar_link" href="#how">Methodology</a>
+          <a class="navbar_link" href="#experts">Experts</a>
+          <a class="navbar_link" href="#record">Gray flag disclosure</a>
+        </nav>
+        <div class="navbar_actions">
+          <a class="navbar_login" href="#">Log in</a>
+          <a class="button is-small" href="#access">Request access</a>
+          <details class="navbar_dropdown">
+            <summary class="navbar_burger" aria-label="Open menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary>
+            <nav class="navbar_dropdown-list" aria-label="Mobile"><a class="navbar_dropdown-link" href="#files">Investigations</a><a class="navbar_dropdown-link" href="#how">Methodology</a><a class="navbar_dropdown-link" href="#experts">Experts</a><a class="navbar_dropdown-link" href="#record">Gray flag disclosure</a><a class="navbar_dropdown-link" href="#">Log in</a></nav>
+          </details>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 
-<header class="nav">
-  <div class="wrap">
-    <div class="bar">
-      <a class="brand" href="#main" aria-label="BearSignal home"><svg aria-hidden="true"><use href="#logo"/></svg>BearSignal</a>
-      <nav class="links" aria-label="Main">
-        <a href="#files">Investigations</a>
-        <a href="#how">Methodology</a>
-        <a href="#experts">Experts</a>
-        <a href="#record">Gray flag disclosure</a>
-      </nav>
-      <div class="act">
-        <a class="login" href="#">Log in</a>
-        <a class="btn btn-gold" href="#access">Request access</a>
-        <details class="burger">
-          <summary aria-label="Open menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary>
-          <nav aria-label="Mobile"><a href="#files">Investigations</a><a href="#how">Methodology</a><a href="#experts">Experts</a><a href="#record">Gray flag disclosure</a><a href="#">Log in</a></nav>
-        </details>
+<main class="main-wrapper" id="main">
+
+<header class="section_hero">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="hero_component">
+        <div class="text-align-center">
+          <div class="max-width-xlarge align-center">
+            <div class="margin-bottom margin-medium">
+              <p class="hero_badge" data-hero><span class="hero_badge-dot" aria-hidden="true"></span><span><span class="text-style-tabular" data-tick>228</span> signals in the last 24 hours</span></p>
+            </div>
+            <h1 class="heading-style-h1" data-split>The most dangerous frauds look perfectly healthy.</h1>
+            <div class="margin-top margin-medium">
+              <div class="max-width-large align-center">
+                <p class="text-size-large text-color-secondary" data-hero>BearSignal reads every filing from the U.S. and Hong Kong listed universe and surfaces the companies whose own numbers cannot all be true.</p>
+              </div>
+            </div>
+            <div class="margin-top margin-large">
+              <div class="button-group is-center" data-hero>
+                <a class="button" href="#access">Request institutional access</a>
+                <a class="button is-secondary" href="#files">See live investigations</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero_stage">
+          <div class="hero_frame" data-frame>
+            <div class="terminal_component" role="img" aria-label="BearSignal signal terminal: 495 gray flags, a chart where XXF's reported profit rises while operating cash flow falls, and a feed of the latest flagged companies.">
+              <div class="terminal_sidebar" aria-hidden="true">
+                <div class="terminal_sidebar-title"><div class="icon-embed-small"><svg viewBox="0 0 26 26"><rect width="26" height="26" rx="7" fill="#d6b25a"/><path d="M6 19V11m4.7 8V7m4.6 12v-5m4.7 5V9" stroke="#15120a" stroke-width="2.4" stroke-linecap="round"/></svg></div>Signal terminal</div>
+                <span class="terminal_sidebar-link is-active">Overview</span>
+                <span class="terminal_sidebar-link">Gray flags <span class="terminal_count">495</span></span>
+                <span class="terminal_sidebar-link">Investigations</span>
+                <span class="terminal_sidebar-link">Filings</span>
+                <span class="terminal_sidebar-link">Watchlist</span>
+                <span class="terminal_group-label">Markets</span>
+                <span class="terminal_sidebar-link">United States</span>
+                <span class="terminal_sidebar-link">Hong Kong</span>
+                <span class="terminal_group-label">Account</span>
+                <span class="terminal_sidebar-link">API keys</span>
+              </div>
+              <div class="terminal_main" aria-hidden="true">
+                <div class="terminal_topbar"><div class="terminal_title">Overview</div><span class="terminal_pill">US + HK, live</span></div>
+                <div class="terminal_kpi-grid">
+                  <div class="terminal_kpi"><div class="terminal_kpi-label">Gray flags</div><div class="terminal_kpi-value" data-count="495">495</div><div class="terminal_kpi-note is-alert">Pending confirmation</div></div>
+                  <div class="terminal_kpi"><div class="terminal_kpi-label">Signals, 24h</div><div class="terminal_kpi-value" data-count="228">228</div><div class="terminal_kpi-note">Continuous scan</div></div>
+                  <div class="terminal_kpi"><div class="terminal_kpi-label">Filings indexed</div><div class="terminal_kpi-value" data-count="4088243">4,088,243</div><div class="terminal_kpi-note">SEC + HKEX</div></div>
+                  <div class="terminal_kpi"><div class="terminal_kpi-label">Companies</div><div class="terminal_kpi-value" data-count="9094">9,094</div><div class="terminal_kpi-note">Monitored</div></div>
+                </div>
+                <div class="terminal_grid">
+                  <div class="terminal_card is-chart">
+                    <div class="terminal_card-header"><div class="terminal_card-title">XXF (02473.HK): profit vs operating cash</div><div class="terminal_card-meta">Illustrative</div></div>
+                    <div class="terminal_chart">
+                      <svg viewBox="0 0 600 230" data-chart>
+                        <g stroke="#232830" stroke-width="1"><line x1="0" y1="40" x2="600" y2="40"/><line x1="0" y1="95" x2="600" y2="95"/><line x1="0" y1="150" x2="600" y2="150"/><line x1="0" y1="205" x2="600" y2="205"/></g>
+                        <g font-family="JetBrains Mono" font-size="11" fill="#9a9993"><text x="0" y="224">FY20</text><text x="140" y="224">FY21</text><text x="285" y="224">FY22</text><text x="430" y="224">FY23</text><text x="560" y="224">FY24</text></g>
+                        <defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6b25a" stop-opacity=".35"/><stop offset="1" stop-color="#d6b25a" stop-opacity="0"/></linearGradient></defs>
+                        <path data-area d="M0 170 C80 160 120 150 150 140 S260 110 300 98 S420 66 460 56 S560 34 600 28 V205 H0Z" fill="url(#ga)"/>
+                        <path data-line d="M0 170 C80 160 120 150 150 140 S260 110 300 98 S420 66 460 56 S560 34 600 28" fill="none" stroke="#d6b25a" stroke-width="2.5"/>
+                        <path data-line d="M0 160 C80 150 120 146 150 140 S260 142 300 150 S420 172 460 180 S560 190 600 196" fill="none" stroke="#f0614f" stroke-width="2.5"/>
+                        <circle data-dot cx="600" cy="28" r="5" fill="#d6b25a"/>
+                        <circle data-dot cx="600" cy="196" r="5" fill="#f0614f"/>
+                      </svg>
+                    </div>
+                    <div class="terminal_legend"><span class="terminal_legend-item"><span class="terminal_legend-swatch is-profit"></span>Reported profit</span><span class="terminal_legend-item"><span class="terminal_legend-swatch is-cash"></span>Operating cash flow</span></div>
+                    <div class="terminal_flag" data-flag><strong class="terminal_flag-title">Hard contradiction</strong>Profit without a matching flow of cash</div>
+                  </div>
+                  <div class="terminal_card">
+                    <div class="terminal_card-header"><div class="terminal_card-title">Latest flags</div><div class="terminal_card-meta">Week 33</div></div>
+                    <div class="terminal_feed">
+                      <div class="terminal_feed-row"><span class="terminal_ticker">02271.HK</span><span class="terminal_feed-name">ZhongAn Service</span><span class="status_tag is-strong">Strong</span></div>
+                      <div class="terminal_feed-row"><span class="terminal_ticker">02473.HK</span><span class="terminal_feed-name">XXF</span><span class="status_tag is-strong">Strong</span></div>
+                      <div class="terminal_feed-row"><span class="terminal_ticker">LUXE</span><span class="terminal_feed-name">LuxExperience B.V.</span><span class="status_tag is-strong">Strong</span></div>
+                      <div class="terminal_feed-row"><span class="terminal_ticker">SPCB</span><span class="terminal_feed-name">SuperCom Ltd</span><span class="status_tag">Flag</span></div>
+                      <div class="terminal_feed-row"><span class="terminal_ticker">01698.HK</span><span class="terminal_feed-name">TME-SW</span><span class="status_tag">Flag</span></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="terminal_card">
+                  <div class="terminal_card-header"><div class="terminal_card-title">Six structural checks, XXF</div><div class="terminal_card-meta">Certified before publication</div></div>
+                  <div class="terminal_checks">
+                    <div class="terminal_check">Cash conversion<div class="terminal_track"><div class="terminal_track-fill"></div></div></div>
+                    <div class="terminal_check">Receivables vs revenue<div class="terminal_track"><div class="terminal_track-fill"></div></div></div>
+                    <div class="terminal_check">Accruals quality<div class="terminal_track"><div class="terminal_track-fill"></div></div></div>
+                    <div class="terminal_check">Peer-cloud distance<div class="terminal_track"><div class="terminal_track-fill"></div></div></div>
+                    <div class="terminal_check">Interest on cash<div class="terminal_track"><div class="terminal_track-fill"></div></div></div>
+                    <div class="terminal_check">Disclosure language<div class="terminal_track"><div class="terminal_track-fill"></div></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero_sources">
+    <div class="padding-global"><p class="text-size-small text-color-tertiary text-align-center">Reading the full filing record of two markets</p></div>
+    <div class="marquee_component" aria-hidden="true">
+      <div class="marquee_list">
+        <div class="marquee_item"><div class="icon-embed-small"><svg viewBox="0 0 22 22"><path d="M5 2h8l4 4v14H5z M13 2v4h4 M8 11h6 M8 15h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>SEC EDGAR</div>
+        <div class="marquee_item"><div class="icon-embed-small"><svg viewBox="0 0 22 22"><path d="M5 2h8l4 4v14H5z M13 2v4h4 M8 11h6 M8 15h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>HKEX filings</div>
+        <div class="marquee_item"><div class="icon-embed-small"><svg viewBox="0 0 22 22"><path d="M5 2h8l4 4v14H5z M13 2v4h4 M8 11h6 M8 15h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>10-K</div>
+        <div class="marquee_item"><div class="icon-embed-small"><svg viewBox="0 0 22 22"><path d="M5 2h8l4 4v14H5z M13 2v4h4 M8 11h6 M8 15h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>20-F</div>
+        <div class="marquee_item"><div class="icon-embed-small"><svg viewBox="0 0 22 22"><path d="M5 2h8l4 4v14H5z M13 2v4h4 M8 11h6 M8 15h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>Annual reports</div>
+        <div class="marquee_item"><div class="icon-embed-small"><svg viewBox="0 0 22 22"><path d="M5 2h8l4 4v14H5z M13 2v4h4 M8 11h6 M8 15h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>Interim results</div>
+        <div class="marquee_item"><div class="icon-embed-small"><svg viewBox="0 0 22 22"><path d="M5 2h8l4 4v14H5z M13 2v4h4 M8 11h6 M8 15h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>Auditor letters</div>
+        <div class="marquee_item"><div class="icon-embed-small"><svg viewBox="0 0 22 22"><path d="M5 2h8l4 4v14H5z M13 2v4h4 M8 11h6 M8 15h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>8-K</div>
       </div>
     </div>
   </div>
 </header>
 
-<main id="main">
-<section class="hero">
-  <div class="wrap">
-    <p class="live rv"><i aria-hidden="true"></i><span><span class="num" data-tick>228</span> signals in the last 24 hours</span></p>
-    <h1 class="split">The most dangerous frauds look perfectly healthy.</h1>
-    <p class="sub rv">BearSignal reads every filing from the U.S. and Hong Kong listed universe and surfaces the companies whose own numbers cannot all be true.</p>
-    <div class="cta rv">
-      <a class="btn btn-gold" href="#access">Request institutional access</a>
-      <a class="btn btn-line" href="#files">See live investigations</a>
+<section class="section_method" id="how">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="padding-section-large">
+        <div class="margin-bottom margin-xxlarge">
+          <div class="text-align-center">
+            <div class="max-width-large align-center" data-animate>
+              <div class="margin-bottom margin-small"><h2 class="heading-style-h2">The reasoning is the record.</h2></div>
+              <p class="text-size-medium text-color-secondary">Every red flag is detected and issued by Ursa, our reasoning engine, trained on one corpus only: signed, blind-written annotations by independent practising accountants.</p>
+            </div>
+          </div>
+        </div>
+        <div class="method_component">
+          <div class="method_visual" data-animate>
+            <div class="orbit_component" data-orbit aria-hidden="true">
+              <div class="orbit_glow"></div>
+              <svg class="orbit_svg" viewBox="0 0 400 400">
+                <circle class="orbit_ring" data-ring="outer" cx="200" cy="200" r="176"/>
+                <circle class="orbit_ring" data-ring="inner" cx="200" cy="200" r="112"/>
+                <circle class="orbit_ring is-core" data-ring="core" cx="200" cy="200" r="58"/>
+                <g data-comet></g>
+                <line class="orbit_beam" data-beam x1="200" y1="200" x2="200" y2="200"/>
+              </svg>
+              <div class="orbit_track" data-track="outer">
+                <div class="orbit_node" data-angle="-90">SEC EDGAR</div>
+                <div class="orbit_node" data-angle="-18">10-K</div>
+                <div class="orbit_node" data-angle="54">HKEX</div>
+                <div class="orbit_node" data-angle="126">20-F</div>
+                <div class="orbit_node" data-angle="198">8-K</div>
+              </div>
+              <div class="orbit_track" data-track="inner">
+                <div class="orbit_node is-signal" data-angle="-45"><span class="orbit_node-dot"></span>Cash flow</div>
+                <div class="orbit_node is-signal" data-angle="45"><span class="orbit_node-dot"></span>Receivables</div>
+                <div class="orbit_node is-signal" data-angle="135"><span class="orbit_node-dot"></span>Accruals</div>
+                <div class="orbit_node is-signal" data-angle="225"><span class="orbit_node-dot"></span>Notes</div>
+              </div>
+              <div class="orbit_core" data-core><span class="orbit_core-pulse"></span><span class="orbit_core-label">Ursa</span></div>
+            </div>
+            <div class="orbit_status" aria-hidden="true"><span class="orbit_status-dot"></span><span data-status>Reading 4,088,243 filings</span></div>
+          </div>
+          <div class="method_content" data-animate>
+            <div>
+              <div class="margin-bottom margin-small"><h3 class="heading-style-h4">Detected by machine. Taught by accountants.</h3></div>
+              <p class="text-color-secondary">Ursa reads the filings and issues the flag. No analyst opinion and no committee. Its forensic judgment comes from signed reasoning chains written by credentialed accountants on historical filings.</p>
+            </div>
+            <ol class="method_steps">
+              <li class="method_step" data-step><span class="method_step-number">1</span><div><div class="method_step-title">Read every filing</div><div class="text-size-small text-color-tertiary">Continuous scan of SEC and HKEX disclosures.</div></div></li>
+              <li class="method_step" data-step><span class="method_step-number">2</span><div><div class="method_step-title">Find what cannot all be true</div><div class="text-size-small text-color-tertiary">Hard contradictions between a company's own numbers.</div></div></li>
+              <li class="method_step" data-step><span class="method_step-number">3</span><div><div class="method_step-title">Certify against six checks</div><div class="text-size-small text-color-tertiary">Only then is a gray flag issued, as a record.</div></div></li>
+            </ol>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
+</section>
 
-  <div class="stage wrap">
-    <div class="frame" id="frame">
-      <div class="term" role="img" aria-label="BearSignal signal terminal: 495 gray flags, a chart where XXF's reported profit rises while operating cash flow falls, and a feed of the latest flagged companies.">
-        <aside class="side" aria-hidden="true">
-          <div class="tb"><svg><use href="#logo"/></svg>Signal terminal</div>
-          <a class="on" href="#" tabindex="-1">Overview</a>
-          <a href="#" tabindex="-1">Gray flags <b>495</b></a>
-          <a href="#" tabindex="-1">Investigations</a>
-          <a href="#" tabindex="-1">Filings</a>
-          <a href="#" tabindex="-1">Watchlist</a>
-          <span class="grp">Markets</span>
-          <a href="#" tabindex="-1">United States</a>
-          <a href="#" tabindex="-1">Hong Kong</a>
-          <span class="grp">Account</span>
-          <a href="#" tabindex="-1">API keys</a>
-        </aside>
-        <div class="main" aria-hidden="true">
-          <div class="mtop"><h2>Overview</h2><span class="pill">US + HK, live</span></div>
-          <div class="kpis">
-            <div class="kpi"><span>Gray flags</span><b class="num" data-count="495">495</b><small class="r">Pending confirmation</small></div>
-            <div class="kpi"><span>Signals, 24h</span><b class="num" data-count="228">228</b><small>Continuous scan</small></div>
-            <div class="kpi"><span>Filings indexed</span><b class="num" data-count="4088243">4,088,243</b><small>SEC + HKEX</small></div>
-            <div class="kpi"><span>Companies</span><b class="num" data-count="9094">9,094</b><small>Monitored</small></div>
-          </div>
-          <div class="grid2">
-            <div class="card chart">
-              <div class="ch"><h3>XXF (02473.HK): profit vs operating cash</h3><span>Illustrative</span></div>
-              <svg viewBox="0 0 600 230" id="chart">
-                <g stroke="#232830" stroke-width="1"><line x1="0" y1="40" x2="600" y2="40"/><line x1="0" y1="95" x2="600" y2="95"/><line x1="0" y1="150" x2="600" y2="150"/><line x1="0" y1="205" x2="600" y2="205"/></g>
-                <g font-family="JetBrains Mono" font-size="11" fill="#9a9993"><text x="0" y="224">FY20</text><text x="140" y="224">FY21</text><text x="285" y="224">FY22</text><text x="430" y="224">FY23</text><text x="560" y="224">FY24</text></g>
-                <defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6b25a" stop-opacity=".35"/><stop offset="1" stop-color="#d6b25a" stop-opacity="0"/></linearGradient></defs>
-                <path class="area" d="M0 170 C80 160 120 150 150 140 S260 110 300 98 S420 66 460 56 S560 34 600 28 V205 H0Z" fill="url(#ga)"/>
-                <path class="ln" d="M0 170 C80 160 120 150 150 140 S260 110 300 98 S420 66 460 56 S560 34 600 28" fill="none" stroke="#d6b25a" stroke-width="2.5"/>
-                <path class="ln" d="M0 160 C80 150 120 146 150 140 S260 142 300 150 S420 172 460 180 S560 190 600 196" fill="none" stroke="#f0614f" stroke-width="2.5"/>
-                <circle class="dot" cx="600" cy="28" r="5" fill="#d6b25a"/>
-                <circle class="dot" cx="600" cy="196" r="5" fill="#f0614f"/>
-              </svg>
-              <div class="legend"><span><i style="background:#d6b25a"></i>Reported profit</span><span><i style="background:#f0614f"></i>Operating cash flow</span></div>
-              <p class="flag-pin"><b>Hard contradiction</b>Profit without a matching flow of cash</p>
+<section class="section_rules">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="padding-section-medium is-top-none">
+        <div class="margin-bottom margin-xxlarge">
+          <div class="text-align-center">
+            <div class="max-width-large align-center" data-animate>
+              <div class="margin-bottom margin-small"><h2 class="heading-style-h2">Built so the evidence can be checked.</h2></div>
+              <p class="text-size-medium text-color-secondary">Four rules run through everything Ursa issues.</p>
             </div>
-            <div class="card">
-              <div class="ch"><h3>Latest flags</h3><span>Week 33</span></div>
-              <div class="feed">
-                <div><span class="tk">02271.HK</span><p>ZhongAn Service</p><span class="st s">Strong</span></div>
-                <div><span class="tk">02473.HK</span><p>XXF</p><span class="st s">Strong</span></div>
-                <div><span class="tk">LUXE</span><p>LuxExperience B.V.</p><span class="st s">Strong</span></div>
-                <div><span class="tk">SPCB</span><p>SuperCom Ltd</p><span class="st f">Flag</span></div>
-                <div><span class="tk">01698.HK</span><p>TME-SW</p><span class="st f">Flag</span></div>
+          </div>
+        </div>
+        <div class="rules_component">
+          <article class="rules_card is-wide" data-animate>
+            <div><div class="margin-bottom margin-xsmall"><h3 class="heading-style-h5">Hard contradictions, not hunches</h3></div><p class="text-color-secondary">A gray flag is a documented conflict between figures the company filed itself.</p></div>
+            <div class="rules_ui" role="img" aria-label="Example: receivables up 71 percent, revenue up 38 percent, operating cash flow down 12 percent">
+              <div class="rules_bars">
+                <div class="rules_bar-row">Trade receivables<div class="rules_bar-track"><div class="rules_bar-fill is-alert"></div></div><span class="rules_bar-value">+71%</span></div>
+                <div class="rules_bar-row">Revenue<div class="rules_bar-track"><div class="rules_bar-fill"></div></div><span class="rules_bar-value">+38%</span></div>
+                <div class="rules_bar-row">Operating cash flow<div class="rules_bar-track"><div class="rules_bar-fill is-neutral"></div></div><span class="rules_bar-value">−12%</span></div>
               </div>
             </div>
+          </article>
+          <article class="rules_card is-wide" data-animate>
+            <div><div class="margin-bottom margin-xsmall"><h3 class="heading-style-h5">Disagreement is part of the corpus</h3></div><p class="text-color-secondary">When annotators split, the dispute and its adjudication go into the training record. A judge trained only on agreement cannot be trusted.</p></div>
+            <div class="rules_ui">
+              <div class="rules_annotation">
+                <div class="rules_annotator"><span class="rules_avatar">A-41</span><div>Annotator A-41<div class="rules_annotator-meta">US GAAP track, blind</div></div></div>
+                <blockquote class="rules_quote">Receivables outpace revenue three years running while collection days stretch. No collection risk is disclosed.</blockquote>
+                <div class="rules_signature"><span>Signed, example record</span><span class="rules_signature-status">Adjudicated</span></div>
+              </div>
+            </div>
+          </article>
+          <article class="rules_card" data-animate>
+            <div><div class="margin-bottom margin-xsmall"><h3 class="heading-style-h5">Six structural checks</h3></div><p class="text-color-secondary">Every file passes all six before it is published.</p></div>
+            <ul class="rules_ui rules_checklist" role="list">
+              <li class="rules_check-item"><div class="rules_check-icon"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".16"/><path d="m6 10.5 2.6 2.5L14 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Cash conversion</li>
+              <li class="rules_check-item"><div class="rules_check-icon"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".16"/><path d="m6 10.5 2.6 2.5L14 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Receivables vs revenue</li>
+              <li class="rules_check-item"><div class="rules_check-icon"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".16"/><path d="m6 10.5 2.6 2.5L14 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Accruals quality</li>
+              <li class="rules_check-item"><div class="rules_check-icon"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".16"/><path d="m6 10.5 2.6 2.5L14 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Peer-cloud distance</li>
+              <li class="rules_check-item"><div class="rules_check-icon"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".16"/><path d="m6 10.5 2.6 2.5L14 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Interest on cash</li>
+              <li class="rules_check-item"><div class="rules_check-icon"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".16"/><path d="m6 10.5 2.6 2.5L14 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Disclosure language</li>
+            </ul>
+          </article>
+          <article class="rules_card" data-animate>
+            <div><div class="margin-bottom margin-xsmall"><h3 class="heading-style-h5">Recorded, never modified</h3></div><p class="text-color-secondary">Every annotation and flag is timestamped and hash-anchored when written.</p></div>
+            <div class="rules_ui rules_hash">
+              <div class="rules_hash-row"><span class="rules_hash-label">Record</span>GF-02473-W25</div>
+              <div class="rules_hash-row"><span class="rules_hash-label">Written</span>2026-06-19</div>
+              <div class="rules_hash-row"><span class="rules_hash-label">SHA-256</span><span class="rules_hash-value">9f2c…e41a</span></div>
+              <div class="rules_hash-row"><span class="rules_hash-label">Revision</span>v1, unchanged</div>
+            </div>
+          </article>
+          <article class="rules_card is-photo" data-animate>
+            <img class="rules_photo-image" src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=900&q=70&auto=format&fit=crop" alt="" loading="lazy">
+            <div class="rules_photo-content"><div class="margin-bottom margin-xsmall"><h3 class="heading-style-h5">Signed, blind, per case</h3></div><p class="text-color-secondary">Annotators label the past. They issue no opinion on any company.</p></div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section_files" id="files">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="padding-section-medium is-top-none">
+        <div class="margin-bottom margin-xxlarge">
+          <div class="text-align-center">
+            <div class="max-width-large align-center" data-animate>
+              <div class="margin-bottom margin-small"><h2 class="heading-style-h2">Where the filed numbers stop agreeing.</h2></div>
+              <p class="text-size-medium text-color-secondary">A selection of active forensic files. All are pending confirmation and issued as a record, not a verdict.</p>
+            </div>
           </div>
-          <div class="card">
-            <div class="ch"><h3>Six structural checks, XXF</h3><span>Certified before publication</span></div>
-            <div class="checks">
-              <div>Cash conversion<div class="trk"><i style="width:92%"></i></div></div>
-              <div>Receivables vs revenue<div class="trk"><i style="width:86%"></i></div></div>
-              <div>Accruals quality<div class="trk"><i style="width:74%"></i></div></div>
-              <div>Peer-cloud distance<div class="trk"><i style="width:61%"></i></div></div>
-              <div>Interest on cash<div class="trk"><i style="width:55%"></i></div></div>
-              <div>Disclosure language<div class="trk"><i style="width:40%"></i></div></div>
+        </div>
+        <div class="files_component" data-animate>
+          <div class="files_header" aria-hidden="true"><span>Ticker</span><span>Company and finding at detection</span><span>Signal shape</span><span>Strength</span><span>Flagged</span></div>
+          <article class="files_row">
+            <span class="files_ticker">02271.HK</span>
+            <div><h3 class="files_name"><a class="files_link" href="#">ZhongAn Service</a></h3><p class="files_description">Cash earns almost no interest and sales take unusually long to turn into cash, while revenue keeps growing.</p></div>
+            <div class="files_spark"><svg viewBox="0 0 150 40" aria-hidden="true"><path d="M0 30 L25 28 L50 24 L75 22 L100 14 L125 10 L150 6" fill="none" stroke="#d6b25a" stroke-width="2"/><path d="M0 26 L25 27 L50 30 L75 31 L100 33 L125 35 L150 36" fill="none" stroke="#f0614f" stroke-width="2"/></svg></div>
+            <span class="status_tag is-strong">Strong</span>
+            <span class="files_week">2026-W25</span>
+          </article>
+          <article class="files_row">
+            <span class="files_ticker">02473.HK</span>
+            <div><h3 class="files_name"><a class="files_link" href="#">XXF</a></h3><p class="files_description">Reported profit without a matching flow of cash, and receivables growing faster than revenue.</p></div>
+            <div class="files_spark"><svg viewBox="0 0 150 40" aria-hidden="true"><path d="M0 32 L25 28 L50 22 L75 18 L100 12 L125 8 L150 4" fill="none" stroke="#d6b25a" stroke-width="2"/><path d="M0 28 L25 27 L50 28 L75 32 L100 34 L125 36 L150 37" fill="none" stroke="#f0614f" stroke-width="2"/></svg></div>
+            <span class="status_tag is-strong">Strong</span>
+            <span class="files_week">2026-W25</span>
+          </article>
+          <article class="files_row">
+            <span class="files_ticker">LUXE</span>
+            <div><h3 class="files_name"><a class="files_link" href="#">LuxExperience B.V.</a></h3><p class="files_description">The collection period is stretching faster than sales grow, and much of earnings is accruals rather than cash.</p></div>
+            <div class="files_spark"><svg viewBox="0 0 150 40" aria-hidden="true"><path d="M0 30 L25 26 L50 24 L75 18 L100 16 L125 12 L150 8" fill="none" stroke="#d6b25a" stroke-width="2"/><path d="M0 24 L25 24 L50 26 L75 27 L100 30 L125 32 L150 33" fill="none" stroke="#f0614f" stroke-width="2"/></svg></div>
+            <span class="status_tag is-strong">Strong</span>
+            <span class="files_week">2026-W33</span>
+          </article>
+          <article class="files_row">
+            <span class="files_ticker">SPCB</span>
+            <div><h3 class="files_name"><a class="files_link" href="#">SuperCom Ltd</a></h3><p class="files_description">The financial profile sits far outside the peer cloud, with accruals large relative to the business.</p></div>
+            <div class="files_spark"><svg viewBox="0 0 150 40" aria-hidden="true"><path d="M0 22 L25 20 L50 18 L75 20 L100 16 L125 14 L150 12" fill="none" stroke="#d6b25a" stroke-width="2"/><path d="M0 24 L25 25 L50 24 L75 27 L100 28 L125 28 L150 30" fill="none" stroke="#f0614f" stroke-width="2"/></svg></div>
+            <span class="status_tag">Flag</span>
+            <span class="files_week">2026-W33</span>
+          </article>
+          <article class="files_row">
+            <span class="files_ticker">01698.HK</span>
+            <div><h3 class="files_name"><a class="files_link" href="#">TME-SW</a></h3><p class="files_description">Inventory is building faster than revenue, and the disclosure language reads as unusually uncertain.</p></div>
+            <div class="files_spark"><svg viewBox="0 0 150 40" aria-hidden="true"><path d="M0 26 L25 24 L50 24 L75 20 L100 19 L125 18 L150 16" fill="none" stroke="#d6b25a" stroke-width="2"/><path d="M0 30 L25 28 L50 25 L75 22 L100 18 L125 14 L150 10" fill="none" stroke="#f0614f" stroke-width="2"/></svg></div>
+            <span class="status_tag">Flag</span>
+            <span class="files_week">2026-W25</span>
+          </article>
+        </div>
+        <div class="files_footer"><span class="text-color-secondary">The full set of 495 gray flags is open to beta members.</span><a class="button is-secondary" href="#access">View all 495 gray flags</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section_stats" aria-label="Engine figures">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="padding-section-medium is-top-none">
+        <div class="stats_component">
+          <div class="stats_item" data-animate><div class="stats_number" data-count="495">495</div><div class="stats_label">Gray flags pending confirmation</div></div>
+          <div class="stats_item" data-animate><div class="stats_number" data-count="9094">9,094</div><div class="stats_label">U.S. and Hong Kong companies monitored</div></div>
+          <div class="stats_item" data-animate><div class="stats_number" data-count="4088243">4,088,243</div><div class="stats_label">Filings indexed</div></div>
+          <div class="stats_item" data-animate><div class="stats_number" data-count="62">62</div><div class="stats_label">Structured evidence claims</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section_record" id="record">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="padding-section-medium is-top-none">
+        <div class="record_component" data-animate>
+          <img class="record_image" src="https://images.unsplash.com/photo-1536599018102-9f803c140fc1?w=2000&q=70&auto=format&fit=crop" alt="" loading="lazy">
+          <div class="record_overlay"></div>
+          <div class="record_content">
+            <div>
+              <div class="margin-bottom margin-small"><h2 class="heading-style-h3">Warned first. Vindicated by events.</h2></div>
+              <div class="max-width-small-plus"><p class="text-color-secondary">New Horizon Health (HKEX: 06606) was the first case our forensic prototype was ever run on. The method was proven in the field before BearSignal was incorporated.</p></div>
+              <div class="record_figures">
+                <div><div class="record_figure-number">~90%</div><div class="text-size-small text-color-tertiary">Suspected overstatement of 2022 revenue</div></div>
+                <div><div class="record_figure-number">Delisted</div><div class="text-size-small text-color-tertiary">By HKEX, October 2025</div></div>
+              </div>
+            </div>
+            <div class="record_chart-card">
+              <div class="record_chart-header"><span>New Horizon Health, valuation path (illustrative)</span><span class="text-style-mono">06606.HK</span></div>
+              <div class="record_chart">
+                <svg viewBox="0 0 600 240" data-nhh role="img" aria-label="Illustrative chart: valuation peaks after the 2021 listing, drops after the August 2023 report and ends at delisting in October 2025.">
+                  <g stroke="#232830"><line x1="0" y1="60" x2="600" y2="60"/><line x1="0" y1="130" x2="600" y2="130"/><line x1="0" y1="200" x2="600" y2="200"/></g>
+                  <path data-line d="M0 150 C40 80 70 30 110 26 S170 60 210 72 S280 92 320 96 L330 170 C350 175 380 185 400 200 L420 214 L560 214 L600 230" fill="none" stroke="#ecebe6" stroke-width="2.5"/>
+                  <g data-marker><line x1="325" y1="20" x2="325" y2="225" stroke="#f0614f" stroke-dasharray="4 4"/><circle cx="325" cy="96" r="6" fill="#f0614f"/></g>
+                  <g font-family="JetBrains Mono" font-size="11" fill="#9a9993"><text x="0" y="238">2021</text><text x="190" y="238">2022</text><text x="300" y="238">2023</text><text x="430" y="238">2024</text><text x="555" y="238">2025</text></g>
+                </svg>
+              </div>
+              <ul class="record_timeline" role="list">
+                <li class="record_event"><div class="record_event-date">Feb 2021</div>Lists in Hong Kong, peaks near HK$40B</li>
+                <li class="record_event is-key"><div class="record_event-date">Aug 2023</div>Forensic investigation published</li>
+                <li class="record_event"><div class="record_event-date">Mar 2024</div>Deloitte declines to sign, shares suspended</li>
+                <li class="record_event"><div class="record_event-date">Sep 2024</div>Deloitte and the CFO resign</li>
+                <li class="record_event"><div class="record_event-date">Jul 2025</div>Files for liquidation</li>
+                <li class="record_event"><div class="record_event-date">Oct 2025</div>HKEX delists the company</li>
+              </ul>
             </div>
           </div>
         </div>
       </div>
     </div>
   </div>
-
-  <div class="sources">
-    <p class="wrap">Reading the full filing record of two markets</p>
-    <div class="mq" aria-hidden="true">
-      <ul>
-        <li><svg><use href="#doc"/></svg>SEC EDGAR</li><li><svg><use href="#doc"/></svg>HKEX filings</li><li><svg><use href="#doc"/></svg>10-K</li><li><svg><use href="#doc"/></svg>20-F</li><li><svg><use href="#doc"/></svg>Annual reports</li><li><svg><use href="#doc"/></svg>Interim results</li><li><svg><use href="#doc"/></svg>Auditor letters</li><li><svg><use href="#doc"/></svg>8-K</li>
-        <li><svg><use href="#doc"/></svg>SEC EDGAR</li><li><svg><use href="#doc"/></svg>HKEX filings</li><li><svg><use href="#doc"/></svg>10-K</li><li><svg><use href="#doc"/></svg>20-F</li><li><svg><use href="#doc"/></svg>Annual reports</li><li><svg><use href="#doc"/></svg>Interim results</li><li><svg><use href="#doc"/></svg>Auditor letters</li><li><svg><use href="#doc"/></svg>8-K</li>
-      </ul>
-    </div>
-  </div>
 </section>
 
-<section class="sec" id="how">
-  <div class="wrap">
-    <div class="head rv">
-      <h2>The reasoning is the record.</h2>
-      <p>Every red flag is detected and issued by Ursa, our reasoning engine, trained on one corpus only: signed, blind-written annotations by independent practising accountants.</p>
-    </div>
-    <div class="orbit-wrap">
-      <div class="orb-card rv" aria-hidden="true">
-        <div class="doc">
-          <div class="doc-h"><b>XXF Holdings · Form 10-K</b><span>FY2025 · p. 47</span></div>
-          <div class="drow"><span>Revenue</span><span class="v">1,284.6</span><span class="d">+38%</span></div>
-          <div class="drow r-hot"><span class="hl"></span><span>Accounts receivable</span><span class="v">612.3</span><span class="d">+71%</span></div>
-          <div class="drow"><span>Net income</span><span class="v">148.2</span><span class="d">+22%</span></div>
-          <div class="drow r-hot"><span class="hl"></span><span>Operating cash flow</span><span class="v">(87.4)</span><span class="d">−12%</span></div>
-          <div class="drow"><span>Days sales outstanding</span><span class="v">174</span><span class="d">+49</span></div>
-          <div class="scan"></div>
-        </div>
-        <div class="note"><small><i></i>Hard contradiction</small><p>Receivables grew 71% on revenue up 38%, while operating cash flow fell 12%. These figures cannot all describe a healthy business.</p></div>
-        <div class="seal"><span>Signed by <b>Annotator A-114, CPA</b> · blind-written</span><span class="hash" data-hash="sha256 9f3c 0a71 e4b2 77d0">sha256 9f3c 0a71 e4b2 77d0</span></div>
-      </div>
-      <div class="orb-text rv">
-        <div>
-          <h3>Detected by machine. Taught by accountants.</h3>
-          <p>Ursa reads the filings and issues the flag. No analyst opinion and no committee. Its forensic judgment comes from signed reasoning chains written by credentialed accountants on historical filings.</p>
-        </div>
-        <ol class="steps">
-          <li><div><b>Read every filing</b><span>Continuous scan of SEC and HKEX disclosures.</span></div></li>
-          <li><div><b>Find what cannot all be true</b><span>Hard contradictions between a company's own numbers.</span></div></li>
-          <li><div><b>Certify against six checks</b><span>Only then is a gray flag issued, as a record.</span></div></li>
-        </ol>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="sec tight">
-  <div class="wrap">
-    <div class="head rv">
-      <h2>Built so the evidence can be checked.</h2>
-      <p>Four rules run through everything Ursa issues.</p>
-    </div>
-    <div class="bento">
-      <article class="bx w3 rv">
-        <div><h3>Hard contradictions, not hunches</h3><p>A gray flag is a documented conflict between figures the company filed itself.</p></div>
-        <div class="ui bars" role="img" aria-label="Example: receivables up 71 percent, revenue up 38 percent, operating cash flow down 12 percent">
-          <div>Trade receivables<span class="t"><i style="width:100%;background:var(--red)"></i></span><b class="num">+71%</b></div>
-          <div>Revenue<span class="t"><i style="width:54%;background:var(--gold)"></i></span><b class="num">+38%</b></div>
-          <div>Operating cash flow<span class="t"><i style="width:17%;background:#6f6e69"></i></span><b class="num">−12%</b></div>
-        </div>
-      </article>
-      <article class="bx w3 rv">
-        <div><h3>Disagreement is part of the corpus</h3><p>When annotators split, the dispute and its adjudication go into the training record. A judge trained only on agreement cannot be trusted.</p></div>
-        <div class="ui anno">
-          <div class="who"><span class="av">A-41</span><div>Annotator A-41<small>US GAAP track, blind</small></div></div>
-          <blockquote>Receivables outpace revenue three years running while collection days stretch. No collection risk is disclosed.</blockquote>
-          <div class="sig"><span>Signed, example record</span><b>Adjudicated</b></div>
-        </div>
-      </article>
-      <article class="bx w2 rv">
-        <div><h3>Six structural checks</h3><p>Every file passes all six before it is published.</p></div>
-        <ul class="ui cl">
-          <li><svg><use href="#ok"/></svg>Cash conversion</li>
-          <li><svg><use href="#ok"/></svg>Receivables vs revenue</li>
-          <li><svg><use href="#ok"/></svg>Accruals quality</li>
-          <li><svg><use href="#ok"/></svg>Peer-cloud distance</li>
-          <li><svg><use href="#ok"/></svg>Interest on cash</li>
-          <li><svg><use href="#ok"/></svg>Disclosure language</li>
-        </ul>
-      </article>
-      <article class="bx w2 rv">
-        <div><h3>Recorded, never modified</h3><p>Every annotation and flag is timestamped and hash-anchored when written.</p></div>
-        <div class="ui hash">
-          <div class="row"><span>Record</span>GF-02473-W25</div>
-          <div class="row"><span>Written</span>2026-06-19</div>
-          <div class="row"><span>SHA-256</span><b>9f2c…e41a</b></div>
-          <div class="row"><span>Revision</span>v1, unchanged</div>
-        </div>
-      </article>
-      <article class="bx w2 photo-bx rv">
-        <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=900&q=70&auto=format&fit=crop" alt="" loading="lazy">
-        <div class="in"><h3>Signed, blind, per case</h3><p>Annotators label the past. They issue no opinion on any company.</p></div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="sec tight" id="files">
-  <div class="wrap">
-    <div class="head rv">
-      <h2>Where the filed numbers stop agreeing.</h2>
-      <p>A selection of active forensic files. All are pending confirmation and issued as a record, not a verdict.</p>
-    </div>
-    <div class="inv rv">
-      <div class="inv-head" aria-hidden="true"><span>Ticker</span><span>Company and finding at detection</span><span>Signal shape</span><span>Strength</span><span>Flagged</span></div>
-      <article class="inv-row">
-        <span class="tk">02271.HK</span>
-        <div><h3><a href="#">ZhongAn Service</a></h3><p>Cash earns almost no interest and sales take unusually long to turn into cash, while revenue keeps growing.</p></div>
-        <svg class="sp" viewBox="0 0 150 40" aria-hidden="true"><path d="M0 30 L25 28 L50 24 L75 22 L100 14 L125 10 L150 6" fill="none" stroke="#d6b25a" stroke-width="2"/><path d="M0 26 L25 27 L50 30 L75 31 L100 33 L125 35 L150 36" fill="none" stroke="#f0614f" stroke-width="2"/></svg>
-        <span class="st s">Strong</span>
-        <span class="wk">2026-W25</span>
-      </article>
-      <article class="inv-row">
-        <span class="tk">02473.HK</span>
-        <div><h3><a href="#">XXF</a></h3><p>Reported profit without a matching flow of cash, and receivables growing faster than revenue.</p></div>
-        <svg class="sp" viewBox="0 0 150 40" aria-hidden="true"><path d="M0 32 L25 28 L50 22 L75 18 L100 12 L125 8 L150 4" fill="none" stroke="#d6b25a" stroke-width="2"/><path d="M0 28 L25 27 L50 28 L75 32 L100 34 L125 36 L150 37" fill="none" stroke="#f0614f" stroke-width="2"/></svg>
-        <span class="st s">Strong</span>
-        <span class="wk">2026-W25</span>
-      </article>
-      <article class="inv-row">
-        <span class="tk">LUXE</span>
-        <div><h3><a href="#">LuxExperience B.V.</a></h3><p>The collection period is stretching faster than sales grow, and much of earnings is accruals rather than cash.</p></div>
-        <svg class="sp" viewBox="0 0 150 40" aria-hidden="true"><path d="M0 30 L25 26 L50 24 L75 18 L100 16 L125 12 L150 8" fill="none" stroke="#d6b25a" stroke-width="2"/><path d="M0 24 L25 24 L50 26 L75 27 L100 30 L125 32 L150 33" fill="none" stroke="#f0614f" stroke-width="2"/></svg>
-        <span class="st s">Strong</span>
-        <span class="wk">2026-W33</span>
-      </article>
-      <article class="inv-row">
-        <span class="tk">SPCB</span>
-        <div><h3><a href="#">SuperCom Ltd</a></h3><p>The financial profile sits far outside the peer cloud, with accruals large relative to the business.</p></div>
-        <svg class="sp" viewBox="0 0 150 40" aria-hidden="true"><path d="M0 22 L25 20 L50 18 L75 20 L100 16 L125 14 L150 12" fill="none" stroke="#d6b25a" stroke-width="2"/><path d="M0 24 L25 25 L50 24 L75 27 L100 28 L125 28 L150 30" fill="none" stroke="#f0614f" stroke-width="2"/></svg>
-        <span class="st f">Flag</span>
-        <span class="wk">2026-W33</span>
-      </article>
-      <article class="inv-row">
-        <span class="tk">01698.HK</span>
-        <div><h3><a href="#">TME-SW</a></h3><p>Inventory is building faster than revenue, and the disclosure language reads as unusually uncertain.</p></div>
-        <svg class="sp" viewBox="0 0 150 40" aria-hidden="true"><path d="M0 26 L25 24 L50 24 L75 20 L100 19 L125 18 L150 16" fill="none" stroke="#d6b25a" stroke-width="2"/><path d="M0 30 L25 28 L50 25 L75 22 L100 18 L125 14 L150 10" fill="none" stroke="#f0614f" stroke-width="2"/></svg>
-        <span class="st f">Flag</span>
-        <span class="wk">2026-W25</span>
-      </article>
-    </div>
-    <div class="inv-foot"><span>The full set of 495 gray flags is open to beta members.</span><a class="btn btn-line" href="#access">View all 495 gray flags</a></div>
-  </div>
-</section>
-
-<section class="sec tight" aria-label="Engine figures">
-  <div class="wrap stats">
-    <div class="stat rv"><b class="num" data-count="495">495</b><span>Gray flags pending confirmation</span></div>
-    <div class="stat rv"><b class="num" data-count="9094">9,094</b><span>U.S. and Hong Kong companies monitored</span></div>
-    <div class="stat rv"><b class="num" data-count="4088243">4,088,243</b><span>Filings indexed</span></div>
-    <div class="stat rv"><b class="num" data-count="62">62</b><span>Structured evidence claims</span></div>
-  </div>
-</section>
-
-<section class="sec tight" id="record">
-  <div class="wrap">
-    <div class="case rv">
-      <img src="https://images.unsplash.com/photo-1536599018102-9f803c140fc1?w=2000&q=70&auto=format&fit=crop" alt="" loading="lazy">
-      <div class="case-in">
-        <div>
-          <h2>Warned first. Vindicated by events.</h2>
-          <p>New Horizon Health (HKEX: 06606) was the first case our forensic prototype was ever run on. The method was proven in the field before BearSignal was incorporated.</p>
-          <div class="big">
-            <div><b>~90%</b><span>Suspected overstatement of 2022 revenue</span></div>
-            <div><b>Delisted</b><span>By HKEX, October 2025</span></div>
+<section class="section_access" id="access">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="padding-section-medium is-top-none">
+        <div class="margin-bottom margin-xxlarge">
+          <div class="text-align-center">
+            <div class="max-width-large align-center" data-animate>
+              <div class="margin-bottom margin-small"><h2 class="heading-style-h2">Two products. One standard.</h2></div>
+              <p class="text-size-medium text-color-secondary">A real-time signal feed for systematic desks, and committee-reviewed research for everyone who reads before they trade.</p>
+            </div>
           </div>
         </div>
-        <div class="price">
-          <div class="ch"><span>New Horizon Health, valuation path (illustrative)</span><span class="mono">06606.HK</span></div>
-          <svg viewBox="0 0 600 240" id="nhh" role="img" aria-label="Illustrative chart: valuation peaks after the 2021 listing, drops after the August 2023 report and ends at delisting in October 2025.">
-            <g stroke="#232830"><line x1="0" y1="60" x2="600" y2="60"/><line x1="0" y1="130" x2="600" y2="130"/><line x1="0" y1="200" x2="600" y2="200"/></g>
-            <path class="ln2" d="M0 150 C40 80 70 30 110 26 S170 60 210 72 S280 92 320 96 L330 170 C350 175 380 185 400 200 L420 214 L560 214 L600 230" fill="none" stroke="#ecebe6" stroke-width="2.5"/>
-            <g class="mk"><line x1="325" y1="20" x2="325" y2="225" stroke="#f0614f" stroke-dasharray="4 4"/><circle cx="325" cy="96" r="6" fill="#f0614f"/></g>
-            <g font-family="JetBrains Mono" font-size="11" fill="#9a9993"><text x="0" y="238">2021</text><text x="190" y="238">2022</text><text x="300" y="238">2023</text><text x="430" y="238">2024</text><text x="555" y="238">2025</text></g>
-          </svg>
-          <ul class="ev">
-            <li><b>Feb 2021</b>Lists in Hong Kong, peaks near HK$40B</li>
-            <li class="key"><b>Aug 2023</b>Forensic investigation published</li>
-            <li><b>Mar 2024</b>Deloitte declines to sign, shares suspended</li>
-            <li><b>Sep 2024</b>Deloitte and the CFO resign</li>
-            <li><b>Jul 2025</b>Files for liquidation</li>
-            <li><b>Oct 2025</b>HKEX delists the company</li>
-          </ul>
+        <div class="access_component">
+          <article class="access_card" data-animate>
+            <span class="access_tag">Signal API</span>
+            <h3 class="heading-style-h4">The feed, the moment a flag surfaces.</h3>
+            <p class="text-color-secondary">A low-cost, real-time stream of gray-flag signals, each a documented hard contradiction certified against six structural checks, straight into your trading systems.</p>
+            <ul class="access_list" role="list">
+              <li class="access_list-item"><div class="access_list-icon"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".16"/><path d="m6 10.5 2.6 2.5L14 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Real-time delivery into your systems</li>
+              <li class="access_list-item"><div class="access_list-icon"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".16"/><path d="m6 10.5 2.6 2.5L14 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Every signal certified against six checks</li>
+              <li class="access_list-item"><div class="access_list-icon"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".16"/><path d="m6 10.5 2.6 2.5L14 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>U.S. and Hong Kong coverage</li>
+            </ul>
+            <p class="text-size-small text-color-tertiary">For quantitative funds, systematic strategies and multi-strategy desks.</p>
+            <div class="access_button-wrapper"><a class="button is-secondary access_button" href="#">See API pricing</a></div>
+          </article>
+          <article class="access_card is-featured" data-animate>
+            <span class="access_tag">Forensic research reports</span>
+            <h3 class="heading-style-h4">Published only after review.</h3>
+            <p class="text-color-secondary">In-depth investigations generated by the engine and voted on by a senior advisory board of forensic experts, academics and industry professionals before release.</p>
+            <ul class="access_list" role="list">
+              <li class="access_list-item"><div class="access_list-icon"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".16"/><path d="m6 10.5 2.6 2.5L14 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Full evidence chain for every finding</li>
+              <li class="access_list-item"><div class="access_list-icon"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".16"/><path d="m6 10.5 2.6 2.5L14 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Advisory board vote before release</li>
+              <li class="access_list-item"><div class="access_list-icon"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".16"/><path d="m6 10.5 2.6 2.5L14 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Versioned, never silently rewritten</li>
+            </ul>
+            <p class="text-size-small text-color-tertiary">For fundamental investors and research teams.</p>
+            <div class="access_button-wrapper"><a class="button access_button" href="#">Request institutional access</a></div>
+          </article>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="sec tight" id="access">
-  <div class="wrap">
-    <div class="head rv">
-      <h2>Two products. One standard.</h2>
-      <p>A real-time signal feed for systematic desks, and committee-reviewed research for everyone who reads before they trade.</p>
-    </div>
-    <div class="prods">
-      <article class="prod rv">
-        <span class="tag">Signal API</span>
-        <h3>The feed, the moment a flag surfaces.</h3>
-        <p>A low-cost, real-time stream of gray-flag signals, each a documented hard contradiction certified against six structural checks, straight into your trading systems.</p>
-        <ul>
-          <li><svg><use href="#ok"/></svg>Real-time delivery into your systems</li>
-          <li><svg><use href="#ok"/></svg>Every signal certified against six checks</li>
-          <li><svg><use href="#ok"/></svg>U.S. and Hong Kong coverage</li>
-        </ul>
-        <p class="for">For quantitative funds, systematic strategies and multi-strategy desks.</p>
-        <a class="btn btn-line" href="#">See API pricing</a>
-      </article>
-      <article class="prod hi rv">
-        <span class="tag">Forensic research reports</span>
-        <h3>Published only after review.</h3>
-        <p>In-depth investigations generated by the engine and voted on by a senior advisory board of forensic experts, academics and industry professionals before release.</p>
-        <ul>
-          <li><svg><use href="#ok"/></svg>Full evidence chain for every finding</li>
-          <li><svg><use href="#ok"/></svg>Advisory board vote before release</li>
-          <li><svg><use href="#ok"/></svg>Versioned, never silently rewritten</li>
-        </ul>
-        <p class="for">For fundamental investors and research teams.</p>
-        <a class="btn btn-gold" href="#">Request institutional access</a>
-      </article>
+<section class="section_experts" id="experts">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="padding-section-medium is-top-none">
+        <div class="experts_component">
+          <div class="experts_image-wrapper" data-animate>
+            <img class="experts_image" src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1200&q=70&auto=format&fit=crop" alt="An accountant signing an annotated document at a desk" loading="lazy">
+            <div class="experts_sigcard"><div><div class="experts_sigcard-title">Annotation signed</div><div class="text-size-tiny text-color-tertiary">HKFRS track, blind case, example</div></div><span class="experts_sigcard-status">Hash anchored</span></div>
+          </div>
+          <div class="experts_content" data-animate>
+            <h2 class="heading-style-h3">Teach the machine. Sign the record.</h2>
+            <p class="text-color-secondary">BearSignal invites credentialed practising accountants worldwide to annotate the historical filings that train Ursa. Blind, signed, per case, remote. Your judgment sets the ceiling of what the machine can learn.</p>
+            <div class="experts_tracks"><span class="experts_track">US GAAP track</span><span class="experts_track">HKFRS / IFRS track</span><span class="experts_track">Remote</span></div>
+            <div><a class="button" href="#">Join the annotation expert team</a></div>
+            <p class="text-size-small text-color-tertiary">Invited by a colleague? Use the link in your invitation email.</p>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="sec tight" id="experts">
-  <div class="wrap ex">
-    <div class="ex-img rv">
-      <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1200&q=70&auto=format&fit=crop" alt="An accountant signing an annotated document at a desk" loading="lazy">
-      <div class="sigcard"><div><b>Annotation signed</b><span>HKFRS track, blind case, example</span></div><em>Hash anchored</em></div>
-    </div>
-    <div class="ex-text rv">
-      <h2>Teach the machine. Sign the record.</h2>
-      <p>BearSignal invites credentialed practising accountants worldwide to annotate the historical filings that train Ursa. Blind, signed, per case, remote. Your judgment sets the ceiling of what the machine can learn.</p>
-      <div class="tracks"><span>US GAAP track</span><span>HKFRS / IFRS track</span><span>Remote</span></div>
-      <div><a class="btn btn-gold" href="#">Join the annotation expert team</a></div>
-      <small>Invited by a colleague? Use the link in your invitation email.</small>
-    </div>
-  </div>
-</section>
-
-<section class="sec tight">
-  <div class="wrap">
-    <div class="post-head rv"><h2>From the newsroom</h2><a class="btn btn-line" href="#">All articles</a></div>
-    <div class="posts">
-      <article class="post rv"><div class="im"><img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=900&q=70&auto=format&fit=crop" alt="" loading="lazy"></div><div class="b"><p class="m">Method, example article</p><h3><a href="#">Why receivables outpacing revenue is a gray flag</a></h3></div></article>
-      <article class="post rv"><div class="im"><img src="https://images.unsplash.com/photo-1642790106117-e829e14a795f?w=900&q=70&auto=format&fit=crop" alt="" loading="lazy"></div><div class="b"><p class="m">Signal API, example article</p><h3><a href="#">Wiring gray-flag signals into a systematic desk</a></h3></div></article>
-      <article class="post rv"><div class="im"><img src="https://images.unsplash.com/photo-1536599018102-9f803c140fc1?w=900&q=70&auto=format&fit=crop" alt="" loading="lazy"></div><div class="b"><p class="m">Track record, example article</p><h3><a href="#">New Horizon Health: the case that started BearSignal</a></h3></div></article>
+<section class="section_news">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="padding-section-medium is-top-none">
+        <div class="news_header" data-animate><h2 class="heading-style-h3">From the newsroom</h2><a class="button is-secondary" href="#">All articles</a></div>
+        <div class="news_component">
+          <article class="news_card" data-animate><div class="news_image-wrapper"><img class="news_image" src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=900&q=70&auto=format&fit=crop" alt="" loading="lazy"></div><div class="news_card-content"><p class="text-size-tiny text-color-tertiary">Method, example article</p><h3 class="news_title"><a class="news_link" href="#">Why receivables outpacing revenue is a gray flag</a></h3></div></article>
+          <article class="news_card" data-animate><div class="news_image-wrapper"><img class="news_image" src="https://images.unsplash.com/photo-1642790106117-e829e14a795f?w=900&q=70&auto=format&fit=crop" alt="" loading="lazy"></div><div class="news_card-content"><p class="text-size-tiny text-color-tertiary">Signal API, example article</p><h3 class="news_title"><a class="news_link" href="#">Wiring gray-flag signals into a systematic desk</a></h3></div></article>
+          <article class="news_card" data-animate><div class="news_image-wrapper"><img class="news_image" src="https://images.unsplash.com/photo-1536599018102-9f803c140fc1?w=900&q=70&auto=format&fit=crop" alt="" loading="lazy"></div><div class="news_card-content"><p class="text-size-tiny text-color-tertiary">Track record, example article</p><h3 class="news_title"><a class="news_link" href="#">New Horizon Health: the case that started BearSignal</a></h3></div></article>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="sec tight">
-  <div class="wrap">
-    <div class="head rv"><h2>Questions institutions ask</h2></div>
-    <div class="faq rv">
-      <details><summary>Is a gray flag an accusation of fraud?<i aria-hidden="true"></i></summary><p>No. A gray flag is a record that a company's own filed numbers conflict. It is issued as a record, not a verdict, and stays pending confirmation.</p></details>
-      <details><summary>Who decides what gets flagged?<i aria-hidden="true"></i></summary><p>Ursa, the reasoning engine, detects and issues every flag. There is no analyst opinion and no committee in detection. Research reports are voted on by the advisory board before release.</p></details>
-      <details><summary>Which markets do you cover?<i aria-hidden="true"></i></summary><p>The U.S. and Hong Kong listed universe, through SEC and HKEX filings.</p></details>
-      <details><summary>Can a flag be changed after it is issued?<i aria-hidden="true"></i></summary><p>Every flag is timestamped and hash-anchored when written. Revisions are versioned, so nothing is silently rewritten.</p></details>
+<section class="section_faq">
+  <div class="padding-global">
+    <div class="container-small">
+      <div class="padding-section-medium is-top-none">
+        <div class="margin-bottom margin-xlarge"><div class="text-align-center" data-animate><h2 class="heading-style-h2">Questions institutions ask</h2></div></div>
+        <div class="faq_component" data-animate>
+          <details class="faq_item"><summary class="faq_question">Is a gray flag an accusation of fraud?<span class="faq_icon" aria-hidden="true"></span></summary><p class="faq_answer">No. A gray flag is a record that a company's own filed numbers conflict. It is issued as a record, not a verdict, and stays pending confirmation.</p></details>
+          <details class="faq_item"><summary class="faq_question">Who decides what gets flagged?<span class="faq_icon" aria-hidden="true"></span></summary><p class="faq_answer">Ursa, the reasoning engine, detects and issues every flag. There is no analyst opinion and no committee in detection. Research reports are voted on by the advisory board before release.</p></details>
+          <details class="faq_item"><summary class="faq_question">Which markets do you cover?<span class="faq_icon" aria-hidden="true"></span></summary><p class="faq_answer">The U.S. and Hong Kong listed universe, through SEC and HKEX filings.</p></details>
+          <details class="faq_item"><summary class="faq_question">Can a flag be changed after it is issued?<span class="faq_icon" aria-hidden="true"></span></summary><p class="faq_answer">Every flag is timestamped and hash-anchored when written. Revisions are versioned, so nothing is silently rewritten.</p></details>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="sec tight">
-  <div class="wrap">
-    <div class="final rv">
-      <h2>See the 495 files the market hasn't priced.</h2>
-      <p>Institutional access includes the full gray-flag set, the Signal API and every published research report.</p>
-      <div class="cta"><a class="btn btn-gold" href="#">Request institutional access</a><a class="btn btn-line" href="#">Talk to research</a></div>
+<section class="section_cta">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="padding-section-medium is-top-none">
+        <div class="cta_component" data-animate>
+          <div class="max-width-medium-plus align-center"><h2 class="heading-style-h2">See the 495 files the market hasn't priced.</h2></div>
+          <div class="margin-top margin-small"><div class="max-width-large align-center"><p class="text-size-medium text-color-secondary">Institutional access includes the full gray-flag set, the Signal API and every published research report.</p></div></div>
+          <div class="margin-top margin-large"><div class="button-group is-center"><a class="button" href="#">Request institutional access</a><a class="button is-secondary" href="#">Talk to research</a></div></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div><a class="brand" href="#main"><svg aria-hidden="true"><use href="#logo"/></svg>BearSignal</a><p>BearSignal publishes forensic research and opinion, not investment advice.</p></div>
-    <nav aria-labelledby="f1"><h2 id="f1">Research</h2><a href="#files">Investigations</a><a href="#how">Methodology</a><a href="#record">Gray flag disclosure</a></nav>
-    <nav aria-labelledby="f2"><h2 id="f2">Company</h2><a href="#">About</a><a href="#">Careers</a><a href="#">Newsroom</a><a href="#">Errata</a></nav>
-    <nav aria-labelledby="f3"><h2 id="f3">Access</h2><a href="#access">Signal API</a><a href="#access">Research reports</a><a href="#experts">Experts</a><a href="#">Log in</a></nav>
-    <div class="legal"><span>© 2026 BearSignal Research Corp.</span><span>Unofficial redesign concept by Abdelrahman Elgendy, using the live copy on bearsignal.com. Not affiliated with BearSignal.</span></div>
+<footer class="footer_component">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="footer_top">
+        <div><a class="footer_logo-link" href="#main"><div class="navbar_logo"><svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#d6b25a"/><path d="M6 19V11m4.7 8V7m4.6 12v-5m4.7 5V9" stroke="#15120a" stroke-width="2.4" stroke-linecap="round"/></svg></div>BearSignal</a><p class="footer_text">BearSignal publishes forensic research and opinion, not investment advice.</p></div>
+        <nav class="footer_column" aria-labelledby="f1"><h2 class="footer_column-heading" id="f1">Research</h2><a class="footer_link" href="#files">Investigations</a><a class="footer_link" href="#how">Methodology</a><a class="footer_link" href="#record">Gray flag disclosure</a></nav>
+        <nav class="footer_column" aria-labelledby="f2"><h2 class="footer_column-heading" id="f2">Company</h2><a class="footer_link" href="#">About</a><a class="footer_link" href="#">Careers</a><a class="footer_link" href="#">Newsroom</a><a class="footer_link" href="#">Errata</a></nav>
+        <nav class="footer_column" aria-labelledby="f3"><h2 class="footer_column-heading" id="f3">Access</h2><a class="footer_link" href="#access">Signal API</a><a class="footer_link" href="#access">Research reports</a><a class="footer_link" href="#experts">Experts</a><a class="footer_link" href="#">Log in</a></nav>
+      </div>
+      <div class="footer_bottom"><span>© 2026 BearSignal Research Corp.</span><span>Unofficial redesign concept by Abdelrahman Elgendy, using the live copy on bearsignal.com. Not affiliated with BearSignal.</span></div>
+    </div>
   </div>
 </footer>
+</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script>
-(function(){
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(!window.gsap || reduce) return;
-  document.documentElement.classList.add('js');
-  gsap.registerPlugin(ScrollTrigger);
-
-  var h = document.querySelector('.split');
-  h.innerHTML = h.textContent.split(' ').map(function(w){return '<span class="w">'+w+'</span>'}).join(' ');
-
-  var fmt = function(n){return Math.round(n).toLocaleString('en-US')};
-  function count(el,d){var t=+el.dataset.count,o={v:0};gsap.to(o,{v:t,duration:d||1.6,ease:'power2.out',onUpdate:function(){el.textContent=fmt(o.v)}})}
-
-  document.querySelectorAll('#chart .ln, #nhh .ln2').forEach(function(p){var L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L});
-
-  var tl = gsap.timeline({defaults:{ease:'power3.out'}});
-  tl.from('.nav .bar',{y:-20,opacity:0,duration:.6})
-    .to('.hero .live',{opacity:1,y:0,duration:.5},'-=.3')
-    .from('.hero h1 .w',{yPercent:60,opacity:0,duration:.8,stagger:.05},'-=.2')
-    .to('.hero .sub',{opacity:1,y:0,duration:.6},'-=.5')
-    .to('.hero .cta',{opacity:1,y:0,duration:.6},'-=.45')
-    .from('#frame',{y:80,opacity:0,rotateX:18,duration:1.2,ease:'power2.out'},'-=.35')
-    .add(function(){document.querySelectorAll('.kpi b').forEach(function(b){count(b,1.4)})},'-=.6')
-    .to('#chart .ln',{strokeDashoffset:0,duration:1.4,stagger:.15,ease:'power2.inOut'},'-=.5')
-    .from('#chart .area',{opacity:0,duration:.8},'-=.8')
-    .from('#chart .dot',{scale:0,transformOrigin:'center',duration:.3,stagger:.1},'-=.2')
-    .from('.flag-pin',{opacity:0,y:8,duration:.4})
-    .from('.feed > div',{opacity:0,x:12,duration:.35,stagger:.07},'-=.6')
-    .from('.checks .trk i',{scaleX:0,duration:.9,stagger:.06,ease:'power2.out'},'-=.5');
-
-  gsap.to('#frame',{rotateX:-6,scale:.97,ease:'none',scrollTrigger:{trigger:'.stage',start:'top 20%',end:'bottom top',scrub:true}});
-
-  var tk=document.querySelector('[data-tick]'),n=228;
-  setInterval(function(){n++;tk.textContent=n;gsap.fromTo(tk,{color:'#46b98c'},{color:'#c4c3bd',duration:1.2})},6500);
-
-  (function(){
-    var card=document.querySelector('.orb-card'); if(!card) return;
-    var rows=card.querySelectorAll('.drow'), hot=card.querySelectorAll('.r-hot .hl'), hotD=card.querySelectorAll('.r-hot .d'), steps=document.querySelectorAll('#how .steps li'), hash=card.querySelector('.hash'), full=hash.dataset.hash, chars='0123456789abcdef';
-    gsap.set(rows,{opacity:.35}); gsap.set(hot,{scaleX:0}); gsap.set('.note',{opacity:0,y:24}); gsap.set('.seal',{opacity:0,y:16}); gsap.set(steps,{opacity:.4});
-    var h={p:0};
-    var tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#how .orbit-wrap',start:'top 72%',end:'bottom 62%',scrub:.8}});
-    tl.to(steps[0],{opacity:1,borderColor:'rgba(214,178,90,.55)',duration:.4},0)
-      .fromTo('.scan',{top:'-46px'},{top:'100%',duration:2.2},0)
-      .to(rows,{opacity:1,duration:.3,stagger:.38},.1)
-      .to(steps[0],{opacity:.55,borderColor:'#232830',duration:.3},2.2)
-      .to(steps[1],{opacity:1,borderColor:'rgba(240,97,79,.55)',duration:.3},2.2)
-      .to(hot,{scaleX:1,duration:.5,stagger:.25,ease:'power2.out'},2.3)
-      .to(hotD,{color:'#c4382b',duration:.3,stagger:.25},2.4)
-      .to('.note',{opacity:1,y:0,duration:.6,ease:'power2.out'},2.9)
-      .to(steps[1],{opacity:.55,borderColor:'#232830',duration:.3},3.8)
-      .to(steps[2],{opacity:1,borderColor:'rgba(214,178,90,.55)',duration:.3},3.8)
-      .to('.seal',{opacity:1,y:0,duration:.5,ease:'power2.out'},3.9)
-      .to(h,{p:1,duration:.9,onUpdate:function(){var n=Math.floor(h.p*full.length);hash.textContent=full.slice(0,n)+full.slice(n).replace(/[0-9a-f]/g,function(){return chars[Math.random()*16|0]})}},4.1);
-  })();
-  var rvs=gsap.utils.toArray('.rv').filter(function(el){return !el.closest('.hero')});
-  gsap.set(rvs,{opacity:0,y:48});
-  ScrollTrigger.batch(rvs,{start:'top 90%',once:true,onEnter:function(b){gsap.to(b,{opacity:1,y:0,duration:1.1,ease:'power3.out',stagger:.12,overwrite:true})}});
-  gsap.from('.bars .t i',{scaleX:0,duration:1,stagger:.12,ease:'power2.out',scrollTrigger:{trigger:'.bars',start:'top 85%',once:true}});
-  gsap.from('.cl li',{opacity:0,x:-8,duration:.4,stagger:.08,scrollTrigger:{trigger:'.cl',start:'top 85%',once:true}});
-  document.querySelectorAll('.stat b').forEach(function(b){ScrollTrigger.create({trigger:b,start:'top 90%',once:true,onEnter:function(){count(b,1.8)}})});
-  gsap.to('#nhh .ln2',{strokeDashoffset:0,duration:2,ease:'power2.inOut',scrollTrigger:{trigger:'#nhh',start:'top 80%',once:true}});
-  gsap.from('#nhh .mk',{opacity:0,duration:.5,delay:1.1,scrollTrigger:{trigger:'#nhh',start:'top 80%',once:true}});
-  gsap.from('.ev li',{opacity:0,y:10,duration:.4,stagger:.08,scrollTrigger:{trigger:'.ev',start:'top 90%',once:true}});
-  document.querySelectorAll('.sp path').forEach(function(p){var L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;gsap.to(p,{strokeDashoffset:0,duration:1.2,ease:'power2.out',scrollTrigger:{trigger:p,start:'top 92%',once:true}})});
-})();
-</script>
+<script src="wf.js"></script>
 </body>
 </html>
