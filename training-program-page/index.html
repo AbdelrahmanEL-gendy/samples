@@ -56,7 +56,7 @@ p{text-wrap:pretty}
 .hero{position:relative;background:var(--green);color:#fff;padding:150px 0 0;overflow:hidden;isolation:isolate}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(50% 70% at 85% 30%,rgba(246,185,43,.16),transparent 70%),radial-gradient(40% 50% at 10% 100%,rgba(255,255,255,.07),transparent 70%)}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center}
-.hero h1{font-size:clamp(42px,4.6vw,66px);max-width:17ch}
+.hero h1{font-size:clamp(40px,4vw,58px);max-width:12em}
 .hero .lede{font-size:clamp(17px,1.4vw,19px);color:rgba(255,255,255,.85);max-width:48ch;margin-top:22px}
 .find{display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:6px 6px 6px 22px;margin-top:32px;max-width:520px;box-shadow:0 20px 40px -20px rgba(0,0,0,.45)}
 .find label{flex:1;display:flex;align-items:center;gap:10px;color:var(--muted)}
@@ -246,7 +246,7 @@ footer nav a:hover{color:var(--green)}
 
 .mbar{display:none}
 
-.js .rv{opacity:0;transform:translateY(28px)}
+.js .rv{opacity:0;transform:translateY(48px)}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -358,7 +358,7 @@ footer nav a:hover{color:var(--green)}
   <div class="wrap">
     <div class="hero-grid">
       <div>
-        <h1 class="split">Training that moves your career forward.</h1>
+        <h1 class="split">Training that moves your career.</h1>
         <p class="lede rv">Live, instructor-led certificate programs for nonprofit, healthcare and public-sector professionals, with continuing education credits on every course.</p>
         <form class="find rv" role="search" action="#programs" onsubmit="return false">
           <label><svg aria-hidden="true"><use href="#srch"/></svg><span class="sr">Search programs</span><input type="search" placeholder="Grant writing, leadership..."></label>
@@ -621,7 +621,7 @@ footer nav a:hover{color:var(--green)}
   var tl=gsap.timeline({defaults:{ease:'power3.out'}});
   tl.from('.top .wrap > *',{y:-16,opacity:0,duration:.5,stagger:.06})
     .from('.hero h1 .w',{yPercent:70,opacity:0,duration:.75,stagger:.05},'-=.2')
-    .to('.hero .rv',{opacity:1,y:0,duration:.6,stagger:.1},'-=.45')
+    .to('.hero .rv',{opacity:1,y:0,duration:1,stagger:.12,ease:'power3.out'},'-=.45')
     .from('.blob',{scale:.85,opacity:0,duration:1,ease:'power2.out'},'-=.9')
     .from('.ring',{rotate:-40,opacity:0,duration:1.4,ease:'power2.out'},'<')
     .from('.visual .chip',{scale:.6,opacity:0,duration:.5,stagger:.12,ease:'back.out(1.6)'},'-=.8')
@@ -631,9 +631,9 @@ footer nav a:hover{color:var(--green)}
   gsap.to('.ring',{rotate:360,duration:90,repeat:-1,ease:'none',delay:1.6});
   gsap.to('.blob img',{yPercent:8,scale:1.08,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
 
-  gsap.utils.toArray('section:not(.hero) .rv').forEach(function(el){
-    gsap.to(el,{opacity:1,y:0,duration:.75,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 90%',once:true}});
-  });
+  var rvs=gsap.utils.toArray('.rv').filter(function(el){return !el.closest('.hero')});
+  gsap.set(rvs,{opacity:0,y:48});
+  ScrollTrigger.batch(rvs,{start:'top 90%',once:true,onEnter:function(b){gsap.to(b,{opacity:1,y:0,duration:1.1,ease:'power3.out',stagger:.12,overwrite:true})}});
   gsap.from('.path .fill',{scaleX:0,duration:1.6,ease:'power2.inOut',scrollTrigger:{trigger:'.path',start:'top 75%',once:true}});
   document.querySelectorAll('.stats [data-count]').forEach(function(b){ScrollTrigger.create({trigger:b,start:'top 92%',once:true,onEnter:function(){count(b)}})});
 })();

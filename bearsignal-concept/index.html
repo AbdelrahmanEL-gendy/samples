@@ -298,7 +298,7 @@ footer nav a{text-decoration:none;padding:5px 0}
 footer nav a:hover{color:var(--text)}
 .legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:24px;display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;font-size:14px}
 
-.js .rv{opacity:0;transform:translateY(24px)}
+.js .rv{opacity:0;transform:translateY(48px)}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -794,10 +794,9 @@ footer nav a:hover{color:var(--text)}
   var tk=document.querySelector('[data-tick]'),n=228;
   setInterval(function(){n++;tk.textContent=n;gsap.fromTo(tk,{color:'#46b98c'},{color:'#c4c3bd',duration:1.2})},6500);
 
-  gsap.utils.toArray('section .rv').forEach(function(el){
-    if(el.closest('.hero'))return;
-    gsap.to(el,{opacity:1,y:0,duration:.8,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}});
-  });
+  var rvs=gsap.utils.toArray('.rv').filter(function(el){return !el.closest('.hero')});
+  gsap.set(rvs,{opacity:0,y:48});
+  ScrollTrigger.batch(rvs,{start:'top 90%',once:true,onEnter:function(b){gsap.to(b,{opacity:1,y:0,duration:1.1,ease:'power3.out',stagger:.12,overwrite:true})}});
   gsap.from('.bars .t i',{scaleX:0,duration:1,stagger:.12,ease:'power2.out',scrollTrigger:{trigger:'.bars',start:'top 85%',once:true}});
   gsap.from('.cl li',{opacity:0,x:-8,duration:.4,stagger:.08,scrollTrigger:{trigger:'.cl',start:'top 85%',once:true}});
   document.querySelectorAll('.stat b').forEach(function(b){ScrollTrigger.create({trigger:b,start:'top 90%',once:true,onEnter:function(){count(b,1.8)}})});
