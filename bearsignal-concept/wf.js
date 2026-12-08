@@ -116,7 +116,7 @@
     .from('.navbar_bar', {y:-20, opacity:0, duration:.6})
     .to('[data-hero]', {opacity:1, y:0, duration:.6, stagger:.12}, '-=.3')
     .from('.hero_word', {yPercent:60, opacity:0, duration:.8, stagger:.05}, .35)
-    .from('[data-frame]', {y:80, opacity:0, rotateX:18, duration:1.2, ease:'power2.out'}, '-=.35')
+    .from('[data-frame]', {y:48, opacity:0, rotateX:8, duration:.8, ease:'power3.out'}, .45)
     .add(function(){document.querySelectorAll('.terminal_kpi-value').forEach(function(b){count(b, 1.4)})}, '-=.6')
     .to('[data-chart] [data-line]', {strokeDashoffset:0, duration:1.4, stagger:.15, ease:'power2.inOut'}, '-=.5')
     .from('[data-chart] [data-area]', {opacity:0, duration:.8}, '-=.8')
@@ -124,7 +124,6 @@
     .from('[data-flag]', {opacity:0, y:8, duration:.4})
     .from('.terminal_feed-row', {opacity:0, x:12, duration:.35, stagger:.07}, '-=.6')
     .from('.terminal_track-fill', {scaleX:0, duration:.9, stagger:.06, ease:'power2.out'}, '-=.5');
-  gsap.to('[data-frame]', {rotateX:-6, scale:.97, ease:'none', scrollTrigger:{trigger:'.hero_stage', start:'top 20%', end:'bottom top', scrub:true}});
   var mq = document.querySelector('.marquee_list'); if(mq) mq.innerHTML += mq.innerHTML;
   gsap.to('.marquee_list', {xPercent:-50, duration:38, ease:'none', repeat:-1});
 
