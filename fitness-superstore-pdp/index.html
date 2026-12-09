@@ -140,6 +140,42 @@ table{width:100%;border-collapse:collapse;font-size:14px}
 .ft a{background:var(--brand);color:#fff;text-decoration:none;font-weight:700;border-radius:var(--r);padding:16px 24px;white-space:nowrap}
 .tag{position:fixed;right:16px;bottom:16px;background:var(--ink);color:#fff;font-size:12px;border-radius:999px;padding:8px 14px;z-index:5}
 
+/* info boxes + dialogs */
+.info{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ibox{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);border-radius:10px;padding:12px 40px 12px 14px;position:relative;cursor:pointer;transition:border-color .15s,box-shadow .15s;min-height:64px}
+.ibox:hover{border-color:#BDBDC2;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.ibox:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.ibox b{font-size:14px;color:var(--ink)}
+.ibox span{font-size:13px;color:var(--muted);line-height:1.4}
+.ibox::after{content:"";position:absolute;right:14px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:999px;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2323232B' stroke-width='2.2'%3E%3Cpath d='M8 5l5 5-5 5'/%3E%3C/svg%3E") center/12px no-repeat}
+dialog{border:0;border-radius:16px;padding:0;max-width:560px;width:calc(100% - 32px);color:var(--body);box-shadow:0 24px 64px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(20,20,26,.55)}
+dialog[open]{animation:pop .2s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.dlg-h{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 24px 0}
+.dlg-h h3{margin:0;font:600 22px/1.2 Oswald,sans-serif;text-transform:uppercase;color:var(--ink)}
+.x{all:unset;width:44px;height:44px;border-radius:999px;display:grid;place-items:center;cursor:pointer;font-size:22px;color:var(--ink)}
+.x:hover{background:var(--surface)}.x:focus-visible{outline:3px solid var(--brand)}
+.dlg-b{padding:12px 24px 24px;font-size:17px;line-height:1.6;max-height:70vh;overflow:auto}
+.dlg-b p{margin:0 0 14px}
+.dlg-b .steps li{font-size:15px}.dlg-b .steps b{font-size:17px}
+.dlg-b table{font-size:15px}
+.kv{display:grid;grid-template-columns:1fr auto;border-top:1px solid var(--line)}
+.kv div{padding:12px 0;border-bottom:1px solid var(--line)}
+.kv div:nth-child(even){text-align:right;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.kv .hl{color:var(--brand)!important}
+.dlg-cta{display:block;text-align:center;margin-top:18px;background:var(--brand);color:#fff;font-weight:700;border-radius:var(--r);padding:14px;text-decoration:none}
+/* static delivery list in block */
+.dl{gap:0;border-top:1px solid var(--line)}
+.dl div{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 0}
+.dl div.inc{border:0;border-bottom:1px solid var(--line);background:none}
+.dl div.inc b{color:var(--success)}
+.pick{all:unset;cursor:pointer;color:var(--brand);font-weight:700;font-size:14px;margin-top:12px;display:inline-block;text-decoration:underline}
+.pick:focus-visible{outline:3px solid var(--brand)}
+.flash{animation:flash 1.2s ease-out}
+@keyframes flash{0%,40%{background:var(--tint);box-shadow:0 0 0 8px var(--tint)}100%{background:transparent;box-shadow:0 0 0 8px transparent}}
+/* mobile sticky bar */
+.sbar{display:none}
 @media (max-width:1100px){:root{--gut:40px}.tiles{grid-template-columns:repeat(3,1fr)}.hero{grid-template-columns:1fr 1fr;gap:32px}}
 @media (max-width:860px){
  :root{--gut:16px}
@@ -161,6 +197,13 @@ table{width:100%;border-collapse:collapse;font-size:14px}
  .cards{grid-template-columns:1fr}
  .ft .wrap{flex-direction:column;align-items:flex-start}
  .tag{position:static;display:block;border-radius:0;text-align:center}
+ .info{grid-template-columns:1fr}
+ body{padding-bottom:76px}
+ .sbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:6;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.08);padding:10px 16px;gap:12px;align-items:center;justify-content:space-between;transform:translateY(110%);transition:transform .25s ease-out}
+ .sbar.on{transform:none}
+ .sbar small{display:block;font-size:12px;color:var(--muted)}
+ .sbar strong{font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums}
+ .sbar button{all:unset;background:var(--brand);color:#fff;font-weight:700;border-radius:var(--r);padding:13px 18px;cursor:pointer}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -184,6 +227,12 @@ table{width:100%;border-collapse:collapse;font-size:14px}
   <div class="meta"><span class="stars" aria-hidden="true">★★★★★</span><span>5.0 (1 review)</span><span class="m">· Product code Precor885p82</span></div>
   <div><div class="price">$4,799.00</div><div class="fin">As low as $199.96/mo, options at checkout</div></div>
   <div class="due"><div><small>Due today</small><strong>$959.80</strong></div><p>20% deposit on the $4,799.00 base price. We rebuild and photograph your machine, you approve, then pay the balance. Fully refundable until you approve photos.</p></div>
+  <div class="info" aria-label="Before you order">
+   <button type="button" class="ibox" data-open="d-order"><b>How ordering works</b><span>20% deposit, photo approval, then balance</span></button>
+   <button type="button" class="ibox" data-open="d-fit"><b>Will it fit and power up?</b><span>83" x 35", 430 lb, dedicated 20 amp circuit</span></button>
+   <button type="button" class="ibox" data-open="d-del"><b>Delivery &amp; setup</b><span>3 to 5 weeks + transit. Curbside included</span></button>
+   <button type="button" class="ibox" data-open="d-war"><b>Warranty</b><span>1 year parts &amp; on-site labor, up to 5 years</span></button>
+  </div>
 
   <fieldset><legend><i>1</i>Warranty</legend>
    <div class="chips">
@@ -205,7 +254,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}
    </div>
   </fieldset>
 
-  <fieldset><legend><i>3</i>Delivery &amp; setup</legend>
+  <fieldset id="f-del"><legend><i>3</i>Delivery &amp; setup</legend>
    <div class="rows">
     <label class="opt"><input type="radio" name="d" value="0" checked><span>Curbside delivery only <b>Included</b></span></label>
     <label class="opt"><input type="radio" name="d" value="100"><span>Garage delivery, left in crate <b>+$100.00</b></span></label>
@@ -224,7 +273,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}
 
   <div class="total">
    <div class="trow"><span>Total with options</span><strong id="total" aria-live="polite">$4,799.00</strong></div>
-   <button class="cta" type="submit">Reserve with $959.80 deposit</button>
+   <button class="cta" id="cta" type="submit">Reserve with $959.80 deposit</button>
    <a class="call" href="tel:+19252152927">Questions? Call +1-925-215-2927</a>
    <p class="fine">Shipping calculated at checkout. Outside the U.S. or Canada? Ask about 220-240V transformer options.</p>
   </div>
@@ -293,6 +342,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}
      <div><span>Room of Choice<small>Ground level, 0 to 3 steps</small></span><b>+$449.00</b></div>
      <div><span>Room of Choice<small>Stair carry, 4+ steps</small></span><b>+$599.00</b></div>
     </div>
+    <button type="button" class="pick" data-goto="f-del">Choose your delivery in step 3</button>
     <div class="links"><a href="#">Transit times by region</a></div>
    </div>
   </details>
@@ -327,6 +377,28 @@ table{width:100%;border-collapse:collapse;font-size:14px}
 </div></section>
 </main>
 
+<dialog id="d-order" aria-labelledby="h-order"><div class="dlg-h"><h3 id="h-order">How ordering works</h3><button class="x" data-close aria-label="Close">&times;</button></div><div class="dlg-b">
+ <p>Remanufactured machines are rebuilt for your order, so you see your exact machine before it ships.</p>
+ <ol class="steps">
+  <li><i>1</i><div><b>Reserve with a 20% deposit</b>$959.80 on the $4,799.00 base price. Fully refundable until you approve photos.</div></li>
+  <li><i>2</i><div><b>We rebuild and photograph your machine</b>Front, back, both sides, the console powered on, and the serial plate.</div></li>
+  <li><i>3</i><div><b>Approve and pay the balance</b>Reply within 3 business days. The balance is due within 3 business days of approval.</div></li>
+  <li><i>4</i><div><b>It ships to you</b>From our warehouse in 3 to 5 weeks, plus transit time. Mostly assembled, arms removed.</div></li>
+ </ol></div></dialog>
+<dialog id="d-fit" aria-labelledby="h-fit"><div class="dlg-h"><h3 id="h-fit">Will it fit and power up?</h3><button class="x" data-close aria-label="Close">&times;</button></div><div class="dlg-b">
+ <p>Measure the room and check the outlet before you order.</p>
+ <div class="kv"><div>Footprint</div><div>83" L x 35" W</div><div>Height</div><div>68.5" (174 cm)</div><div>Weight</div><div>430 lb / 195 kg</div><div>Step-up height</div><div>9.5 in / 24 cm</div><div>Power</div><div class="hl">110-120V, dedicated 20 amp circuit</div><div>Ships</div><div>Mostly assembled, arms removed</div></div>
+ <a class="dlg-cta" href="tel:+19252152927">Not sure? Call +1-925-215-2927</a></div></dialog>
+<dialog id="d-del" aria-labelledby="h-del"><div class="dlg-h"><h3 id="h-del">Delivery &amp; setup</h3><button class="x" data-close aria-label="Close">&times;</button></div><div class="dlg-b">
+ <p>Ships from our warehouse in 3 to 5 weeks, plus transit time. Shipping is calculated at checkout.</p>
+ <div class="kv"><div>Curbside delivery only</div><div>Included</div><div>Garage delivery, left in crate</div><div>+$100.00</div><div>Garage installation</div><div>+$349.00</div><div>Room of choice, ground level (0 to 3 steps)</div><div>+$449.00</div><div>Room of choice, stair carry (4+ steps)</div><div>+$599.00</div></div>
+ <a class="dlg-cta" href="#f-del" data-goto="f-del">Choose delivery in step 3</a></div></dialog>
+<dialog id="d-war" aria-labelledby="h-war"><div class="dlg-h"><h3 id="h-war">Warranty</h3><button class="x" data-close aria-label="Close">&times;</button></div><div class="dlg-b">
+ <p><b>1 year parts and on-site labor is included.</b> Valid anywhere in the USA and Canada. A technician comes to you.</p>
+ <table class="wt"><thead><tr><th>Extend to</th><th>Residential</th><th>Commercial</th></tr></thead><tbody>
+  <tr><td>2 years</td><td>+$299.00</td><td>+$424.00</td></tr><tr><td>3 years</td><td>+$624.00</td><td>+$874.00</td></tr><tr><td>4 years</td><td>+$924.00</td><td>+$1,299.00</td></tr><tr><td>5 years</td><td>+$1,249.00</td><td>+$1,749.00</td></tr></tbody></table>
+ <p class="small">Claims go to service@nationalgymservice.com.</p></div></dialog>
+<div class="sbar" id="sbar" aria-hidden="true"><div><small>Total with options</small><strong id="stotal">$4,799.00</strong></div><button type="button" id="sbtn" tabindex="-1">Reserve $959.80</button></div>
 <footer class="ft"><div class="wrap"><div><div class="display">Not sure it fits your space or power?</div><p>Talk to a real person before you order.</p></div><a href="tel:+19252152927">Call +1-925-215-2927</a></div></footer>
 <div class="tag" aria-hidden="true">Concept by Abdelrahman · not the live site</div>
 
@@ -342,6 +414,17 @@ const money=n=>"$"+n.toLocaleString("en-US",{minimumFractionDigits:2});
 function calc(){let t=4799;const w=f.querySelector("input[name=w]:checked").value;ext.classList.toggle("on",w==="ext");if(w==="ext")t+=W[wtype.value][wterm.value];
  t+=+f.querySelector("input[name=c]:checked").value+ +f.querySelector("input[name=d]:checked").value;f.querySelectorAll("input[name=a]:checked").forEach(a=>t+=+a.value);document.getElementById("total").textContent=money(t)}
 f.addEventListener("change",calc);calc();
+new MutationObserver(()=>document.getElementById("stotal").textContent=document.getElementById("total").textContent).observe(document.getElementById("total"),{childList:true});
+document.getElementById("stotal").textContent=document.getElementById("total").textContent;
+// popups
+document.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>document.getElementById(b.dataset.open).showModal()));
+document.querySelectorAll("dialog").forEach(d=>{d.addEventListener("click",e=>{if(e.target===d||e.target.closest("[data-close]"))d.close()})});
+// jump to step 3
+document.querySelectorAll("[data-goto]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();const d=b.closest("dialog");if(d)d.close();const t=document.getElementById(b.dataset.goto);t.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"center"});t.classList.remove("flash");void t.offsetWidth;t.classList.add("flash");setTimeout(()=>t.querySelector("input:checked").focus({preventScroll:true}),500)}));
+// sticky bar when main CTA is off screen (mobile)
+const sbar=document.getElementById("sbar");
+new IntersectionObserver(([e])=>{const on=!e.isIntersecting&&e.boundingClientRect.top<0;sbar.classList.toggle("on",on);sbar.setAttribute("aria-hidden",!on);document.getElementById("sbtn").tabIndex=on?0:-1}).observe(document.getElementById("cta"));
+document.getElementById("sbtn").addEventListener("click",()=>document.getElementById("cta").scrollIntoView({block:"center"}));
 // block: always open on desktop, accordions on mobile
 const mq=matchMedia("(max-width:860px)"),cols=document.getElementById("cols"),ds=[...cols.querySelectorAll("details")];
 function mode(){if(mq.matches){cols.classList.remove("desk");ds.forEach((d,i)=>d.open=i===0)}else{cols.classList.add("desk");ds.forEach(d=>d.open=true)}}
