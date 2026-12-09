@@ -161,3 +161,34 @@
   document.addEventListener('langchange', function(){ ST.refresh(); });
   window.addEventListener('load', function(){ ST.refresh(); });
 })();
+
+/* Visit tracker (our own Google Sheet). Links carry ?v=<name>; visit once with ?me=1 to exclude yourself. */
+(function(){
+  var TRACK_URL = 'https://script.google.com/macros/s/AKfycbwY296a7gVMu6rvEfMz94zhsczInNLlhnh0RkESPBY0zXySVPY7eDPb7AjRW1qtUWOZkw/exec';
+  if(!TRACK_URL) return;
+  var q = new URLSearchParams(location.search), ls = window.localStorage;
+  try{
+    if(q.get('me') === '1') ls.setItem('kb-me','1');
+    if(q.get('me') === '0') ls.removeItem('kb-me');
+    if(q.get('v')) ls.setItem('kb-who', q.get('v').slice(0,60));
+    if(ls.getItem('kb-me') === '1') return;
+  }catch(e){}
+  var who = 'unknown'; try{ who = ls.getItem('kb-who') || 'unknown'; }catch(e){}
+  var page = location.pathname.split('/').pop() || 'index.html';
+  function send(ev, secs){
+    var p = new URLSearchParams({ who: who, site: 'katia-bon', page: page + location.hash, ev: ev,
+      lang: (window.KB && KB.lang) ? KB.lang() : '', scr: screen.width + 'x' + screen.height,
+      ref: ev === 'view' ? document.referrer : '' });
+    if(secs) p.set('secs', secs);
+    try{ fetch(TRACK_URL + '?' + p.toString(), { mode: 'no-cors', keepalive: true }); }catch(e){}
+  }
+  var shown = Date.now(), visible = 0, sent = false;
+  document.addEventListener('visibilitychange', function(){
+    if(document.visibilityState === 'hidden'){ visible += Date.now() - shown; if(!sent){ sent = true; send('leave', Math.round(visible/1000)); } }
+    else { shown = Date.now(); sent = false; }
+  });
+  window.addEventListener('pagehide', function(){
+    if(!sent){ if(document.visibilityState !== 'hidden') visible += Date.now() - shown; sent = true; send('leave', Math.round(visible/1000)); }
+  });
+  send('view');
+})();
