@@ -9,27 +9,27 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Oswald:wght@600&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#23232B;--body:#393940;--muted:#6B6B73;--line:#E5E5E5;--surface:#F3F3F4;--brand:#D83D0E;--price:#D12E06;--tint:#FCE6DE;--success:#1E8E3E;--white:#fff;--dark:#1C1C22;--dark2:#26262E;--r:8px;--gut:80px}
+:root{--ink:#23232B;--body:#393940;--muted:#6B6B73;--line:#E5E5E5;--surface:#F3F3F4;--brand:#D83D0E;--price:#D12E06;--tint:#FCE6DE;--brand-ink:#A62C07;--success:#1E8E3E;--white:#fff;--dark:#1C1C22;--dark2:#26262E;--r:8px;--gut:80px}
 *{box-sizing:border-box}
 html{-webkit-font-smoothing:antialiased}
 body{margin:0;font:16px/1.5 Lato,sans-serif;color:var(--body);background:#fff}
 h1,h2,.display{font-family:Oswald,sans-serif;font-weight:600;text-transform:uppercase;color:var(--ink);text-wrap:balance;margin:0}
-a{color:var(--brand)}
+a{color:var(--brand-ink)}
 .wrap{max-width:1440px;margin:0 auto;padding:0 var(--gut)}
 button,input{font:inherit}
 :focus-visible{outline:3px solid var(--brand);outline-offset:2px}
 /* header */
-.util{background:var(--dark);color:#D9D9DE;font-size:13px;text-align:center;padding:9px 16px}
+.util{background:var(--dark);color:#D9D9DE;font-size:13px;text-align:center;padding:8px 16px}
 .util span+span::before{content:"·";margin:0 14px;color:#6B6B73}
 .hd{background:var(--dark2)}
 .hd .wrap{display:flex;align-items:center;gap:32px;padding-top:14px;padding-bottom:14px}
 .hd img{height:48px;display:block}
-.search{flex:1;background:#34343D;border-radius:999px;padding:11px 20px;color:#A3A3AD;font-size:15px}
+.search{flex:1;background:#34343D;border-radius:999px;padding:12px 20px;color:#A3A3AD;font-size:15px}
 .hd-act{display:flex;align-items:center;gap:24px;color:#fff;font-weight:700;font-size:15px}
 .hd-act .acc{font-weight:400;color:#D9D9DE}
 .cartbtn{background:var(--brand);border-radius:999px;padding:8px 16px}
 .nav{border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;gap:32px;padding-top:13px;padding-bottom:13px;font-size:15px;color:var(--ink);overflow-x:auto;white-space:nowrap}
+.nav .wrap{display:flex;gap:32px;padding-top:12px;padding-bottom:12px;font-size:15px;color:var(--ink);overflow-x:auto;white-space:nowrap}
 .nav b{font-weight:700}
 .crumb{font-size:13px;color:var(--muted);padding-top:20px}
 .crumb b{color:var(--ink);font-weight:400}
@@ -54,7 +54,7 @@ button,input{font:inherit}
 .price{font-size:40px;font-weight:700;color:var(--price);line-height:1.1}
 .fin{font-size:14px;color:var(--muted)}
 .due{background:var(--tint);border-radius:12px;padding:16px 20px;display:flex;gap:16px;align-items:center}
-.due small{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#A62C07}
+.due small{display:block;font-size:13px;font-weight:700;color:#A62C07}
 .due strong{font-size:28px;color:var(--ink);line-height:1.2;font-variant-numeric:tabular-nums}
 .due p{margin:0;font-size:14px}
 fieldset{border:0;margin:0;padding:0}
@@ -75,12 +75,12 @@ legend i{font-style:normal;background:var(--ink);color:#fff;border-radius:999px;
 .total{border-top:1px solid var(--line);padding-top:20px;display:flex;flex-direction:column;gap:12px}
 .trow{display:flex;justify-content:space-between;align-items:baseline}
 .trow strong{font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
-.cta{background:var(--brand);color:#fff;border:0;border-radius:var(--r);padding:17px 24px;font-weight:700;font-size:17px;cursor:pointer;transition:transform .12s ease-out,background-color .15s}
+.cta{background:var(--brand);color:#fff;border:0;border-radius:var(--r);padding:16px 24px;font-weight:700;font-size:17px;cursor:pointer;transition:transform .12s ease-out,background-color .15s}
 .cta:hover{background:#BF350B}.cta:active{transform:scale(.97)}
-.call{display:block;text-align:center;border:1.5px solid var(--ink);border-radius:var(--r);padding:15px;color:var(--ink);font-weight:700;text-decoration:none}
+.call{display:block;text-align:center;border:1.5px solid var(--ink);border-radius:var(--r);padding:16px;color:var(--ink);font-weight:700;text-decoration:none}
 .fine{font-size:13px;color:var(--muted);margin:0}
 .trust{background:var(--surface)}
-.trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding-top:26px;padding-bottom:26px}
+.trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding-top:24px;padding-bottom:24px}
 .trust b{display:block;color:var(--ink)}.trust span{font-size:14px;color:var(--muted)}
 /* the block */
 .blk{padding-top:72px;padding-bottom:72px}
@@ -99,18 +99,17 @@ details summary::-webkit-details-marker{display:none}
 .sec-s{display:none;font-size:13px;color:var(--muted)}
 .chev{display:none}
 .desk details summary{cursor:default;pointer-events:none;margin-bottom:16px}
-.kicker{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:16px 0 4px}
+.kicker{font-size:13px;font-weight:700;color:var(--ink);margin:24px 0 4px}
 table{width:100%;border-collapse:collapse;font-size:14px}
 .spec td{padding:10px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .spec td:first-child{color:var(--muted);width:42%;padding-right:12px}
 .spec td:last-child{color:var(--ink);font-weight:700}
 .steps{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:14px}
 .steps li{display:grid;grid-template-columns:28px 1fr;gap:10px;font-size:13px}
-.steps li i{font-style:normal;width:24px;height:24px;border-radius:999px;background:var(--tint);color:var(--brand);font-weight:700;font-size:12px;display:grid;place-items:center}
+.steps li i{font-style:normal;width:24px;height:24px;border-radius:999px;background:var(--tint);color:var(--brand-ink);font-weight:700;font-size:12px;display:grid;place-items:center}
 .steps b{display:block;font-size:15px;color:var(--ink)}
-.dl{display:flex;flex-direction:column;gap:8px;margin-top:8px}
-.dl div{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;font-size:14px;color:var(--ink)}
-.dl div.inc{border:1.5px solid var(--brand);background:var(--tint)}
+.dl{display:flex;flex-direction:column;margin-top:8px;border-top:1px solid var(--line)}
+.dl div{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:12px 0;font-size:14px;color:var(--ink)}
 .dl small{display:block;color:var(--muted);font-size:12px}
 .dl b{font-variant-numeric:tabular-nums}
 .inc-box{display:flex;gap:12px;background:var(--surface);border-radius:var(--r);padding:16px;font-size:13px}
@@ -140,6 +139,25 @@ table{width:100%;border-collapse:collapse;font-size:14px}
 .ft a{background:var(--brand);color:#fff;text-decoration:none;font-weight:700;border-radius:var(--r);padding:16px 24px;white-space:nowrap}
 .tag{position:fixed;right:16px;bottom:16px;background:var(--ink);color:#fff;font-size:12px;border-radius:999px;padding:8px 14px;z-index:5}
 
+/* ordering strip */
+.flow{border:1px solid var(--line);border-radius:12px;padding:24px;margin-bottom:24px}
+.flow h3{margin:0 0 16px;font-size:16px;color:var(--ink)}
+.steps.row{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:0}
+/* equal-height panels */
+.desk{align-items:stretch;gap:24px;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr)}
+.desk .spec td{padding:8px 0}
+.desk details{border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column}
+.desk details summary{margin-bottom:8px}
+.desk .in{display:flex;flex-direction:column;flex:1}
+.desk details::details-content{display:flex;flex-direction:column;flex:1;content-visibility:visible}
+.desk .links{margin-top:auto;padding-top:20px}
+/* about list */
+.about .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:start}
+.about p.lead{margin:16px 0 0}
+.feats{border-top:1px solid #D9D9DE}
+.feat{padding:20px 0;border-bottom:1px solid #D9D9DE;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:24px}
+.feat b{font-size:17px;color:var(--ink)}
+.feat p{margin:0;font-size:15px}
 /* info boxes + dialogs */
 .info{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .ibox{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);border-radius:10px;padding:12px 40px 12px 14px;position:relative;cursor:pointer;transition:border-color .15s,box-shadow .15s;min-height:64px}
@@ -152,7 +170,7 @@ dialog{border:0;border-radius:16px;padding:0;max-width:560px;width:calc(100% - 3
 dialog::backdrop{background:rgba(20,20,26,.55)}
 dialog[open]{animation:pop .2s ease-out}
 @keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
-.dlg-h{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 24px 0}
+.dlg-h{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:24px 24px 0}
 .dlg-h h3{margin:0;font:600 22px/1.2 Oswald,sans-serif;text-transform:uppercase;color:var(--ink)}
 .x{all:unset;width:44px;height:44px;border-radius:999px;display:grid;place-items:center;cursor:pointer;font-size:22px;color:var(--ink)}
 .x:hover{background:var(--surface)}.x:focus-visible{outline:3px solid var(--brand)}
@@ -163,14 +181,11 @@ dialog[open]{animation:pop .2s ease-out}
 .kv{display:grid;grid-template-columns:1fr auto;border-top:1px solid var(--line)}
 .kv div{padding:12px 0;border-bottom:1px solid var(--line)}
 .kv div:nth-child(even){text-align:right;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
-.kv .hl{color:var(--brand)!important}
-.dlg-cta{display:block;text-align:center;margin-top:18px;background:var(--brand);color:#fff;font-weight:700;border-radius:var(--r);padding:14px;text-decoration:none}
+.kv .hl{color:var(--brand-ink)!important}
+.dlg-cta{display:block;text-align:center;margin-top:16px;background:var(--brand);color:#fff;font-weight:700;border-radius:var(--r);padding:14px;text-decoration:none}
 /* static delivery list in block */
-.dl{gap:0;border-top:1px solid var(--line)}
-.dl div{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 0}
-.dl div.inc{border:0;border-bottom:1px solid var(--line);background:none}
 .dl div.inc b{color:var(--success)}
-.pick{all:unset;cursor:pointer;color:var(--brand);font-weight:700;font-size:14px;margin-top:12px;display:inline-block;text-decoration:underline}
+.pick{all:unset;cursor:pointer;color:var(--brand-ink);font-weight:700;font-size:14px;display:block;text-decoration:underline}
 .pick:focus-visible{outline:3px solid var(--brand)}
 .flash{animation:flash 1.2s ease-out}
 @keyframes flash{0%,40%{background:var(--tint);box-shadow:0 0 0 8px var(--tint)}100%{background:transparent;box-shadow:0 0 0 8px transparent}}
@@ -193,7 +208,8 @@ dialog[open]{animation:pop .2s ease-out}
  .chev{display:block;width:20px;height:20px;transition:transform .2s ease-out}
  details[open] .chev{transform:rotate(180deg)}
  details .in{padding-bottom:20px}
- .help{flex-direction:column}
+ .steps.row{grid-template-columns:1fr;gap:14px}.flow{padding:20px 16px}
+ .about .wrap{grid-template-columns:1fr;gap:24px}.feat{grid-template-columns:1fr;gap:4px}
  .cards{grid-template-columns:1fr}
  .ft .wrap{flex-direction:column;align-items:flex-start}
  .tag{position:static;display:block;border-radius:0;text-align:center}
@@ -203,7 +219,7 @@ dialog[open]{animation:pop .2s ease-out}
  .sbar.on{transform:none}
  .sbar small{display:block;font-size:12px;color:var(--muted)}
  .sbar strong{font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums}
- .sbar button{all:unset;background:var(--brand);color:#fff;font-weight:700;border-radius:var(--r);padding:13px 18px;cursor:pointer}
+ .sbar button{all:unset;background:var(--brand);color:#fff;font-weight:700;border-radius:var(--r);padding:12px 20px;cursor:pointer}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -300,6 +316,13 @@ dialog[open]{animation:pop .2s ease-out}
   <div class="tile"><small>Speed and incline</small><b>0.5-16 mph</b><span>-3% decline to 15% incline</span></div>
  </div>
 
+ <div class="flow" aria-labelledby="flow-h"><h3 id="flow-h">How ordering a remanufactured machine works</h3>
+ <ol class="steps row">
+     <li><i>1</i><div><b>Reserve with a 20% deposit</b>$959.80 on the $4,799.00 base price. Fully refundable until you approve photos.</div></li>
+     <li><i>2</i><div><b>We rebuild and photograph your machine</b>Front, back, both sides, the console powered on, and the serial plate.</div></li>
+     <li><i>3</i><div><b>Approve and pay the balance</b>Reply within 3 business days. The balance is due within 3 business days of approval.</div></li>
+     <li><i>4</i><div><b>It ships to you</b>Mostly assembled, arms removed. Shipping is calculated at checkout.</div></li>
+ </ol></div>
  <div class="cols" id="cols">
   <details open>
    <summary><span><span class="sec-h">Specifications</span><span class="sec-s">400 lb max user, 0.5 to 16 mph, 4 HP AC motor</span></span><svg class="chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></summary>
@@ -327,13 +350,7 @@ dialog[open]{animation:pop .2s ease-out}
   <details>
    <summary><span><span class="sec-h">Delivery &amp; setup</span><span class="sec-s">Ships in 3 to 5 weeks + transit. Curbside included</span></span><svg class="chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></summary>
    <div class="in">
-    <p style="margin:0;font-size:14px">Ships from our warehouse in 3 to 5 weeks, plus transit time. You see your exact machine before it ships.</p>
-    <ol class="steps">
-     <li><i>1</i><div><b>Reserve with a 20% deposit</b>$959.80 on the $4,799.00 base price. Fully refundable until you approve photos.</div></li>
-     <li><i>2</i><div><b>We rebuild and photograph your machine</b>Front, back, both sides, the console powered on, and the serial plate.</div></li>
-     <li><i>3</i><div><b>Approve and pay the balance</b>Reply within 3 business days. The balance is due within 3 business days of approval.</div></li>
-     <li><i>4</i><div><b>It ships to you</b>Mostly assembled, arms removed. Shipping is calculated at checkout.</div></li>
-    </ol>
+    <p style="margin:0;font-size:14px">Ships from our warehouse in 3 to 5 weeks, plus transit time. Shipping is calculated at checkout.</p>
     <div class="kicker">Delivery options</div>
     <div class="dl">
      <div class="inc">Curbside Delivery Only <b>Included</b></div>
@@ -342,15 +359,14 @@ dialog[open]{animation:pop .2s ease-out}
      <div><span>Room of Choice<small>Ground level, 0 to 3 steps</small></span><b>+$449.00</b></div>
      <div><span>Room of Choice<small>Stair carry, 4+ steps</small></span><b>+$599.00</b></div>
     </div>
-    <button type="button" class="pick" data-goto="f-del">Choose your delivery in step 3</button>
-    <div class="links"><a href="#">Transit times by region</a></div>
+    <div class="links"><button type="button" class="pick" data-goto="f-del">Choose your delivery in step 3</button><a href="#">Transit times by region</a></div>
    </div>
   </details>
 
   <details>
    <summary><span><span class="sec-h">Warranty</span><span class="sec-s">1 year parts and on-site labor included. Extend to 5 years</span></span><svg class="chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></summary>
    <div class="in">
-    <div class="inc-box"><span class="chk" aria-hidden="true">✓</span><div><b>1 year parts and on-site labor, included</b>Valid anywhere in the USA and Canada. A technician comes to you.</div></div>
+    <div class="inc-box"><span class="chk" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span><div><b>1 year parts and on-site labor, included</b>Valid anywhere in the USA and Canada. A technician comes to you.</div></div>
     <div class="kicker">Extend to 5 years</div>
     <table class="wt"><thead><tr><th>Term</th><th>Residential</th><th>Commercial</th></tr></thead><tbody>
      <tr><td>2 years</td><td>+$299.00</td><td>+$424.00</td></tr>
@@ -363,16 +379,15 @@ dialog[open]{animation:pop .2s ease-out}
    </div>
   </details>
  </div>
- <div class="help"><span>Not sure it fits your space or power? Talk to a real person before you order.</span><a href="tel:+19252152927">Call +1-925-215-2927</a></div>
 </section>
 
 <section class="about" aria-labelledby="ab-h"><div class="wrap">
- <h2 id="ab-h">About this treadmill</h2>
- <p class="lead">The Precor TRM 885 Treadmill is the top-of-the-line treadmill for commercial facilities, renowned for its performance and durability. A 3 degree decline option and maximum speed of 16 mph are unique to the Precor TRM 885 Treadmill.</p>
- <div class="cards">
-  <div class="card"><b>Reliable, efficient and easy to maintain</b><p>Power Factor Correction, improved internal cooling, a wider operating range and an Active Status Light that shows operating status at a glance.</p></div>
-  <div class="card"><b>Ground Effects® and Integrated Footplant Technology™</b><p>Progressive shock absorption and a solid, controlled push off that complements the natural running stride to help reduce joint stress and fatigue.</p></div>
-  <div class="card"><b>P82 touch screen console</b><p>A 15-inch LCD capacitive touch screen with built-in TV controls, Wi-Fi, Ethernet and Preva® network capability.</p></div>
+ <div><h2 id="ab-h">About this treadmill</h2>
+ <p class="lead">The Precor TRM 885 Treadmill is the top-of-the-line treadmill for commercial facilities, renowned for its performance and durability. A 3 degree decline option and maximum speed of 16 mph are unique to the Precor TRM 885 Treadmill.</p></div>
+ <div class="feats">
+  <div class="feat"><b>Reliable, efficient and easy to maintain</b><p>Power Factor Correction, improved internal cooling, a wider operating range and an Active Status Light that shows operating status at a glance.</p></div>
+  <div class="feat"><b>Ground Effects® and Integrated Footplant Technology™</b><p>Progressive shock absorption and a solid, controlled push off that complements the natural running stride to help reduce joint stress and fatigue.</p></div>
+  <div class="feat"><b>P82 touch screen console</b><p>A 15-inch LCD capacitive touch screen with built-in TV controls, Wi-Fi, Ethernet and Preva® network capability.</p></div>
  </div>
 </div></section>
 </main>
