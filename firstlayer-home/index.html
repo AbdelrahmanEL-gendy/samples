@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FirstLayer · Homepage concept</title><meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0B1F3A;--navy-2:#122a4c;--navy-3:#1b3760;
+  --gilt:#B8935A;--gilt-d:#8F6E3E;--gilt-l:#D4B98A;
+  --bone:#F7F4ED;--bone-2:#EFEAE0;--paper:#FFFFFF;
+  --ink:#0B1F3A;--ink-2:#4A586E;--mute:#6B7A8F;
+  --line:rgba(11,31,58,.10);--line-d:rgba(247,244,237,.12);
+  --r-lg:28px;--r:20px;--r-sm:12px;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --sans:"Plus Jakarta Sans",system-ui,sans-serif;
+  --wrap:1312px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{font-family:var(--sans);color:var(--ink);background:var(--bone);font-size:17px;line-height:1.6}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gilt);outline-offset:3px;border-radius:6px}
+.wrap{max-width:calc(var(--wrap) + 64px);margin:0 auto;padding:0 32px}
+h1,h2,h3{font-weight:500;letter-spacing:-.035em;line-height:1.04;text-wrap:balance}
+h2{font-size:clamp(36px,4.4vw,60px)}
+h3{font-size:22px;letter-spacing:-.02em;line-height:1.25}
+p{text-wrap:pretty}
+.mute{color:#5E6D83}
+.lede{font-size:19px;color:var(--ink-2);max-width:52ch}
+
+.btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 24px;border-radius:999px;font-weight:500;font-size:16px;transition:background .25s var(--ease),color .25s var(--ease),transform .25s var(--ease)}
+.btn svg{width:16px;height:16px;transition:transform .3s var(--ease)}
+.btn:hover svg{transform:translateX(3px)}
+.btn:active{transform:scale(.98)}
+.btn-gold{background:var(--gilt);color:var(--navy)}
+.btn-gold:hover{background:var(--gilt-l)}
+.btn-navy{background:var(--navy);color:var(--bone)}
+.btn-navy:hover{background:var(--navy-3)}
+.btn-ghost{background:var(--bone-2);color:var(--navy)}
+.btn-ghost:hover{background:#e6dfd1}
+.btn-line{border:1px solid var(--line-d);color:var(--bone)}
+.btn-line:hover{background:rgba(247,244,237,.08)}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s}
+.nav.scrolled:not(.dark){background:rgba(247,244,237,.86);backdrop-filter:saturate(1.4) blur(14px);box-shadow:0 1px 0 var(--line)}
+.nav .wrap{display:flex;align-items:center;height:80px;gap:40px}
+.nav .logo img{height:26px;width:auto}
+.nav ul{display:flex;gap:32px;list-style:none;margin-left:auto;font-size:15px;font-weight:500;color:var(--ink-2)}
+.nav ul a:hover{color:var(--navy)}
+.nav .lang{font-size:14px;font-weight:500;color:var(--ink-2)}
+.nav .btn{height:44px;padding:0 20px;font-size:15px}
+
+/* hero */
+.hero{padding:128px 0 40px;position:relative}
+.hero-top{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:end}
+.proof{display:flex;align-items:center;gap:12px;margin-bottom:28px;font-size:14px;color:var(--ink-2);line-height:1.4}
+.proof .g{width:36px;height:36px;border-radius:50%;background:var(--paper);display:grid;place-items:center;box-shadow:0 0 0 1px var(--line)}
+.proof .stars{color:var(--gilt);letter-spacing:2px;font-size:13px;display:block}
+.hero h1{font-size:clamp(52px,6.9vw,100px);letter-spacing:-.05em;line-height:.98}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .ln>span{display:block}
+.hero-right{padding-bottom:12px}
+.hero-right p{font-size:18px;color:var(--ink-2);max-width:42ch;margin-bottom:28px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+
+.stage{position:relative;margin-top:48px;height:660px;border-radius:var(--r-lg);background:var(--navy);overflow:hidden;isolation:isolate;transform-origin:50% 0}
+.stage .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(212,185,138,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(212,185,138,.07) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(ellipse 70% 80% at 50% 40%,#000 30%,transparent 80%)}
+.stage .mark{position:absolute;right:-60px;top:-40px;height:860px;width:auto;z-index:0}
+.stage .mark polygon.o{fill:none;stroke:var(--gilt);stroke-width:2.2;vector-effect:non-scaling-stroke;opacity:.55}
+.stage .mark rect{fill:var(--gilt);opacity:0}
+.browser{position:absolute;left:50%;top:88px;width:600px;margin-left:-300px;height:640px;border-radius:16px 16px 0 0;background:#fff;overflow:hidden;z-index:2;box-shadow:0 40px 80px -30px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08)}
+.browser .bar{height:40px;background:#f1efe9;display:flex;align-items:center;gap:7px;padding:0 14px;border-bottom:1px solid #e5e1d8}
+.browser .bar i{width:10px;height:10px;border-radius:50%;background:#d8d3c8}
+.browser .bar span{margin-left:14px;flex:1;height:24px;border-radius:7px;background:#fff;font-size:12px;color:#6b7280;display:flex;align-items:center;padding:0 10px;gap:6px}
+.browser .view{position:absolute;top:40px;left:0;right:0;bottom:0;overflow:hidden}
+.browser .view img{width:100%;will-change:transform}
+
+.fcard{position:absolute;z-index:3;background:rgba(255,255,255,.97);border-radius:16px;padding:18px 20px;box-shadow:0 30px 60px -24px rgba(0,0,0,.55);color:var(--ink);font-size:14px;line-height:1.45}
+.fcard .tag{position:absolute;top:-34px;left:0;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--bone);white-space:nowrap}
+.fcard .tag em{font-style:normal;width:22px;height:22px;border-radius:50%;border:1px solid var(--gilt);color:var(--gilt-l);display:grid;place-items:center;font-size:12px}
+.f-google{left:56px;top:150px;width:330px}
+.f-google .url{font-size:12px;color:#4d5156;display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.f-google .url b{width:22px;height:22px;border-radius:50%;background:#e8f0e3;display:grid;place-items:center;font-size:11px;color:#2f6b2a}
+.f-google .t{color:#1a0dab;font-size:17px;line-height:1.3;margin-bottom:4px}
+.f-google .d{color:#4d5156;font-size:13px}
+.f-google .chips{display:flex;gap:6px;margin-top:10px}
+.f-google .chips span{border:1px solid #dadce0;border-radius:99px;padding:3px 10px;font-size:12px;color:#3c4043}
+.f-quote{right:64px;top:118px;width:300px}
+.f-quote .h{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;margin-bottom:10px}
+.f-quote .h i{width:8px;height:8px;border-radius:50%;background:#22a35a}
+.f-quote .h small{margin-left:auto;font-weight:400;color:var(--mute);font-size:12px}
+.f-quote .msg{background:var(--bone);border-radius:10px;padding:10px 12px;margin-bottom:10px}
+.f-quote .row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;font-size:12px;color:var(--mute)}
+.f-quote .row b{display:block;color:var(--ink);font-weight:500;font-size:13px}
+.f-quote .wa{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--navy);color:var(--bone);border-radius:10px;height:38px;font-weight:500;font-size:13px}
+.f-report{right:96px;bottom:56px;width:260px}
+.f-report .h{display:flex;justify-content:space-between;align-items:center;font-weight:600;margin-bottom:12px}
+.f-report .h small{font-weight:500;font-size:11px;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:2px 8px}
+.f-report .k{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.f-report .k div{background:var(--bone);border-radius:10px;padding:10px 12px}
+.f-report .k b{display:block;font-size:24px;font-weight:500;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.f-report .k span{font-size:11px;color:var(--mute)}
+.stage .cap{position:absolute;left:56px;bottom:44px;max-width:250px;z-index:3;color:var(--bone);font-size:14px;display:flex;flex-direction:column;gap:2px}
+.stage .cap span{color:rgba(247,244,237,.66)}
+.stage .cap a{display:inline-flex;align-items:center;gap:6px;color:var(--gilt-l);font-weight:500;margin-top:6px}
+.stage .cap a:hover{color:var(--bone)}
+
+/* industries */
+.inds{padding:96px 0 40px}
+.inds .wrap{display:grid;grid-template-columns:1fr 1.4fr;gap:48px;align-items:end;margin-bottom:48px}
+.inds h2{font-size:clamp(30px,3.2vw,44px)}
+.inds p{color:var(--ink-2);max-width:48ch;justify-self:end}
+.marquee{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mtrack{display:flex;gap:16px;width:max-content;animation:mq 46s linear infinite}
+.marquee:hover .mtrack{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.chip{display:flex;align-items:center;gap:14px;background:var(--paper);border-radius:var(--r);padding:10px 22px 10px 10px;box-shadow:0 0 0 1px var(--line)}
+.chip img{width:84px;height:60px;object-fit:cover;border-radius:10px}
+.chip b{font-weight:500;font-size:17px;display:block;letter-spacing:-.01em}
+.chip span{font-size:13px;color:var(--mute)}
+
+/* services tabs */
+.svc{padding:120px 0}
+.svc-head{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:56px}
+.svc-head p{color:var(--ink-2);max-width:46ch;justify-self:end}
+.svc-body{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}
+.tabs{display:flex;flex-direction:column;background:var(--paper);border-radius:var(--r-lg);padding:12px;box-shadow:0 0 0 1px var(--line)}
+.tab{position:relative;text-align:left;border:0;background:none;padding:26px 28px;border-radius:var(--r);transition:background .3s}
+.tab+.tab{margin-top:2px}
+.tab:hover{background:var(--bone)}
+.tab .tt{display:flex;align-items:baseline;gap:14px;font-size:24px;font-weight:500;letter-spacing:-.025em;color:var(--mute);transition:color .3s}
+.tab .tt small{font-size:13px;font-weight:500;color:var(--gilt-d);letter-spacing:0}
+.tab .tx{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.tab .tx>div{overflow:hidden}
+.tab .tx p{color:var(--ink-2);font-size:16px;padding-top:10px;max-width:46ch}
+.tab .bar{position:absolute;left:28px;right:28px;bottom:10px;height:2px;background:var(--line);border-radius:2px;overflow:hidden;opacity:0}
+.tab .bar i{display:block;height:100%;width:0;background:var(--gilt)}
+.tab.on{background:var(--bone)}
+.tab.on .tt{color:var(--navy)}
+.tab.on .tx{grid-template-rows:1fr}
+.tab.on .bar{opacity:1}
+.svc-media{position:relative;border-radius:var(--r-lg);overflow:hidden;background:var(--navy);min-height:600px}
+.svc-media .pane{position:absolute;inset:0;opacity:0;transform:scale(1.04);transition:opacity .7s var(--ease),transform 1.2s var(--ease)}
+.svc-media .pane.on{opacity:1;transform:none}
+.svc-media .pane img{width:100%;height:100%;object-fit:cover}
+.svc-media .pane .cap{position:absolute;left:28px;bottom:24px;right:28px;color:var(--bone);font-size:15px;display:flex;justify-content:space-between;align-items:center}
+.svc-media .pane .cap span{background:rgba(11,31,58,.6);backdrop-filter:blur(8px);padding:8px 14px;border-radius:99px}
+.svc-media .pane.rep{display:grid;place-items:center;background:var(--navy-2)}
+.rep-card{background:var(--paper);border-radius:var(--r);padding:28px;width:min(420px,86%);box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+.rep-card .h{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;font-weight:600;font-size:18px}
+.rep-card .h small{font-size:12px;font-weight:500;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:3px 10px}
+.rep-card .k{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border-radius:14px;overflow:hidden;margin-bottom:18px}
+.rep-card .k div{background:var(--paper);padding:16px}
+.rep-card .k b{display:block;font-size:30px;font-weight:500;letter-spacing:-.03em}
+.rep-card .k span{font-size:12px;color:var(--mute)}
+.rep-card ul{list-style:none;font-size:14px;color:var(--ink-2);display:grid;gap:8px}
+.rep-card li{display:flex;gap:10px}
+.rep-card li svg{flex:none;margin-top:4px;color:var(--gilt-d)}
+
+/* case */
+.case{padding:24px 0 120px}
+.case-card{position:relative;background:var(--navy);color:var(--bone);border-radius:var(--r-lg);overflow:hidden;display:grid;grid-template-columns:1fr 1.1fr;min-height:720px}
+.case-txt{padding:64px;display:flex;flex-direction:column}
+.case-txt .k{font-size:14px;color:var(--gilt-l);font-weight:500;margin-bottom:20px}
+.case-txt h2{margin-bottom:20px}
+.case-txt>p{color:rgba(247,244,237,.72);max-width:44ch}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:28px 32px;margin:44px 0;padding-top:36px;border-top:1px solid var(--line-d)}
+.feats b{display:block;font-weight:500;margin-bottom:4px}
+.feats span{font-size:15px;color:rgba(247,244,237,.66)}
+.case-txt .bottom{margin-top:auto;display:flex;gap:12px;flex-wrap:wrap}
+.case-img{position:relative;overflow:hidden}
+.case-img img{position:absolute;inset:0;width:100%;height:116%;object-fit:cover;object-position:28% 50%;will-change:transform}
+.case-quote{margin-top:24px;background:var(--paper);border-radius:var(--r-lg);padding:56px 64px;display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:start;box-shadow:0 0 0 1px var(--line)}
+.case-quote .who{font-size:14px;color:var(--ink-2);min-width:220px}
+.case-quote .who .stars{color:var(--gilt);letter-spacing:2px;margin-bottom:6px}
+.case-quote .who b{display:block;color:var(--navy);font-weight:500}
+.case-quote blockquote{font-size:clamp(22px,2.2vw,30px);line-height:1.35;letter-spacing:-.02em}
+
+/* concepts */
+.cons{padding:0 0 120px}
+.cons-head{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:48px}
+.cons-head p{color:var(--ink-2);max-width:48ch;justify-self:end}
+.cons-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.con{position:relative;background:var(--paper);border-radius:var(--r-lg);overflow:hidden;box-shadow:0 0 0 1px var(--line);transition:box-shadow .3s}
+.con:hover{box-shadow:0 0 0 1px rgba(11,31,58,.22),0 30px 60px -36px rgba(11,31,58,.35)}
+.con .im{aspect-ratio:16/10.5;overflow:hidden}
+.con .im img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
+.con:hover .im img{transform:scale(1.04)}
+.con .meta{display:flex;align-items:center;gap:24px;padding:24px 28px}
+.con .meta h3{margin-bottom:2px}
+.con .meta p{font-size:15px;color:var(--ink-2)}
+.con .arr{margin-left:auto;flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:background .3s,color .3s}
+.con:hover .arr{background:var(--navy);color:var(--bone);border-color:var(--navy)}
+.con a.stretch::after{content:"";position:absolute;inset:0}
+
+/* bento */
+.bento{padding:0 0 120px}
+.bento h2{margin-bottom:48px;max-width:16ch}
+.bgrid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(220px,auto);gap:16px}
+.cell{background:var(--paper);border-radius:var(--r);padding:28px;box-shadow:0 0 0 1px var(--line);display:flex;flex-direction:column}
+.cell .big{font-size:52px;font-weight:500;letter-spacing:-.045em;line-height:1;margin-top:auto;font-variant-numeric:tabular-nums}
+.cell .lab{font-size:15px;color:var(--ink-2);margin-top:10px}
+.cell.nv{background:var(--navy);color:var(--bone);box-shadow:none}
+.cell.nv .lab{color:rgba(247,244,237,.7)}
+.cell.g{grid-column:span 2;grid-row:span 2;background:var(--navy);color:var(--bone);box-shadow:none;padding:40px}
+.cell.g .stars{color:var(--gilt);letter-spacing:3px;margin-bottom:auto}
+.cell.g blockquote{font-size:28px;line-height:1.3;letter-spacing:-.02em;margin:40px 0 24px}
+.cell.g .who{font-size:14px;color:rgba(247,244,237,.7)}
+.cell.gu{grid-column:span 2}
+.cell .ic{width:44px;height:44px;border-radius:12px;background:var(--bone);display:grid;place-items:center;color:var(--gilt-d);margin-bottom:auto;font-weight:600}
+.cell.gu h3{margin:28px 0 6px}
+.cell.gu p{color:var(--ink-2);font-size:15px}
+
+/* pricing */
+.pricing{padding:120px 0;background:var(--bone-2)}
+.p-head{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:48px;flex-wrap:wrap}
+.toggle{display:inline-flex;background:var(--paper);border-radius:999px;padding:5px;box-shadow:0 0 0 1px var(--line)}
+.toggle button{border:0;background:none;height:42px;padding:0 18px;border-radius:999px;font-weight:500;font-size:14px;color:var(--ink-2);white-space:nowrap;transition:background .3s,color .3s}
+.toggle button small{color:var(--gilt-d);margin-left:6px;font-size:13px}
+.toggle button.on{background:var(--navy);color:var(--bone)}
+.toggle button.on small{color:var(--gilt-l)}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.plan{background:var(--paper);border-radius:var(--r-lg);padding:44px;box-shadow:0 0 0 1px var(--line)}
+.plan.nv{background:var(--navy);color:var(--bone);box-shadow:none}
+.plan .top{display:flex;justify-content:space-between;align-items:center}
+.plan h3{font-size:30px;letter-spacing:-.03em}
+.plan .badge{font-size:13px;font-weight:500;background:var(--gilt);color:var(--navy);padding:5px 12px;border-radius:99px}
+.plan .for{color:var(--ink-2);font-size:15px;margin:8px 0 28px;max-width:40ch}
+.plan.nv .for{color:rgba(247,244,237,.7)}
+.plan .price{display:flex;align-items:baseline;gap:10px}
+.plan .price b{font-size:60px;font-weight:500;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.plan .price span{font-size:15px;color:var(--mute)}
+.plan.nv .price span,.plan.nv .setup{color:rgba(247,244,237,.66)}
+.plan .setup{font-size:14px;color:var(--mute);margin:8px 0 28px}
+.plan .btn{width:100%;justify-content:center}
+.plan h4{font-size:13px;font-weight:600;color:var(--gilt-d);margin:32px 0 12px}
+.plan.nv h4{color:var(--gilt-l)}
+.plan ul{list-style:none;display:grid;gap:10px;font-size:15px}
+.plan li{display:flex;gap:12px;color:var(--ink-2)}
+.plan.nv li{color:rgba(247,244,237,.82)}
+.plan li svg{flex:none;margin-top:5px;color:var(--gilt)}
+.plan .plus{font-weight:500;margin-top:28px;font-size:15px}
+.p-notes{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
+.p-notes div{background:var(--paper);border-radius:var(--r);padding:28px;font-size:15px;color:var(--ink-2);box-shadow:0 0 0 1px var(--line)}
+.p-notes b{display:block;color:var(--navy);font-weight:500;font-size:17px;margin-bottom:6px}
+
+/* process */
+.process{padding:120px 0;background:var(--navy);color:var(--bone)}
+.process h2{margin-bottom:64px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;position:relative}
+.steps .line{position:absolute;left:0;right:0;top:27px;height:1px;background:var(--line-d)}
+.steps .line i{display:block;height:100%;width:0;background:var(--gilt)}
+.step{position:relative}
+.step .n{width:56px;height:56px;border-radius:50%;border:1px solid var(--gilt);display:grid;place-items:center;background:var(--navy);color:var(--gilt-l);font-size:18px;margin-bottom:28px}
+.step h3{margin-bottom:8px}
+.step p{font-size:15px;color:rgba(247,244,237,.68);max-width:30ch}
+.loop{margin-top:64px;border:1px solid var(--line-d);border-radius:var(--r);padding:32px;display:flex;gap:24px;align-items:center}
+.loop .ic{flex:none;width:56px;height:56px;border-radius:50%;background:rgba(184,147,90,.14);display:grid;place-items:center;color:var(--gilt-l)}
+.loop p{color:rgba(247,244,237,.72);font-size:15px;max-width:90ch}
+.loop b{display:block;color:var(--bone);font-weight:500;font-size:18px;margin-bottom:4px}
+
+/* faq */
+.faq{padding:120px 0}
+.faq .wrap{display:grid;grid-template-columns:1fr 1.5fr;gap:64px}
+.faq .side{position:sticky;top:120px;align-self:start}
+.faq .side p{color:var(--ink-2);margin-top:20px}
+.faq .side a{color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:26px 0;font-size:19px;font-weight:500;letter-spacing:-.015em}
+summary::-webkit-details-marker{display:none}
+summary .pm{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:transform .4s var(--ease),background .3s}
+details[open] summary .pm{transform:rotate(45deg);background:var(--navy);color:var(--bone);border-color:var(--navy)}
+details .a{padding:0 56px 28px 0;color:var(--ink-2);font-size:16px;display:grid;gap:12px}
+
+/* about */
+.about{padding:0 0 120px}
+.about-card{display:grid;grid-template-columns:420px 1fr;gap:64px;align-items:center;background:var(--paper);border-radius:var(--r-lg);padding:24px 64px 24px 24px;box-shadow:0 0 0 1px var(--line)}
+.about-card .ph{border-radius:var(--r);overflow:hidden;aspect-ratio:4/5}
+.about-card .ph img{width:100%;height:100%;object-fit:cover}
+.about-card h2{font-size:clamp(32px,3.4vw,48px);margin-bottom:24px}
+.about-card p{color:var(--ink-2);margin-bottom:16px;max-width:60ch}
+.about-card .sig{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:20px;margin-top:28px}
+.about-card .sig b{display:block;font-weight:500}
+.about-card .sig span{font-size:14px;color:var(--mute)}
+.about-card .sig a{color:var(--gilt-d);font-weight:500;display:inline-flex;gap:6px;align-items:center}
+
+/* cta */
+.cta{padding:0 0 32px}
+.cta-card{background:var(--navy);color:var(--bone);border-radius:var(--r-lg);padding:72px 64px;display:grid;grid-template-columns:1fr 1fr;gap:64px;position:relative;overflow:hidden}
+.cta-card .mk{position:absolute;left:-80px;bottom:-200px;height:640px;opacity:.07}
+.cta-card h2{font-size:clamp(44px,5vw,72px);margin-bottom:20px}
+.cta-card .l>p{color:rgba(247,244,237,.72);max-width:44ch;margin-bottom:32px}
+.cta-card .l{position:relative;display:flex;flex-direction:column}
+.founder{margin-top:auto;display:flex;align-items:center;gap:16px;background:rgba(247,244,237,.06);border:1px solid var(--line-d);border-radius:var(--r);padding:14px 20px 14px 14px;max-width:400px}
+.founder img{width:56px;height:56px;border-radius:12px;object-fit:cover;object-position:top}
+.founder b{display:block;font-weight:500;font-size:15px}
+.founder span{font-size:14px;color:rgba(247,244,237,.66)}
+.form{position:relative;background:var(--paper);color:var(--ink);border-radius:var(--r);padding:36px}
+.form h3{margin-bottom:24px}
+.form .r2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form label{display:block;font-size:14px;font-weight:500;margin-bottom:16px}
+.form label small{color:var(--mute);font-weight:400}
+.form input{display:block;width:100%;margin-top:6px;height:50px;border-radius:12px;border:1px solid rgba(11,31,58,.18);background:var(--paper);padding:0 16px;font:400 16px var(--sans);color:var(--ink);transition:border-color .2s,box-shadow .2s}
+.form input:hover{border-color:rgba(11,31,58,.32)}
+.form input:focus{outline:0;border-color:var(--navy);box-shadow:0 0 0 4px rgba(184,147,90,.25)}
+.form .btn{width:100%;justify-content:center;margin-top:8px}
+.form .fine{font-size:13px;color:var(--mute);text-align:center;margin-top:14px}
+.form .fine a{text-decoration:underline}
+
+/* footer */
+footer{padding:72px 0 0;overflow:hidden}
+.f-top{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px;padding-bottom:56px;border-bottom:1px solid var(--line)}
+.f-top p{color:var(--ink-2);font-size:15px;max-width:34ch;margin-top:16px}
+.f-top h4{font-size:14px;font-weight:600;margin-bottom:16px}
+.f-top ul{list-style:none;display:grid;gap:10px;font-size:15px;color:var(--ink-2)}
+.f-top a:hover{color:var(--navy)}
+.f-bot{display:flex;justify-content:space-between;padding:24px 0;font-size:14px;color:var(--mute)}
+.f-word{padding:0 32px;margin-top:8px}
+.f-word img{width:100%;height:auto;opacity:.08;transform:translateY(18%)}
+
+
+/* v3 hero */
+.nav.dark ul,.nav.dark .lang{color:rgba(247,244,237,.72)}
+.nav.dark ul a:hover{color:var(--bone)}
+.nav.dark .btn-navy{background:var(--bone);color:var(--navy)}
+.nav.dark .btn-navy:hover{background:#fff}
+.nav .logo .lw{display:none}.nav.dark .logo .ln{display:none}.nav.dark .logo .lw{display:block}
+.hero3{position:relative;min-height:100vh;min-height:100svh;background:radial-gradient(120% 90% at 78% 40%,#16345f 0%,#0B1F3A 46%,#071427 100%);color:var(--bone);overflow:hidden;isolation:isolate;display:flex;flex-direction:column}
+.hero3 canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block}
+.hero3 .pool{position:absolute;right:-10%;top:10%;width:70vw;height:80vh;background:radial-gradient(closest-side,rgba(184,147,90,.16),transparent 70%);z-index:0;pointer-events:none}
+.hero3 .grain{position:absolute;inset:-50%;z-index:1;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero3 .hairs{position:absolute;inset:0;z-index:1;pointer-events:none;background-image:linear-gradient(90deg,rgba(247,244,237,.05) 1px,transparent 1px);background-size:calc((100% - 64px)/6) 100%;background-position:32px 0;mask-image:linear-gradient(transparent,#000 20%,#000 80%,transparent)}
+.hero3-in{position:relative;z-index:2;flex:1;display:flex;align-items:center;width:100%;padding-top:96px}
+.h3-copy{max-width:640px}
+.hero3 .proof{color:rgba(247,244,237,.72)}
+.hero3 .proof .g{background:rgba(247,244,237,.08);box-shadow:0 0 0 1px rgba(247,244,237,.14)}
+.hero3 h1{font-size:clamp(54px,7.4vw,112px);letter-spacing:-.055em;line-height:.95;margin-bottom:32px}
+.hero3 h1 .ln{display:block;overflow:hidden;padding-bottom:.07em}
+.hero3 h1 .ln>span{display:block}
+.hero3 h1 .gold{background:linear-gradient(100deg,#8F6E3E 0%,#E3CB9C 38%,#B8935A 60%,#F2E3C2 80%,#B8935A 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 7s ease-in-out infinite}
+@keyframes sheen{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.hero3 .lead{font-size:19px;color:rgba(247,244,237,.74);max-width:46ch;margin-bottom:36px}
+.hero3 .btn-ghost{background:rgba(247,244,237,.08);color:var(--bone);box-shadow:inset 0 0 0 1px rgba(247,244,237,.16)}
+.hero3 .btn-ghost:hover{background:rgba(247,244,237,.14)}
+.h3-foot{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding-bottom:32px;font-size:13px;color:rgba(247,244,237,.6);width:100%}
+.h3-foot .cue{display:flex;align-items:center;gap:10px}
+.h3-foot .cue i{width:1px;height:36px;background:linear-gradient(rgba(212,185,138,0),#D4B98A);display:block;animation:cue 2.2s var(--ease) infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.h3-fallback{position:absolute;right:8%;top:50%;height:62vh;transform:translateY(-50%);fill:#B8935A;opacity:.85;z-index:0;display:none}
+.no-gl .h3-fallback{display:block}
+.proofsec{padding:120px 0 40px}
+.ps-head{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:8px}
+.ps-head p{color:var(--ink-2);max-width:46ch;justify-self:end}
+.proofsec .stage{margin-top:48px}
+.clipr{clip-path:inset(12% 6% 12% 6% round 28px)}
+.reduced .clipr,.no-js .clipr{clip-path:none}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media (max-width:991px){.ps-head{grid-template-columns:1fr}.ps-head p{justify-self:start}}
+@media (max-width:767px){
+  .hero3 .hero3-in{align-items:flex-start;padding-top:112px}
+  .hero3 h1{font-size:clamp(48px,14vw,68px)}
+  .hero3 .lead{font-size:17px}
+  .h3-copy{padding-bottom:330px}
+  .h3-foot span:not(.cue){display:none}.h3-foot{justify-content:center}
+  .hero3 .hairs{display:none}
+  .proofsec{padding-top:80px}
+}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px)}
+.no-js .rv,.reduced .rv{opacity:1;transform:none}
+
+@media (max-width:991px){
+  .nav ul,.nav .lang{display:none}
+  .nav .btn{margin-left:auto}
+  .hero-top,.inds .wrap,.svc-head,.svc-body,.cons-head,.case-card,.faq .wrap,.cta-card{grid-template-columns:1fr}
+  .inds p,.svc-head p,.cons-head p{justify-self:start}
+  .stage{height:600px}
+  .f-quote{right:24px}.f-google{left:24px}.f-report{right:32px}
+  .case-img{min-height:420px}
+  .bgrid{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr;row-gap:48px}.steps .line{display:none}
+  .about-card{grid-template-columns:1fr;padding:24px}
+  .faq .side{position:static}
+  .f-top{grid-template-columns:1fr 1fr}
+}
+@media (max-width:767px){
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  .hero{padding-top:120px}
+  .hero h1{font-size:clamp(46px,13vw,64px)}
+  .stage{height:560px;margin-top:40px;border-radius:20px}
+  .stage .mark{height:600px;right:-140px}
+  .browser{width:300px;margin-left:-150px;top:150px;height:440px}
+  .browser .bar{height:30px}.browser .view{top:30px}
+  .f-google{left:14px;top:36px;width:250px;padding:12px 14px}
+  .f-google .t{font-size:14px}.f-google .chips{display:none}
+  .f-quote{right:14px;top:auto;bottom:112px;width:220px;padding:12px 14px}
+  .f-quote .row{display:none}
+  .f-report{display:none}
+  .fcard .tag{display:none}
+  .stage .cap{left:20px;bottom:24px;display:none}
+  .svc,.pricing,.process,.faq{padding:80px 0}
+  .svc-media{min-height:440px}
+  .tab{padding:20px}.tab .tt{font-size:20px}
+  .case-txt{padding:36px 28px}
+  .feats{grid-template-columns:1fr}
+  .case-quote{grid-template-columns:1fr;gap:20px;padding:32px 28px}
+  .cons-grid,.plans,.p-notes,.bgrid{grid-template-columns:1fr}
+  .cell.g,.cell.gu{grid-column:auto}
+  .cell.g blockquote{font-size:22px}
+  .plan{padding:28px}
+  .plan .price b{font-size:48px}
+  .steps{grid-template-columns:1fr}
+  .cta-card{padding:40px 24px}
+  .form{padding:24px}.form .r2{grid-template-columns:1fr;gap:0}
+  .f-top{grid-template-columns:1fr}
+  .f-bot{flex-direction:column;gap:8px}
+  .inds{padding-top:72px}.chip img{width:64px;height:46px}
+  .nav .btn{height:40px;padding:0 16px;font-size:14px}
+  .toggle{width:100%}.toggle button{flex:1;padding:0 8px;font-size:13px;line-height:1.2;height:auto;min-height:44px}
+  .toggle button small{display:block;margin:0;font-size:11px}
+  .f-google .d{display:none}
+  .f-quote .msg{font-size:13px;padding:8px 10px}
+  .browser{width:280px;margin-left:-140px}
+}
+@media (prefers-reduced-motion:reduce){
+  .mtrack{animation:none}
+  *{transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body class="no-js">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arr" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="chk" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3Z"/></symbol>
+  <symbol id="g" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.6 12.2c0-.7-.1-1.4-.2-2H12v3.9h5.9a5 5 0 0 1-2.2 3.3v2.7h3.6c2.1-1.9 3.3-4.8 3.3-7.9Z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.7c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.8A11 11 0 0 0 12 23Z"/><path fill="#FBBC05" d="M5.8 14.2a6.6 6.6 0 0 1 0-4.3V7.1H2.1a11 11 0 0 0 0 9.9l3.7-2.8Z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2.1 7.1l3.7 2.8C6.7 7.3 9.1 5.4 12 5.4Z"/></symbol>
+  <symbol id="mk" viewBox="0 0 500 900"><polygon points="500 300 500 0 200 0 200 200 0 200 0 500 200 500 200 600 0 600 0 900 300 900 300 700 500 700 500 400 300 400 300 300 500 300"/></symbol>
+</svg>
+
+<header class="nav dark" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="FirstLayer home"><img class="ln" src="assets/logo-wordmark.svg" alt="FirstLayer"><img class="lw" src="assets/logo-wordmark-v2-bone.svg" alt="FirstLayer"></a>
+    <ul><li><a href="#work">Work</a></li><li><a href="#plans">Plans</a></li><li><a href="#story">Story</a></li><li><a href="#contact">Contact</a></li></ul>
+    <a class="lang" href="#" aria-label="Switch to Arabic">EN / AR</a>
+    <a class="btn btn-navy" href="#contact">Request a call <svg><use href="#arr"/></svg></a>
+  </div>
+</header>
+
+<main>
+<section class="hero3" id="top">
+  <div class="pool"></div>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <svg class="h3-fallback" viewBox="0 0 500 900" aria-hidden="true"><use href="#mk"/></svg>
+  <div class="hairs"></div><div class="grain"></div>
+  <div class="wrap hero3-in">
+    <div class="h3-copy">
+      <div class="proof hv"><span class="g"><svg width="18" height="18"><use href="#g"/></svg></span><span><span class="stars">★★★★★</span>Google review from Cactus Landscaping &amp; Pools</span></div>
+      <h1><span class="ln"><span>Be found.</span></span><span class="ln"><span>Look the part.</span></span><span class="ln"><span class="gold">Be chosen.</span></span></h1>
+      <p class="lead hv">We design and build your website, then keep improving it every month, so customers find you, trust you and choose you. One monthly plan. No big build fee.</p>
+      <div class="ctas hv"><a class="btn btn-gold" href="#contact">Request a call <svg><use href="#arr"/></svg></a><a class="btn btn-ghost" href="#plans">See plans and prices</a></div>
+    </div>
+  </div>
+  <div class="wrap h3-foot hv"><span>Web design for UAE service businesses</span><span class="cue"><i></i>Scroll</span><span>English and Arabic</span></div>
+</section>
+
+<section class="proofsec">
+  <div class="wrap">
+    <div class="ps-head">
+      <h2 class="rv">One website. Three jobs.</h2>
+      <p class="rv">This is how the Cactus Landscaping &amp; Pools site gets found on Google, shows their work at its best and turns visitors into quote requests.</p>
+    </div>
+    <div class="stage" id="stage">
+      <div class="grid"></div>
+      <svg class="mark" id="mark" viewBox="-20 -20 540 940" aria-hidden="true">
+        <rect class="b b1" x="0" y="600" width="300" height="300"/>
+        <rect class="b b2" x="300" y="400" width="200" height="300"/>
+        <rect class="b b3" x="0" y="200" width="300" height="300"/>
+        <rect class="b b4" x="200" y="0" width="300" height="300"/>
+        <polygon class="o" points="500 300 500 0 200 0 200 200 0 200 0 500 200 500 200 600 0 600 0 900 300 900 300 700 500 700 500 400 300 400 300 300 500 300"/>
+      </svg>
+
+      <div class="browser" id="browser">
+        <div class="bar"><i></i><i></i><i></i><span>🔒 cactuslap.ae</span></div>
+        <div class="view"><img id="shot" src="assets/cactus-homepage-screenshot.webp" alt="The Cactus Landscaping &amp; Pools homepage, designed and built by FirstLayer"></div>
+      </div>
+
+      <div class="fcard f-google" id="fc1">
+        <div class="tag"><em>1</em>Be found</div>
+        <div class="url"><b>C</b><span>cactuslap.ae</span></div>
+        <div class="t">Cactus Landscaping &amp; Pools | Villa gardens and pools in Dubai</div>
+        <div class="d">Complete outdoor spaces for private villas in Dubai. Design, approvals and build, shown project by project.</div>
+        <div class="chips"><span>Directions</span><span>Call</span><span>Website</span></div>
+      </div>
+
+      <div class="fcard f-quote" id="fc2">
+        <div class="tag"><em>3</em>Be chosen</div>
+        <div class="h"><i></i>New quote request<small>via cactuslap.ae</small></div>
+        <div class="msg">Hi, we're redoing the garden and pool at our villa and would like a quote.</div>
+        <div class="row"><div>Service<b>Garden and pool</b></div><div>Area<b>Dubai Hills</b></div></div>
+        <div class="wa"><svg width="16" height="16"><use href="#wa"/></svg>Reply on WhatsApp</div>
+      </div>
+
+      <div class="fcard f-report" id="fc3">
+        <div class="tag"><em>↻</em>Improved every month</div>
+        <div class="h">Monthly report<small>Sample</small></div>
+        <div class="k"><div><b data-count="96">96</b><span>Mobile speed</span></div><div><b data-count="100" data-suf="%">100%</b><span>Uptime</span></div></div>
+      </div>
+
+      <div class="cap" id="cap"><b>Cactus Landscaping &amp; Pools</b><span>Designed, built and looked after by FirstLayer</span><a href="https://cactuslap.ae" target="_blank" rel="noopener">See the live site <svg width="14" height="14"><use href="#arr"/></svg></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="inds">
+  <div class="wrap">
+    <h2 class="rv">Web design for UAE service businesses.</h2>
+    <p class="rv">Each site is planned around how that business wins clients: the photos people need to see, the questions they ask first and the fastest way to get in touch.</p>
+  </div>
+  <div class="marquee" aria-label="Industries we design for">
+    <div class="mtrack">
+      <div class="chip"><img src="assets/cactus-laptop-rock.webp" alt=""><div><b>Landscaping and pools</b><span>Cactus, live in Dubai</span></div></div>
+      <div class="chip"><img src="assets/mockup-l.webp" alt=""><div><b>Landscaping</b><span>Concept</span></div></div>
+      <div class="chip"><img src="assets/mockup-mn.webp" alt=""><div><b>Maintenance</b><span>Concept</span></div></div>
+      <div class="chip"><img src="assets/mockup-md.webp" alt=""><div><b>Medical clinics</b><span>Concept</span></div></div>
+      <div class="chip"><img src="assets/mockup-c.webp" alt=""><div><b>Cleaning</b><span>Concept</span></div></div>
+      <div class="chip" aria-hidden="true"><img src="assets/cactus-laptop-rock.webp" alt=""><div><b>Landscaping and pools</b><span>Cactus, live in Dubai</span></div></div>
+      <div class="chip" aria-hidden="true"><img src="assets/mockup-l.webp" alt=""><div><b>Landscaping</b><span>Concept</span></div></div>
+      <div class="chip" aria-hidden="true"><img src="assets/mockup-mn.webp" alt=""><div><b>Maintenance</b><span>Concept</span></div></div>
+      <div class="chip" aria-hidden="true"><img src="assets/mockup-md.webp" alt=""><div><b>Medical clinics</b><span>Concept</span></div></div>
+      <div class="chip" aria-hidden="true"><img src="assets/mockup-c.webp" alt=""><div><b>Cleaning</b><span>Concept</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="svc">
+  <div class="wrap">
+    <div class="svc-head">
+      <h2 class="rv">What your website should help you do.</h2>
+      <p class="rv">Three jobs every service business website has, and the monthly care that keeps it doing them.</p>
+    </div>
+    <div class="svc-body">
+      <div class="tabs rv" role="tablist">
+        <button class="tab on" role="tab" aria-selected="true" data-i="0"><span class="tt"><small>01</small>Be found</span><span class="tx"><div><p>Built to show up on Google and AI search, with your Google Business Profile set up from day one.</p></div></span><span class="bar"><i></i></span></button>
+        <button class="tab" role="tab" aria-selected="false" data-i="1"><span class="tt"><small>02</small>Look the part</span><span class="tx"><div><p>Shows your work at its best. Custom design, never a template, built for phones first and fast everywhere.</p></div></span><span class="bar"><i></i></span></button>
+        <button class="tab" role="tab" aria-selected="false" data-i="2"><span class="tt"><small>03</small>Be chosen</span><span class="tx"><div><p>Earns the trust that turns visitors into clients, with WhatsApp, click-to-call and a quote form that asks the right questions first.</p></div></span><span class="bar"><i></i></span></button>
+        <button class="tab" role="tab" aria-selected="false" data-i="3"><span class="tt"><small>04</small>Improved every month</span><span class="tx"><div><p>After launch, we keep your site fast, secure and up to date, keep improving it, and send you a clear report every month.</p></div></span><span class="bar"><i></i></span></button>
+      </div>
+      <div class="svc-media rv">
+        <div class="pane on"><img src="assets/firstlayer-cover-1-be-found.webp" alt="A storefront at night, from FirstLayer's film on being found"><div class="cap"><span>Be found</span></div></div>
+        <div class="pane"><img src="assets/firstlayer-cover-2-look-the-part.webp" alt="A storefront from FirstLayer's film on looking the part"><div class="cap"><span>Look the part</span></div></div>
+        <div class="pane"><img src="assets/firstlayer-cover-3-be-chosen.webp" alt="A storefront from FirstLayer's film on being chosen"><div class="cap"><span>Be chosen</span></div></div>
+        <div class="pane rep"><div class="rep-card">
+          <div class="h">Monthly report<small>Sample</small></div>
+          <div class="k"><div><b>100%</b><span>Uptime</span></div><div><b>96</b><span>Mobile speed score</span></div><div><b>14</b><span>Updates applied</span></div><div><b>3</b><span>Edits you asked for</span></div></div>
+          <ul><li><svg width="14" height="14"><use href="#chk"/></svg>Backups checked and security updates installed</li><li><svg width="14" height="14"><use href="#chk"/></svg>New project added to the gallery</li><li><svg width="14" height="14"><use href="#chk"/></svg>Next month: a new page for pool maintenance</li></ul>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="case" id="work">
+  <div class="wrap">
+    <div class="case-card rv">
+      <div class="case-txt">
+        <div class="k">Client · Dubai</div>
+        <h2>Cactus Landscaping &amp; Pools</h2>
+        <p>They design and build premium villa gardens and pools in Dubai. Here is the website we built for them.</p>
+        <div class="feats">
+          <div><b>Real projects, shown in full.</b><span>From the first drawing to the finished garden.</span></div>
+          <div><b>English and Arabic.</b><span>Both written properly, not machine-translated.</span></div>
+          <div><b>Fast on every phone.</b><span>Pages open in a moment, even on mobile data.</span></div>
+          <div><b>Built to be found.</b><span>On Google and AI search, and improved every month.</span></div>
+        </div>
+        <div class="bottom"><a class="btn btn-gold" href="https://cactuslap.ae" target="_blank" rel="noopener">See the live site <svg><use href="#arr"/></svg></a></div>
+      </div>
+      <div class="case-img"><img id="caseImg" src="assets/cactus-laptop-rock.webp" alt="The Cactus Landscaping &amp; Pools website on a laptop resting on a rock"></div>
+    </div>
+    <div class="case-quote rv">
+      <div class="who"><div class="stars">★★★★★</div><b>Owner, Cactus Landscaping &amp; Pools</b>Google review</div>
+      <blockquote>“I had a great experience working with FirstLayer on my website. They understood what I wanted from the start, and I loved the first design they showed me. They have a strong eye for design and clearly know their coding too.”</blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="cons">
+  <div class="wrap">
+    <div class="cons-head">
+      <h2 class="rv">Built for your industry.</h2>
+      <p class="rv">Concept websites we designed for different kinds of service businesses in the UAE. Each one is planned around how that business wins clients.</p>
+    </div>
+    <div class="cons-grid">
+      <article class="con rv"><div class="im"><img src="assets/mockup-l.webp" alt="Landscaping concept website on a desktop screen"></div><div class="meta"><div><h3><a class="stretch" href="#">Landscaping</a></h3><p>Planned around project photos, so visitors see the work before they ask for a quote.</p></div><span class="arr"><svg width="16" height="16"><use href="#arr"/></svg></span></div></article>
+      <article class="con rv"><div class="im"><img src="assets/mockup-mn.webp" alt="Maintenance concept website on a phone"></div><div class="meta"><div><h3><a class="stretch" href="#">Maintenance</a></h3><p>Clear services and a quick way to request a job.</p></div><span class="arr"><svg width="16" height="16"><use href="#arr"/></svg></span></div></article>
+      <article class="con rv"><div class="im"><img src="assets/mockup-md.webp" alt="Medical clinic concept website on a tablet"></div><div class="meta"><div><h3><a class="stretch" href="#">Medical</a></h3><p>Calm and clear, so first-time patients feel confident booking.</p></div><span class="arr"><svg width="16" height="16"><use href="#arr"/></svg></span></div></article>
+      <article class="con rv"><div class="im"><img src="assets/mockup-c.webp" alt="Cleaning company concept website on a laptop"></div><div class="meta"><div><h3><a class="stretch" href="#">Cleaning</a></h3><p>Quick to book, with WhatsApp one tap away.</p></div><span class="arr"><svg width="16" height="16"><use href="#arr"/></svg></span></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="bento">
+  <div class="wrap">
+    <h2 class="rv">A website that keeps working after launch day.</h2>
+    <div class="bgrid">
+      <div class="cell g rv"><div class="stars">★★★★★</div><blockquote>“They have a strong eye for design and clearly know their coding too.”</blockquote><div class="who">Owner, Cactus Landscaping &amp; Pools · Google review</div></div>
+      <div class="cell rv"><div class="big">AED 500</div><div class="lab">One-time setup fee. No big build bill upfront.</div></div>
+      <div class="cell nv rv"><div class="big" data-count="28">28</div><div class="lab">Days from kickoff to live.</div></div>
+      <div class="cell nv rv"><div class="big">Monthly</div><div class="lab">Hosting, care and a clear report.</div></div>
+      <div class="cell rv"><div class="big">Yours</div><div class="lab">Design, code and data from launch day.</div></div>
+      <div class="cell gu rv"><span class="ic"><svg width="18" height="18"><use href="#chk"/></svg></span><h3>Approve the design first</h3><p>You see and approve your design before we build. If you don’t, you get a full refund.</p></div>
+      <div class="cell gu rv"><span class="ic">28</span><h3>Live within 28 days</h3><p>Your site goes live within 28 days of kickoff, or your second month is free.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="plans">
+  <div class="wrap">
+    <div class="p-head">
+      <h2 class="rv">Two plans. One monthly fee. <span class="mute">Build included.</span></h2>
+      <div class="toggle rv" role="group" aria-label="Plan length"><button data-t="1">1-year plan</button><button class="on" data-t="2">2-year plan<small>Save AED 250 a month</small></button></div>
+    </div>
+    <div class="plans">
+      <div class="plan rv">
+        <div class="top"><h3>Presence</h3></div>
+        <p class="for">For businesses with no website, or one that’s out of date.</p>
+        <div class="price"><b data-y1="AED 1,200" data-y2="AED 950">AED 950</b><span>a month</span></div>
+        <div class="setup">+ AED 500 one-time setup fee</div>
+        <a class="btn btn-navy" href="#contact">Request a call <svg><use href="#arr"/></svg></a>
+        <h4>Your website</h4>
+        <ul><li><svg width="12" height="12"><use href="#chk"/></svg>Custom design, never a template</li><li><svg width="12" height="12"><use href="#chk"/></svg>Built for phones first, fast everywhere</li><li><svg width="12" height="12"><use href="#chk"/></svg>All copy written for you, in one language</li><li><svg width="12" height="12"><use href="#chk"/></svg>Up to 20 pages</li><li><svg width="12" height="12"><use href="#chk"/></svg>Contact form, WhatsApp and click-to-call</li></ul>
+        <h4>Getting found: the foundations</h4>
+        <ul><li><svg width="12" height="12"><use href="#chk"/></svg>Built so Google and AI search can find and understand your site</li><li><svg width="12" height="12"><use href="#chk"/></svg>Set up your Google Business Profile</li></ul>
+        <h4>Every month</h4>
+        <ul><li><svg width="12" height="12"><use href="#chk"/></svg>Hosting, security, backups and updates</li><li><svg width="12" height="12"><use href="#chk"/></svg>24/7 monitoring: if anything breaks, we know first</li><li><svg width="12" height="12"><use href="#chk"/></svg>Small edits when you need them</li><li><svg width="12" height="12"><use href="#chk"/></svg>A clear performance report</li><li><svg width="12" height="12"><use href="#chk"/></svg>Support during UAE business hours</li></ul>
+      </div>
+      <div class="plan nv rv">
+        <div class="top"><h3>Growth</h3><span class="badge">Wins more clients</span></div>
+        <p class="for">For businesses that want their website to win more clients over time.</p>
+        <div class="price"><b data-y1="AED 1,900" data-y2="AED 1,650">AED 1,650</b><span>a month</span></div>
+        <div class="setup">+ AED 500 one-time setup fee</div>
+        <a class="btn btn-gold" href="#contact">Request a call <svg><use href="#arr"/></svg></a>
+        <p class="plus">Everything in Presence, plus:</p>
+        <h4>Your website</h4>
+        <ul><li><svg width="12" height="12"><use href="#chk"/></svg>English and Arabic, both written properly</li><li><svg width="12" height="12"><use href="#chk"/></svg>Local pages for your services and the areas you serve</li><li><svg width="12" height="12"><use href="#chk"/></svg>Online booking, or a quote form that asks the right questions first</li><li><svg width="12" height="12"><use href="#chk"/></svg>Your social feed and Google reviews, shown on your site</li><li><svg width="12" height="12"><use href="#chk"/></svg>Room to grow, with more pages as you need them</li></ul>
+        <h4>Getting found: every month</h4>
+        <ul><li><svg width="12" height="12"><use href="#chk"/></svg>A new page or article, chosen by what your customers search for</li><li><svg width="12" height="12"><use href="#chk"/></svg>Ongoing work on your rankings and inquiries</li><li><svg width="12" height="12"><use href="#chk"/></svg>Optimization and a new post for your Google Business Profile</li><li><svg width="12" height="12"><use href="#chk"/></svg>An easy way to collect more Google reviews</li><li><svg width="12" height="12"><use href="#chk"/></svg>A more detailed report, with your rankings and how people find you</li></ul>
+      </div>
+    </div>
+    <div class="p-notes">
+      <div class="rv"><b>After your first term, you pay less.</b>Presence drops to AED 600 a month with no fixed term, or AED 500 if you renew for a year. Growth drops to AED 1,500 a month, or AED 1,200 if you renew for a year.</div>
+      <div class="rv"><b>Your website is yours from launch day.</b>The design, the code, all of it. Your domain, content and data are always yours.</div>
+    </div>
+  </div>
+</section>
+
+<section class="process">
+  <div class="wrap">
+    <h2 class="rv">How it works</h2>
+    <div class="steps" id="steps">
+      <div class="line"><i id="stepLine"></i></div>
+      <div class="step rv"><div class="n">1</div><h3>Request a call</h3><p>A short call to understand your business and see if we’re a good fit.</p></div>
+      <div class="step rv"><div class="n">2</div><h3>Sign and pay to start</h3><p>Pay the one-time setup fee and your first month. That’s all you pay upfront.</p></div>
+      <div class="step rv"><div class="n">3</div><h3>We design and build</h3><p>After a discovery call, we plan, design, write and build your site.</p></div>
+      <div class="step rv"><div class="n">4</div><h3>Launch</h3><p>Your site goes live within 28 days of kickoff.</p></div>
+    </div>
+    <div class="loop rv"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M20 11a8 8 0 0 0-14.9-3M4 13a8 8 0 0 0 14.9 3"/><path d="M4 4v4h4M20 20v-4h-4"/></svg></div><div><b>Every month, we maintain and improve</b><p>We keep your site fast, secure and up to date, and send you a clear report on how it’s performing. On Growth, we also work on your rankings, and your report shows what we did, what’s working and what’s next.</p></div></div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap">
+    <div class="side"><h2 class="rv">The questions worth asking.</h2><p class="rv">Something else on your mind? <a href="#contact">Ask us on a call.</a></p></div>
+    <div class="rv">
+      <details open><summary>Why a monthly plan instead of a one-time fee?<span class="pm">+</span></summary><div class="a"><p>For two reasons. First, it’s easier on your business. Instead of one big bill upfront, often before you’ve seen any results, you pay one predictable monthly fee. Second, we don’t disappear at launch. Every month we keep your site fast, secure and up to date.</p></div></details>
+      <details><summary>Is the website mine?<span class="pm">+</span></summary><div class="a"><p>Yes, from launch day: the design, the code, all of it. Your domain, content and data are always yours. If you ever move on, we hand over the files once your account is settled, with reasonable help to move it.</p></div></details>
+      <details><summary>I already have a website. Can you work with it?<span class="pm">+</span></summary><div class="a"><p>Most businesses already have one. We design and build a new site around your work and goals, and keep what’s working: your domain and any content that already earns its place. We also redirect your old pages, so you keep what Google already knows about your business.</p></div></details>
+      <details><summary>How long until my website is live?<span class="pm">+</span></summary><div class="a"><p>Within 28 days of kickoff, and that’s guaranteed. Most of the work is on our side. Your part is one discovery call, your logo and photos, access to your domain and Google Business Profile, and quick approvals.</p></div></details>
+      <details><summary>Why 28 days, when AI can build a website in minutes?<span class="pm">+</span></summary><div class="a"><p>A website made in minutes looks like every other one. It won’t show clients why they should choose you.</p><p>We use AI where it saves time, but it never replaces our judgment. We plan every page, design every detail, write your copy properly and set your site up to be found on Google and AI search.</p></div></details>
+      <details><summary>Is Arabic included?<span class="pm">+</span></summary><div class="a"><p>On Growth, yes. Your site comes in English and Arabic, both written properly, not machine-translated. Presence comes in one language, English or Arabic, and more languages can be added as add-ons.</p></div></details>
+      <details><summary>Do you guarantee rankings or more leads?<span class="pm">+</span></summary><div class="a"><p>No, and no agency can. Google decides rankings, and inquiries depend on your market too. What we commit to is the work, and every month you get a clear report so you always see what’s working.</p></div></details>
+      <details><summary>How fast will I see results?<span class="pm">+</span></summary><div class="a"><p>Some results start on day one: your site is fast and clear, shows your work at its best, and it’s a link you can send to any client with confidence. More inquiries take longer, and your monthly report shows your progress.</p></div></details>
+      <details><summary>What if I want to stop?<span class="pm">+</span></summary><div class="a"><p>You’re free once your first term is complete. After that, your plan continues month to month, at a lower monthly fee, and you can stop anytime with 30 days’ notice.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="story">
+  <div class="wrap">
+    <div class="about-card rv">
+      <div class="ph"><img src="assets/muhammad-alnajlat-portrait@1280.webp" alt="Muhammad Alnajlat, founder of FirstLayer"></div>
+      <div>
+        <h2>Good work should be easy to find.</h2>
+        <p>I spent over 9 years building websites and digital systems across Japan, Europe, the UK and the UAE. Many of the best businesses I came across were hard to find online, so their clients went to someone else.</p>
+        <p>That’s why I started FirstLayer here in the UAE, to help good businesses get found online, without a big fee before they see results, and through a long-term partnership where we look after their online presence and improve it over time.</p>
+        <div class="sig"><div><b>Muhammad Alnajlat</b><span>Founder</span></div><a href="#">Read our story <svg width="14" height="14"><use href="#arr"/></svg></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="wrap">
+    <div class="cta-card">
+      <svg class="mk" viewBox="0 0 500 900" aria-hidden="true" fill="#D4B98A"><use href="#mk"/></svg>
+      <div class="l">
+        <h2>Request a call.</h2>
+        <p>Leave your details and we’ll call you within one working day. A short call to understand what you need and see if we’re a good fit.</p>
+        <div class="ctas"><a class="btn btn-line" href="https://wa.me/971507334600" target="_blank" rel="noopener"><svg style="width:18px;height:18px"><use href="#wa"/></svg>Message us on WhatsApp</a></div>
+        <div class="founder"><img src="assets/muhammad-alnajlat-portrait@1280.webp" alt=""><div><b>You’ll speak with Muhammad</b><span>Founder, FirstLayer</span></div></div>
+      </div>
+      <form class="form" onsubmit="event.preventDefault()">
+        <h3>We’ll call you within one working day</h3>
+        <div class="r2"><label>Name<input type="text" autocomplete="name" required></label><label>Phone<input type="tel" autocomplete="tel" placeholder="+971" required></label></div>
+        <label>Company name<input type="text" autocomplete="organization" required></label>
+        <label>Website <small>(optional)</small><input type="url" placeholder="yourcompany.ae"></label>
+        <button class="btn btn-navy" type="submit">Request a call <svg><use href="#arr"/></svg></button>
+        <p class="fine">We only use your details to contact you. See our <a href="#">Privacy Policy</a>.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <div><img src="assets/logo-wordmark.svg" alt="FirstLayer" style="height:26px;width:auto"><p>Web design for UAE service businesses. Be found. Look the part. Be chosen.</p></div>
+      <div><h4>Pages</h4><ul><li><a href="#work">Work</a></li><li><a href="#plans">Plans</a></li><li><a href="#story">Story</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div><h4>Follow</h4><ul><li><a href="#">Instagram</a></li><li><a href="#">LinkedIn</a></li><li><a href="#">Facebook</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="https://wa.me/971507334600">WhatsApp</a></li><li><a href="#contact">Request a call</a></li></ul></div>
+    </div>
+    <div class="f-bot"><span>© 2026 FirstLayer. Dubai, UAE.</span><span>Privacy Policy · Terms of Service</span></div>
+  </div>
+  <div class="f-word"><img src="assets/logo-wordmark.svg" alt=""></div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(function(){
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.body.classList.remove('no-js');
+  if(reduce) document.body.classList.add('reduced');
+  const nav=document.getElementById('nav');
+  const hero3=document.querySelector('.hero3');const onScroll=()=>{nav.classList.toggle('scrolled',scrollY>20);if(!window.gsap||reduce)nav.classList.toggle('dark',scrollY<hero3.offsetHeight-80)};
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  /* services tabs */
+  const tabs=[...document.querySelectorAll('.tab')], panes=[...document.querySelectorAll('.svc-media .pane')];
+  let cur=0, tmr=null, prog=null;
+  function setTab(i,user){
+    cur=i;
+    tabs.forEach((t,k)=>{t.classList.toggle('on',k===i);t.setAttribute('aria-selected',k===i)});
+    panes.forEach((p,k)=>p.classList.toggle('on',k===i));
+    if(window.gsap && !reduce){
+      if(prog) prog.kill();
+      const bar=tabs[i].querySelector('.bar i'); gsap.set('.tab .bar i',{width:0});
+      prog=gsap.to(bar,{width:'100%',duration:user?9:6,ease:'none',onComplete:()=>setTab((i+1)%tabs.length)});
+    }
+  }
+  tabs.forEach((t,k)=>t.addEventListener('click',()=>setTab(k,true)));
+
+  /* pricing toggle */
+  document.querySelectorAll('.toggle button').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.toggle button').forEach(x=>x.classList.toggle('on',x===b));
+    document.querySelectorAll('[data-y1]').forEach(p=>p.textContent=p.dataset['y'+b.dataset.t]);
+  }));
+
+  if(!window.gsap || reduce){ return; }
+  gsap.registerPlugin(ScrollTrigger);
+
+  if(window.Lenis){
+    const lenis=new Lenis({duration:1.15,easing:t=>1-Math.pow(1-t,4)});
+    lenis.on('scroll',ScrollTrigger.update);
+    gsap.ticker.add(t=>lenis.raf(t*1000)); gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const h=a.getAttribute('href');if(h.length>1){e.preventDefault();lenis.scrollTo(h,{offset:-90})}}));
+  }
+
+  /* hero copy */
+  gsap.set('.hero3 h1 .ln>span',{yPercent:115});
+  gsap.set('.hv',{opacity:0,y:20});
+  const tl=gsap.timeline({defaults:{ease:'expo.out'},delay:.9});
+  tl.to('.hero3 h1 .ln>span',{yPercent:0,duration:1.4,stagger:.12},0)
+    .to('.hv',{opacity:1,y:0,duration:1.1,stagger:.08},.4);
+
+  /* proof stage plays when it arrives */
+  const outline=document.querySelector('#mark polygon.o'); const L=outline.getTotalLength();
+  gsap.set(outline,{strokeDasharray:L,strokeDashoffset:L});
+  gsap.set('#browser',{y:180});
+  gsap.set(['#fc1','#fc2','#fc3'],{opacity:0,y:30,scale:.96});
+  gsap.set('#cap',{opacity:0});
+  const st2=gsap.timeline({defaults:{ease:'expo.out'},paused:true});
+  st2.fromTo('#stage',{clipPath:'inset(14% 8% 14% 8% round 28px)'},{clipPath:'inset(0% 0% 0% 0% round 28px)',duration:1.4,ease:'expo.inOut'},0)
+    .to(outline,{strokeDashoffset:0,duration:2.2,ease:'power2.inOut'},.4)
+    .to('#mark .b',{opacity:.16,duration:.9,stagger:{each:.18,from:'end'},ease:'power2.out'},1.2)
+    .to('#browser',{y:0,duration:1.4},.6)
+    .to('#fc1',{opacity:1,y:0,scale:1,duration:1},1.1)
+    .to('#fc3',{opacity:1,y:0,scale:1,duration:1},1.35)
+    .to('#fc2',{opacity:1,y:0,scale:1,duration:1},1.6)
+    .to('#cap',{opacity:1,duration:.8},1.8)
+    .add(()=>{
+      document.querySelectorAll('#fc3 [data-count]').forEach(el=>{const o={v:0};gsap.to(o,{v:+el.dataset.count,duration:1.4,ease:'power2.out',onUpdate:()=>el.textContent=Math.round(o.v)+(el.dataset.suf||'')})});
+      const img=document.getElementById('shot'), view=img.parentElement;
+      const run=()=>{const d=img.offsetHeight-view.offsetHeight; if(d>0) gsap.to(img,{y:-d,duration:d/55,ease:'sine.inOut',repeat:-1,yoyo:true,repeatDelay:1.2,delay:.6});};
+      img.complete?run():img.onload=run;
+    },1.7);
+  ScrollTrigger.create({trigger:'#stage',start:'top 80%',once:true,onEnter:()=>st2.play()});
+  ScrollTrigger.create({trigger:'.svc',start:'top 70%',once:true,onEnter:()=>setTab(0)});
+
+  /* nav over the dark hero */
+  ScrollTrigger.create({trigger:'.hero3',start:'bottom 80px',onEnter:()=>nav.classList.remove('dark'),onLeaveBack:()=>nav.classList.add('dark')});
+
+  /* image reveals */
+  gsap.utils.toArray('.case-img,.con .im,.svc-media,.about-card .ph').forEach(el=>{
+    gsap.fromTo(el,{clipPath:'inset(10% 6% 10% 6% round 24px)'},{clipPath:'inset(0% 0% 0% 0% round 0px)',ease:'expo.out',duration:1.6,scrollTrigger:{trigger:el,start:'top 85%',once:true}});
+  });
+
+  if(location.search.includes('static')){tl.progress(1);st2.progress(1);setTab(0);gsap.set('.rv',{opacity:1,y:0});gsap.set('#stepLine',{width:'100%'});return;}
+  /* hero scroll: stage settles, cards drift at different depths */
+  gsap.timeline({scrollTrigger:{trigger:'#stage',start:'top 70%',end:'bottom top',scrub:true}})
+    .fromTo('#stage',{scale:.965},{scale:1,ease:'none'},0)
+    .to('#fc1',{y:-60,ease:'none'},0).to('#fc2',{y:-110,ease:'none'},0).to('#fc3',{y:-40,ease:'none'},0)
+    .to('#mark',{y:80,ease:'none'},0);
+
+  /* pointer depth on the stage */
+  const st=document.getElementById('stage');
+  if(matchMedia('(pointer:fine)').matches){
+    const q=[['#fc1',-14],['#fc2',-22],['#fc3',-10],['#browser',6]].map(([s,k])=>[gsap.quickTo(s,'x',{duration:1.2,ease:'power3.out'}),k]);
+    st.addEventListener('pointermove',e=>{const r=st.getBoundingClientRect();const nx=(e.clientX-r.left)/r.width-.5;q.forEach(([f,k])=>f(nx*k*2))});
+    st.addEventListener('pointerleave',()=>q.forEach(([f])=>f(0)));
+  }
+
+  /* section reveals: quiet, grouped */
+  ScrollTrigger.batch('.rv',{start:'top 88%',once:true,onEnter:els=>gsap.to(els,{opacity:1,y:0,duration:1.1,ease:'expo.out',stagger:.08})});
+
+  /* case image parallax */
+  gsap.fromTo('#caseImg',{yPercent:-8},{yPercent:0,ease:'none',scrollTrigger:{trigger:'.case-card',start:'top bottom',end:'bottom top',scrub:true}});
+
+  /* counters */
+  document.querySelectorAll('.bento [data-count]').forEach(el=>{const o={v:0};ScrollTrigger.create({trigger:el,start:'top 85%',once:true,onEnter:()=>gsap.to(o,{v:+el.dataset.count,duration:1.6,ease:'power2.out',onUpdate:()=>el.textContent=Math.round(o.v)})})});
+
+  /* process line draws */
+  gsap.to('#stepLine',{width:'100%',ease:'none',scrollTrigger:{trigger:'#steps',start:'top 75%',end:'top 35%',scrub:true}});
+})();
+</script>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const hero=document.querySelector('.hero3'), canvas=document.getElementById('gl');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isStatic=location.search.includes('static');
+let renderer;
+try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});}catch(e){hero.classList.add('no-gl');throw e;}
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.0;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+
+const scene=new THREE.Scene();
+const pm=new THREE.PMREMGenerator(renderer);
+const envS=new THREE.Scene(); envS.background=new THREE.Color(0x14233c);
+const strip=(w,h,c,x,y,z,ry,rx=0)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(c[0]).multiplyScalar(c[1]),side:THREE.DoubleSide}));m.position.set(x,y,z);m.rotation.set(rx,ry,0);envS.add(m);};
+strip(2,14,[0xfff4e0,6],-6,2,4,Math.PI/3);      // tall warm softbox left
+strip(1.2,14,[0xffffff,5],7,0,2,-Math.PI/2.4);  // thin white strip right
+strip(14,1.5,[0xffe2b0,4],0,8,0,0,Math.PI/2);   // top bar
+strip(6,3,[0x3a5d99,1.5],0,-6,-6,0,-Math.PI/3);  // navy bounce from below
+strip(18,7,[0xfff0d8,1.6],-2,3,9,Math.PI);         // warm wall behind camera
+strip(18,5,[0x3b4f72,1],0,-5,9,Math.PI);         // cooler lower wall
+strip(2.5,2.5,[0xffffff,8],4,5,7,Math.PI);       // hot spec
+scene.environment=pm.fromScene(envS,0.02).texture;
+const camera=new THREE.PerspectiveCamera(28,1,10,20000);
+camera.position.set(0,0,3400);
+
+const key=new THREE.DirectionalLight(0xfff1d6,2.2); key.position.set(-1200,1400,1800); scene.add(key);
+const rim=new THREE.DirectionalLight(0x6f9bff,1.4); rim.position.set(1600,-400,-1200); scene.add(rim);
+
+/* the logo mark, as a 50-unit grid of blocks, two deep */
+const poly=[[500,300],[500,0],[200,0],[200,200],[0,200],[0,500],[200,500],[200,600],[0,600],[0,900],[300,900],[300,700],[500,700],[500,400],[300,400],[300,300]];
+const inside=(x,y)=>{let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const [xi,yi]=poly[i],[xj,yj]=poly[j];if(((yi>y)!=(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c;}return c;};
+const G=50, cells=[];
+for(let y=0;y<900;y+=G)for(let x=0;x<500;x+=G)if(inside(x+G/2,y+G/2))for(let z=0;z<3;z++)cells.push({x:x+G/2-250,y:450-(y+G/2),z:(z-1)*G,row:y/G});
+const N=cells.length;
+
+const geo=new RoundedBoxGeometry(G*.93,G*.93,G*.93,3,6);
+const mat=new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:1,roughness:.16,clearcoat:.5,clearcoatRoughness:.1});
+const mesh=new THREE.InstancedMesh(geo,mat,N);
+mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+const gA=new THREE.Color(0xC8964C),gB=new THREE.Color(0xE6C88E);
+const col=new THREE.Color();
+const rnd=(a,b)=>a+Math.random()*(b-a);
+cells.forEach((c,i)=>{
+  col.copy(gA).lerp(gB,Math.random()*.35);
+  mesh.setColorAt(i,col);
+  const th=rnd(0,Math.PI*2), ph=Math.acos(rnd(-1,1)), r=rnd(1400,2600);
+  c.sx=r*Math.sin(ph)*Math.cos(th); c.sy=r*Math.sin(ph)*Math.sin(th)*.7; c.sz=r*Math.cos(ph)-600;
+  c.q0=new THREE.Quaternion().setFromEuler(new THREE.Euler(rnd(-3,3),rnd(-3,3),rnd(-3,3)));
+  c.delay=(17-c.row)*.055+rnd(0,.35);
+  c.ex=new THREE.Vector3(c.x*.004+rnd(-1,1),c.y*.002+rnd(-.6,.6),rnd(.4,1.6)).normalize();
+  c.spin=rnd(-2.5,2.5); c.jit=rnd(-.06,.06);
+});
+const group=new THREE.Group(); group.add(mesh); scene.add(group);
+/* the fused, solid mark */
+const shp=new THREE.Shape(poly.map(([x,y])=>new THREE.Vector2(x-250,450-y)));
+const sgeo=new THREE.ExtrudeGeometry(shp,{depth:150-16,bevelEnabled:true,bevelThickness:8,bevelSize:6,bevelSegments:4,curveSegments:1});
+sgeo.translate(0,0,-(150-16)/2);
+const solid=new THREE.Mesh(sgeo,new THREE.MeshPhysicalMaterial({color:0xD2A65E,metalness:1,roughness:.14,clearcoat:.6,clearcoatRoughness:.08}));
+solid.visible=false; group.add(solid);
+const sc=new THREE.Vector3();
+
+/* gold dust */
+const dN=260, dpos=new Float32Array(dN*3);
+for(let i=0;i<dN;i++){dpos[i*3]=rnd(-2200,2200);dpos[i*3+1]=rnd(-1400,1400);dpos[i*3+2]=rnd(-1800,600);}
+const dgeo=new THREE.BufferGeometry(); dgeo.setAttribute('position',new THREE.BufferAttribute(dpos,3));
+const dust=new THREE.Points(dgeo,new THREE.PointsMaterial({color:0xD4B98A,size:5,sizeAttenuation:true,transparent:true,opacity:.55,depthWrite:false}));
+scene.add(dust);
+
+const qT=new THREE.Quaternion(), m4=new THREE.Matrix4(), qI=new THREE.Quaternion(), q=new THREE.Quaternion(), v=new THREE.Vector3(), one=new THREE.Vector3(1,1,1), ax=new THREE.Vector3(0,1,0), e=new THREE.Euler();
+const expoOut=t=>t>=1?1:1-Math.pow(2,-10*t);
+let layout={x:0,y:0,s:1};
+function resize(){
+  const w=hero.clientWidth,h=hero.clientHeight;
+  renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix();
+  const visH=2*Math.tan(THREE.MathUtils.degToRad(14))*3400, visW=visH*camera.aspect;
+  if(w<768){layout={x:visW*.08,y:-visH*.25,s:.46};}
+  else if(w<1100){layout={x:visW*.24,y:-visH*.02,s:.85};}
+  else{layout={x:visW*.23,y:-visH*.01,s:1.05};}
+}
+resize(); addEventListener('resize',resize);
+
+let mx=0,my=0,tmx=0,tmy=0;
+addEventListener('pointermove',ev=>{tmx=ev.clientX/innerWidth-.5;tmy=ev.clientY/innerHeight-.5;},{passive:true});
+
+let scrollP=0;
+const updScroll=()=>{scrollP=Math.min(1,Math.max(0,scrollY/(hero.offsetHeight*.9)));};
+addEventListener('scroll',updScroll,{passive:true}); updScroll();
+
+let visible=true;
+new IntersectionObserver(([en])=>{visible=en.isIntersecting;},{threshold:0}).observe(hero);
+
+const t0=performance.now(); const ASSEMBLE=2.6;
+function frame(now){
+  const t=reduce||isStatic?99:(now-t0)/1000;
+  mx+=(tmx-mx)*.05; my+=(tmy-my)*.05;
+  const ex=reduce?0:scrollP*scrollP;
+  const fuse=Math.min(1,Math.max(0,(t-2.7)/.45));
+  const fused=fuse>=1&&ex<.002;
+  solid.visible=false; mesh.visible=true;
+  for(let i=0;i<N;i++){
+    const c=cells[i];
+    const k=expoOut(Math.min(1,Math.max(0,(t-c.delay)/ASSEMBLE*1.6)));
+    const swirl=(1-k)*2.4;
+    const sx=c.sx*Math.cos(swirl)-c.sz*Math.sin(swirl), sz=c.sx*Math.sin(swirl)+c.sz*Math.cos(swirl);
+    v.set(sx+(c.x-sx)*k, c.sy+(c.y-c.sy)*k, sz+(c.z-sz)*k);
+    q.slerpQuaternions(c.q0,qI,k);
+    if(ex>0){v.addScaledVector(c.ex,ex*1500); e.set(ex*c.spin,ex*c.spin*.7,0); q.multiply(new THREE.Quaternion().setFromEuler(e));}
+    // gentle breathing once assembled
+    { const w=Math.sin(t*1.1-c.row*.38+c.x*.006), a=(reduce?.5:w)*.16*k; e.set(a*.8,a+c.jit,a*.3); q.multiply(qT.setFromEuler(e)); v.z+=(reduce?0:w)*9*k; }
+    m4.compose(v,q,one); mesh.setMatrixAt(i,m4);
+  }
+  mesh.instanceMatrix.needsUpdate=true;
+  const idle=reduce?0:t;
+  group.position.set(layout.x-mx*60,layout.y+my*40+Math.sin(idle*.6)*14,0);
+  group.scale.setScalar(layout.s);
+  group.rotation.y=-.62+Math.sin(idle*.25)*.2+mx*.55;
+  group.rotation.x=.14+my*.3;
+  dust.rotation.y=idle*.012+mx*.08; dust.position.y=-scrollP*300;
+  if(visible)renderer.render(scene,camera);
+  if(!reduce&&!isStatic)requestAnimationFrame(frame);
+}
+if(reduce||isStatic){frame(performance.now());addEventListener('resize',()=>frame(performance.now()));}
+else requestAnimationFrame(frame);
+</script>
+</body>
+</html>
