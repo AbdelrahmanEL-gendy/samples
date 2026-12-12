@@ -253,19 +253,34 @@ p{text-wrap:pretty}
 .p-notes b{display:block;color:var(--navy);font-weight:500;font-size:17px;margin-bottom:6px}
 
 /* process */
-.process{padding:120px 0;background:var(--navy);color:var(--bone)}
-.process h2{margin-bottom:64px}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;position:relative}
-.steps .line{position:absolute;left:0;right:0;top:27px;height:1px;background:var(--line-d)}
-.steps .line i{display:block;height:100%;width:0;background:var(--gilt)}
-.step{position:relative}
-.step .n{width:56px;height:56px;border-radius:3px;border:1px solid var(--gilt);display:grid;place-items:center;background:var(--navy);color:var(--gilt-l);font-size:18px;margin-bottom:28px}
-.step h3{margin-bottom:8px}
-.step p{font-size:15px;color:rgba(247,244,237,.68);max-width:30ch}
-.loop{margin-top:64px;border:1px solid var(--line-d);border-radius:var(--r);padding:32px;display:flex;gap:24px;align-items:center}
-.loop .ic{flex:none;width:56px;height:56px;border-radius:3px;background:rgba(184,147,90,.14);display:grid;place-items:center;color:var(--gilt-l)}
-.loop p{color:rgba(247,244,237,.72);font-size:15px;max-width:90ch}
-.loop b{display:block;color:var(--bone);font-weight:500;font-size:18px;margin-bottom:4px}
+.process{padding:140px 0 120px;background:var(--navy);color:var(--bone);position:relative;overflow:clip}
+.process::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 18% 30%,rgba(184,147,90,.10),transparent 70%);pointer-events:none}
+.pr-grid{display:grid;grid-template-columns:5fr 7fr;gap:80px;position:relative}
+.pr-side{position:sticky;top:120px;align-self:start}
+.pr-side .k{font-size:14px;color:var(--gilt-l);font-weight:500;margin-bottom:20px}
+.pr-side h2{margin-bottom:20px;max-width:13ch}
+.pr-side>p{color:rgba(247,244,237,.7);max-width:38ch}
+.stack{position:relative;height:340px;margin-top:40px}
+.slab{position:absolute;left:40px;width:200px;height:200px;top:calc(150px - var(--i)*44px);transform:rotateX(58deg) rotateZ(45deg);transform-origin:50% 50%;background:rgba(247,244,237,.03);border:1px solid rgba(212,185,138,.28);border-radius:3px;transition:background .7s var(--ease),border-color .7s var(--ease),box-shadow .7s var(--ease),top .7s var(--ease)}
+.slab.on{background:linear-gradient(135deg,#E6C88E 0%,#B8935A 55%,#8F6E3E 100%);border-color:#F2E3C2;box-shadow:0 30px 50px -20px rgba(0,0,0,.6)}
+.slab.cur{top:calc(150px - var(--i)*44px - 14px)}
+.stack-lab{position:absolute;left:300px;font-size:13px;color:rgba(247,244,237,.45);top:calc(222px - var(--i)*44px);white-space:nowrap;transition:color .5s}
+.stack-lab.on{color:var(--gilt-l)}
+.pr-steps{list-style:none;counter-reset:s}
+.pstep{display:grid;grid-template-columns:120px 1fr;gap:32px;padding:56px 0;border-top:1px solid var(--line-d);opacity:.38;transition:opacity .6s var(--ease)}
+.pstep:last-child{border-bottom:1px solid var(--line-d)}
+.pstep.on{opacity:1}
+.pstep .num{font-size:72px;font-weight:500;letter-spacing:-.05em;line-height:.9;color:transparent;-webkit-text-stroke:1px var(--gilt-l);font-variant-numeric:tabular-nums}
+.pstep.on .num{color:var(--gilt-l);-webkit-text-stroke:0}
+.pstep h3{font-size:30px;letter-spacing:-.03em;line-height:1.15;margin-bottom:12px}
+.pstep>div>p{color:rgba(247,244,237,.72);max-width:48ch}
+.pstep dl{display:grid;grid-template-columns:auto 1fr;gap:10px 20px;margin-top:24px;padding-top:20px;border-top:1px dashed rgba(247,244,237,.14);font-size:14px}
+.pstep dt{color:var(--gilt-l);font-weight:500}
+.pstep dd{color:rgba(247,244,237,.72)}
+.loop{margin-top:72px;display:grid;grid-template-columns:5fr 7fr;gap:80px;align-items:start;padding-top:40px;border-top:2px solid var(--gilt)}
+.loop .k{font-size:14px;color:var(--gilt-l);font-weight:500;margin-bottom:10px}
+.loop h3{font-size:30px;letter-spacing:-.03em;line-height:1.15}
+.loop p{color:rgba(247,244,237,.72);max-width:60ch}
 
 /* faq */
 .faq{padding:120px 0}
@@ -389,7 +404,9 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;op
   .f-quote{right:24px}.f-google{left:24px}.f-report{right:32px}
   .case-img{min-height:420px}
   .bgrid{grid-template-columns:1fr 1fr}
-  .steps{grid-template-columns:1fr 1fr;row-gap:48px}.steps .line{display:none}
+  .pr-grid,.loop{grid-template-columns:1fr;gap:40px}
+  .pr-side{position:static}
+  .stack{height:280px;margin-top:24px}.slab{top:calc(120px - var(--i)*40px)}.slab.cur{top:calc(120px - var(--i)*40px - 12px)}.stack-lab{top:calc(192px - var(--i)*40px)}
   .about-card{grid-template-columns:1fr;padding:24px}
   .faq .side{position:static}
   .f-top{grid-template-columns:1fr 1fr}
@@ -421,7 +438,9 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;op
   .cell.g blockquote{font-size:22px}
   .plan{padding:28px}
   .plan .price b{font-size:48px}
-  .steps{grid-template-columns:1fr}
+  .pstep{grid-template-columns:1fr;gap:12px;padding:40px 0}.pstep .num{font-size:52px}.pstep h3{font-size:24px}
+  .stack{height:220px}.slab{width:120px;height:120px;left:28px;top:calc(80px - var(--i)*30px)}.slab.cur{top:calc(80px - var(--i)*30px - 8px)}.stack-lab{left:190px;font-size:12px;top:calc(132px - var(--i)*30px)}
+  .process{padding:88px 0}
   .cta-card{padding:40px 24px}
   .form{padding:24px}.form .r2{grid-template-columns:1fr;gap:0}
   .f-top{grid-template-columns:1fr}
@@ -665,17 +684,29 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;op
   </div>
 </section>
 
-<section class="process">
-  <div class="wrap">
-    <h2 class="rv">How it works</h2>
-    <div class="steps" id="steps">
-      <div class="line"><i id="stepLine"></i></div>
-      <div class="step rv"><div class="n">1</div><h3>Request a call</h3><p>A short call to understand your business and see if we’re a good fit.</p></div>
-      <div class="step rv"><div class="n">2</div><h3>Sign and pay to start</h3><p>Pay the one-time setup fee and your first month. That’s all you pay upfront.</p></div>
-      <div class="step rv"><div class="n">3</div><h3>We design and build</h3><p>After a discovery call, we plan, design, write and build your site.</p></div>
-      <div class="step rv"><div class="n">4</div><h3>Launch</h3><p>Your site goes live within 28 days of kickoff.</p></div>
+<section class="process" id="how">
+  <div class="wrap pr-grid">
+    <div class="pr-side">
+      <div class="k rv">How it works</div>
+      <h2 class="rv">From first call to live in 28 days.</h2>
+      <p class="rv">Four steps. Most of the work is on our side, and each step builds on the one before it.</p>
+      <div class="stack" aria-hidden="true">
+        <div class="slab" style="--i:0"></div><div class="slab" style="--i:1"></div><div class="slab" style="--i:2"></div><div class="slab" style="--i:3"></div>
+        <span class="stack-lab" style="--i:0">01 Call</span><span class="stack-lab" style="--i:1">02 Start</span><span class="stack-lab" style="--i:2">03 Design and build</span><span class="stack-lab" style="--i:3">04 Launch</span>
+      </div>
     </div>
-    <div class="loop rv"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M20 11a8 8 0 0 0-14.9-3M4 13a8 8 0 0 0 14.9 3"/><path d="M4 4v4h4M20 20v-4h-4"/></svg></div><div><b>Every month, we maintain and improve</b><p>We keep your site fast, secure and up to date, and send you a clear report on how it’s performing. On Growth, we also work on your rankings, and your report shows what we did, what’s working and what’s next.</p></div></div>
+    <ol class="pr-steps" id="steps">
+      <li class="pstep"><span class="num">01</span><div><h3>Request a call</h3><p>A short call to understand your business and see if we’re a good fit.</p><dl><dt>Your part</dt><dd>Leave your details. We call you within one working day.</dd></dl></div></li>
+      <li class="pstep"><span class="num">02</span><div><h3>Sign and pay to start</h3><p>Pay the one-time setup fee and your first month. That’s all you pay upfront.</p><dl><dt>Upfront</dt><dd>AED 500 setup fee plus your first month. No big build fee.</dd></dl></div></li>
+      <li class="pstep"><span class="num">03</span><div><h3>We design and build</h3><p>After a discovery call, we plan, design, write and build your site.</p><dl><dt>Your part</dt><dd>One discovery call, your logo and photos, and quick approvals.</dd><dt>Guarantee</dt><dd>You approve the design before we build. If you don’t, you get a full refund.</dd></dl></div></li>
+      <li class="pstep"><span class="num">04</span><div><h3>Launch</h3><p>Your site goes live within 28 days of kickoff.</p><dl><dt>Your part</dt><dd>Access to your domain and Google Business Profile.</dd><dt>Guarantee</dt><dd>Live within 28 days, or your second month is free.</dd></dl></div></li>
+    </ol>
+  </div>
+  <div class="wrap">
+    <div class="loop rv">
+      <div><div class="k">Then, every month</div><h3>We maintain and improve.</h3></div>
+      <p>We keep your site fast, secure and up to date, and send you a clear report on how it’s performing. On Growth, we also work on your rankings, and your report shows what we did, what’s working and what’s next.</p>
+    </div>
   </div>
 </section>
 
@@ -779,7 +810,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;op
     document.querySelectorAll('[data-y1]').forEach(p=>p.textContent=p.dataset['y'+b.dataset.t]);
   }));
 
-  if(!window.gsap || reduce){ return; }
+  if(!window.gsap || reduce){ document.querySelectorAll('.pstep,.slab,.stack-lab').forEach(e=>e.classList.add('on')); return; }
   gsap.registerPlugin(ScrollTrigger);
 
   if(window.Lenis){
@@ -828,7 +859,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;op
     gsap.fromTo(el,{clipPath:'inset(10% 6% 10% 6% round 4px)'},{clipPath:'inset(0% 0% 0% 0% round 0px)',ease:'expo.out',duration:1.6,scrollTrigger:{trigger:el,start:'top 85%',once:true}});
   });
 
-  if(location.search.includes('static')){tl.progress(1);st2.progress(1);setTab(0);gsap.set('.rv',{opacity:1,y:0});gsap.set('#stepLine',{width:'100%'});return;}
+  if(location.search.includes('static')){tl.progress(1);st2.progress(1);setTab(0);gsap.set('.rv',{opacity:1,y:0});document.querySelectorAll('.pstep,.slab,.stack-lab').forEach(e=>e.classList.add('on'));return;}
   /* hero scroll: stage settles, cards drift at different depths */
   gsap.timeline({scrollTrigger:{trigger:'#stage',start:'top 70%',end:'bottom top',scrub:true}})
     .fromTo('#stage',{scale:.965},{scale:1,ease:'none'},0)
@@ -852,8 +883,10 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;op
   /* counters */
   document.querySelectorAll('.bento [data-count]').forEach(el=>{const o={v:0};ScrollTrigger.create({trigger:el,start:'top 85%',once:true,onEnter:()=>gsap.to(o,{v:+el.dataset.count,duration:1.6,ease:'power2.out',onUpdate:()=>el.textContent=Math.round(o.v)})})});
 
-  /* process line draws */
-  gsap.to('#stepLine',{width:'100%',ease:'none',scrollTrigger:{trigger:'#steps',start:'top 75%',end:'top 35%',scrub:true}});
+  /* process: each step lights its layer */
+  const psteps=[...document.querySelectorAll('.pstep')], slabs=[...document.querySelectorAll('.slab')], labs=[...document.querySelectorAll('.stack-lab')];
+  const setStep=n=>{psteps.forEach((e,i)=>e.classList.toggle('on',i===n));slabs.forEach((e,i)=>{e.classList.toggle('on',i<=n);e.classList.toggle('cur',i===n)});labs.forEach((e,i)=>e.classList.toggle('on',i<=n));};
+  psteps.forEach((el,i)=>ScrollTrigger.create({trigger:el,start:'top 62%',end:'bottom 62%',onEnter:()=>setStep(i),onEnterBack:()=>setStep(i),onLeaveBack:()=>{if(i===0)setStep(-1)}}));
 })();
 </script>
 
