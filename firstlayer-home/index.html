@@ -11,7 +11,7 @@
 :root{
   --navy:#0B1F3A;--navy-2:#122a4c;--navy-3:#1b3760;
   --gilt:#B8935A;--gilt-d:#8F6E3E;--gilt-l:#D4B98A;
-  --bone:#F7F4ED;--bone-2:#EFEAE0;--paper:#FFFFFF;
+  --bone:#F4F6F9;--bone-2:#E9EDF2;--paper:#FFFFFF;
   --ink:#0B1F3A;--ink-2:#4A586E;--mute:#6B7A8F;
   --line:rgba(11,31,58,.10);--line-d:rgba(247,244,237,.12);
   --r-lg:4px;--r:4px;--r-sm:4px;
@@ -21,7 +21,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-body{font-family:var(--sans);color:var(--ink);background:var(--bone);font-size:18px;line-height:1.6}
+body{font-family:var(--sans);color:var(--ink);background:#fff;font-size:18px;line-height:1.6}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer}
@@ -154,6 +154,44 @@ p{text-wrap:pretty}
 .svc-media .pane img{width:100%;height:100%;object-fit:cover}
 .svc-media .pane .cap{position:absolute;left:28px;bottom:24px;right:28px;color:var(--bone);font-size:16px;display:flex;justify-content:space-between;align-items:center}
 .svc-media .pane .cap span{background:rgba(11,31,58,.6);backdrop-filter:blur(8px);padding:8px 14px;border-radius:4px}
+.svc-media .pane.vis{background:var(--navy-2);display:grid;place-items:center;padding:40px}
+.svc-media .pane.vis::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(212,185,138,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(212,185,138,.07) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,#000 30%,transparent 80%)}
+.v-find,.v-look,.v-chose{position:relative;width:100%;max-width:440px}
+.v-find{display:flex;flex-direction:column;gap:12px}
+.gbar{display:flex;align-items:center;gap:12px;background:#fff;border-radius:4px;padding:14px 18px;font-size:16px;color:var(--ink);box-shadow:0 20px 40px -20px rgba(0,0,0,.5)}
+.gres,.gmap{background:#fff;border-radius:4px;padding:18px;box-shadow:0 20px 40px -20px rgba(0,0,0,.5)}
+.gsite{display:flex;align-items:center;gap:10px;font-size:12px;line-height:1.3}
+.gsite i{width:26px;height:26px;border-radius:50%;background:var(--bone-2);display:grid;place-items:center;font-style:normal;font-weight:600;color:var(--navy)}
+.gsite b{display:block;font-weight:500;color:var(--ink)}.gsite small{color:var(--mute);font-size:12px}
+.gres h4{font-size:18px;font-weight:500;color:#1a3fb0;line-height:1.3;margin:10px 0 6px;letter-spacing:-.01em}
+.gres p{font-size:14px;color:var(--ink-2);line-height:1.5}
+.gmap{padding:0;overflow:hidden}
+.gmap .map{height:96px;position:relative;background-color:#E9EDF2;background-image:linear-gradient(#fff 2px,transparent 2px),linear-gradient(90deg,#fff 2px,transparent 2px),linear-gradient(35deg,transparent 46%,#fff 46%,#fff 54%,transparent 54%);background-size:48px 48px,64px 64px,100% 100%}
+.gmap .pin{position:absolute;left:50%;top:44%;width:16px;height:16px;margin:-8px;border-radius:50%;background:var(--gilt);box-shadow:0 0 0 6px rgba(184,147,90,.25)}
+.gmap .mrow{padding:14px 18px 6px;display:flex;flex-direction:column;gap:2px;font-size:14px;color:var(--ink-2)}
+.gmap .mrow b{color:var(--ink);font-weight:500;font-size:16px}
+.mbtn{display:flex;gap:8px;padding:8px 18px 18px}
+.mbtn span{font-size:12px;font-weight:500;padding:6px 12px;border-radius:4px;box-shadow:0 0 0 1px var(--line);color:var(--navy)}
+.mbtn span:first-child{background:var(--navy);color:#fff;box-shadow:none}
+.v-look{max-width:520px}
+.bw{background:#fff;border-radius:4px;overflow:hidden;box-shadow:0 30px 60px -24px rgba(0,0,0,.6)}
+.bw-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.bw-bar i{width:8px;height:8px;border-radius:50%;background:var(--bone-2)}
+.bw-bar span{margin-left:10px;font-size:12px;color:var(--mute);background:var(--bone);padding:3px 12px;border-radius:4px;flex:1}
+.bw-view{height:400px;overflow:hidden}
+.bw-view img{width:100%;height:auto;animation:bwscroll 18s ease-in-out infinite alternate}
+@keyframes bwscroll{0%,8%{transform:translateY(0)}92%,100%{transform:translateY(calc(-100% + 400px))}}
+.v-chose{display:flex;justify-content:center}
+.phone{width:280px;background:#fff;border-radius:32px;padding:28px 20px 22px;box-shadow:0 0 0 8px #0d1626,0 30px 60px -20px rgba(0,0,0,.7);display:flex;flex-direction:column;gap:10px}
+.ph-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.ph-top b{font-size:18px;font-weight:500;color:var(--ink);letter-spacing:-.02em}.ph-top span{font-size:12px;color:var(--mute)}
+.fld{border-radius:4px;box-shadow:0 0 0 1px var(--line);padding:8px 12px;display:flex;flex-direction:column;gap:2px;font-size:14px;color:var(--ink);line-height:1.4}
+.fld small{font-size:12px;color:var(--mute)}
+.ph-btn{margin-top:4px;background:var(--navy);color:#fff;border-radius:4px;text-align:center;padding:11px;font-size:14px;font-weight:500}
+.ph-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ph-row span{text-align:center;font-size:12px;font-weight:500;padding:8px;border-radius:4px;box-shadow:0 0 0 1px var(--line);color:var(--navy)}
+@media (max-width:767px){.svc-media{min-height:560px!important}.svc-media .pane.vis{padding:20px}.gmap .map{height:64px}.gres p{font-size:12px}.v-find{gap:10px}.bw-view{height:300px}@keyframes bwscroll{0%,8%{transform:translateY(0)}92%,100%{transform:translateY(calc(-100% + 300px))}}.phone{width:250px}}
+@media (prefers-reduced-motion:reduce){.bw-view img{animation:none}}
 .svc-media .pane.rep{display:grid;place-items:center;background:var(--navy-2)}
 .rep-card{background:var(--paper);border-radius:var(--r);padding:28px;width:min(420px,86%);box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
 .rep-card .h{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;font-weight:600;font-size:18px}
@@ -380,7 +418,7 @@ footer{padding:72px 0 0;overflow:hidden}
 .proofsec .stage{margin-top:48px}
 .clipr{clip-path:inset(12% 6% 12% 6% round 4px)}
 .reduced .clipr,.no-js .clipr{clip-path:none}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
 @media (max-width:991px){.ps-head{grid-template-columns:1fr}.ps-head p{justify-self:start}}
 @media (max-width:360px){.slab{width:96px;height:96px;left:16px}.stack-lab{left:140px}}
 @media (min-width:768px) and (max-width:991px){.hero3 h1{font-size:48px}}
@@ -588,9 +626,19 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;op
         <button class="tab" role="tab" aria-selected="false" data-i="3"><span class="tt">Improved every month</span><span class="tx"><div><p>After launch, we keep your site fast, secure and up to date, keep improving it, and send you a clear report every month.</p></div></span><span class="bar"><i></i></span></button>
       </div>
       <div class="svc-media rv">
-        <div class="pane on"><img src="assets/firstlayer-cover-1-be-found.webp" alt="A storefront at night, from FirstLayer's film on being found"><div class="cap"><span>Be found</span></div></div>
-        <div class="pane"><img src="assets/firstlayer-cover-2-look-the-part.webp" alt="A storefront from FirstLayer's film on looking the part"><div class="cap"><span>Look the part</span></div></div>
-        <div class="pane"><img src="assets/firstlayer-cover-3-be-chosen.webp" alt="A storefront from FirstLayer's film on being chosen"><div class="cap"><span>Be chosen</span></div></div>
+        <div class="pane on vis"><div class="v-find">
+          <div class="gbar"><svg width="18" height="18" aria-hidden="true"><use href="#g"/></svg><span>landscaping company in Dubai</span></div>
+          <div class="gres"><div class="gsite"><i>C</i><div><b>Cactus Landscaping &amp; Pools</b><small>cactuslap.ae</small></div></div><h4>Cactus Landscaping &amp; Pools | Villa gardens and pools in Dubai</h4><p>Complete outdoor spaces for private villas in Dubai. Design, approvals and build, shown project by project.</p></div>
+          <div class="gmap"><div class="map" aria-hidden="true"><span class="pin"></span></div><div class="mrow"><b>Cactus Landscaping &amp; Pools</b><span>Landscaping company · Dubai</span></div><div class="mbtn"><span>Website</span><span>Directions</span><span>Call</span></div></div>
+        </div></div>
+        <div class="pane vis"><div class="v-look"><div class="bw"><div class="bw-bar"><i></i><i></i><i></i><span>cactuslap.ae</span></div><div class="bw-view"><img src="assets/cactus-homepage-screenshot.webp" alt="The Cactus Landscaping &amp; Pools homepage, designed and built by FirstLayer"></div></div></div></div>
+        <div class="pane vis"><div class="v-chose"><div class="phone"><div class="ph-top"><b>Get a quote</b><span>cactuslap.ae</span></div>
+          <div class="fld"><small>Service</small><span>Garden and pool</span></div>
+          <div class="fld"><small>Area</small><span>Dubai Hills</span></div>
+          <div class="fld tall"><small>Message</small><span>Hi, we're redoing the garden and pool at our villa and would like a quote.</span></div>
+          <div class="ph-btn">Request a quote</div>
+          <div class="ph-row"><span>WhatsApp</span><span>Call</span></div>
+        </div></div></div>
         <div class="pane rep"><div class="rep-card">
           <div class="h">Monthly report<small>Sample</small></div>
           <div class="k"><div><b>100%</b><span>Uptime</span></div><div><b>96</b><span>Mobile speed score</span></div><div><b>14</b><span>Updates applied</span></div><div><b>3</b><span>Edits you asked for</span></div></div>
