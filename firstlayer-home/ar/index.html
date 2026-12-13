@@ -163,8 +163,8 @@ p{text-wrap:pretty}
 .gsite{display:flex;align-items:center;gap:10px;font-size:12px;line-height:1.3}
 .gsite i{width:26px;height:26px;border-radius:50%;background:var(--bone-2);display:grid;place-items:center;font-style:normal;font-weight:600;color:var(--navy)}
 .gsite b{display:block;font-weight:500;color:var(--ink)}.gsite small{color:var(--mute);font-size:12px}
-.gres h4{font-size:18px;font-weight:500;color:#1a3fb0;line-height:1.3;margin:10px 0 6px;letter-spacing:-.01em}
-.gres p{font-size:14px;color:var(--ink-2);line-height:1.5}
+.gres .gt{font-size:18px;font-weight:500;color:#1a3fb0;line-height:1.3;margin:10px 0 6px;letter-spacing:-.01em}
+.gres p:not(.gt){font-size:14px;color:var(--ink-2);line-height:1.5}
 .gmap{padding:0;overflow:hidden}
 .gmap .map{height:96px;position:relative;background-color:#E9EDF2;background-image:linear-gradient(#fff 2px,transparent 2px),linear-gradient(90deg,#fff 2px,transparent 2px),linear-gradient(35deg,transparent 46%,#fff 46%,#fff 54%,transparent 54%);background-size:48px 48px,64px 64px,100% 100%}
 .gmap .pin{position:absolute;right:50%;top:44%;width:16px;height:16px;margin:-8px;border-radius:50%;background:var(--gilt);box-shadow:0 0 0 6px rgba(184,147,90,.25)}
@@ -190,7 +190,7 @@ p{text-wrap:pretty}
 .ph-btn{margin-top:4px;background:var(--navy);color:#fff;border-radius:4px;text-align:center;padding:11px;font-size:14px;font-weight:500}
 .ph-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .ph-row span{text-align:center;font-size:12px;font-weight:500;padding:8px;border-radius:4px;box-shadow:0 0 0 1px var(--line);color:var(--navy)}
-@media (max-width:767px){.svc-media{min-height:560px!important}.svc-media .pane.vis{padding:20px}.gmap .map{height:64px}.gres p{font-size:12px}.v-find{gap:10px}.bw-view{height:300px}@keyframes bwscroll{0%,8%{transform:translateY(0)}92%,100%{transform:translateY(calc(-100% + 300px))}}.phone{width:250px}}
+@media (max-width:767px){.svc-media{min-height:560px!important}.svc-media .pane.vis{padding:20px}.gmap .map{height:64px}.gres p:not(.gt){font-size:12px}.v-find{gap:10px}.bw-view{height:300px}@keyframes bwscroll{0%,8%{transform:translateY(0)}92%,100%{transform:translateY(calc(-100% + 300px))}}.phone{width:250px}}
 @media (prefers-reduced-motion:reduce){.bw-view img{animation:none}}
 .svc-media .pane.rep{display:grid;place-items:center;background:var(--navy-2)}
 .rep-card{background:var(--paper);border-radius:var(--r);padding:28px;width:min(420px,86%);box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
@@ -642,7 +642,7 @@ html[dir=rtl] .pstep .num,html[dir=rtl] .stack-lab{font-family:"Plus Jakarta San
       <div class="svc-media rv">
         <div class="pane on vis"><div class="v-find">
           <div class="gbar"><svg width="18" height="18" aria-hidden="true"><use href="#g"/></svg><span>شركة تنسيق حدائق في دبي</span></div>
-          <div class="gres"><div class="gsite"><i>C</i><div><b>كاكتوس للحدائق وبرك السباحة</b><small>cactuslap.ae</small></div></div><h4>كاكتوس للحدائق وبرك السباحة | حدائق الفلل وبرك السباحة في دبي</h4><p>مساحات خارجية متكاملة للفلل الخاصة في دبي. التصميم والموافقات والتنفيذ، معروضة مشروعاً بمشروع.</p></div>
+          <div class="gres"><div class="gsite"><i>C</i><div><b>كاكتوس للحدائق وبرك السباحة</b><small>cactuslap.ae</small></div></div><p class="gt">كاكتوس للحدائق وبرك السباحة | حدائق الفلل وبرك السباحة في دبي</p><p>مساحات خارجية متكاملة للفلل الخاصة في دبي. التصميم والموافقات والتنفيذ، معروضة مشروعاً بمشروع.</p></div>
           <div class="gmap"><div class="map" aria-hidden="true"><span class="pin"></span></div><div class="mrow"><b>كاكتوس للحدائق وبرك السباحة</b><span>شركة تنسيق حدائق · دبي</span></div><div class="mbtn"><span>الموقع الإلكتروني</span><span>الاتجاهات</span><span>اتصال</span></div></div>
         </div></div>
         <div class="pane vis"><div class="v-look"><div class="bw"><div class="bw-bar"><i></i><i></i><i></i><span>cactuslap.ae</span></div><div class="bw-view"><img src="../assets/cactus-homepage-screenshot.webp" alt="الصفحة الرئيسية لموقع كاكتوس للحدائق وبرك السباحة، من تصميم فيرست لاير وتنفيذها"></div></div></div></div>
