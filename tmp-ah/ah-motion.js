@@ -40,7 +40,7 @@
   document.querySelectorAll('.heading-l.is-services,.heading-xl.is-who,.heading-xl.is-testimonials,.section_media .heading-xl,.heading-xl.is-call,.call_text').forEach(function(el){el.setAttribute('data-words','');el.removeAttribute('data-reveal')});
 
   /* ---------- loader: ported from the reference. Title blurs in, light fills it with a
-     moving wave as the hero video downloads, min 1200 ms + 320 ms, then a 1250 ms TV-on ---------- */
+     moving wave over 0.5 s, then a 0.46 s TV-on (about 1 s total, per the brief) ---------- */
   var loader=document.querySelector('.loader');
   function playHero(src){ if(!hv) return; if(src) hv.src=src; var pp=hv.play(); if(pp&&pp.catch) pp.catch(function(){}); }
   function finishLoader(){ loaderActive=false; doc.classList.add('is-loaded'); removeEventListener('wheel',block,true); removeEventListener('touchmove',block,true); removeEventListener('keydown',keyBlock,true); if(lenis){ lenis.start(); lenis.resize&&lenis.resize(); } if(loader) loader.remove(); }
@@ -56,42 +56,24 @@
       if(fill){ fill.style.clipPath=shape; fill.style.webkitClipPath=shape; }
       if(progress>0&&progress<100) waveRaf=requestAnimationFrame(drawWave);
     }
-    /* the shown value chases the real one, so the light always rises visibly (at least ~1.1 s) */
+    /* the light rises over about 0.5 s */
     var target=0, lastT=0, filled=null, filledP=new Promise(function(r){filled=r});
-    function chase(now){ var dt=lastT?Math.min(64,now-lastT):16; lastT=now; progress=Math.min(target,progress+dt*.09);
+    function chase(now){ var dt=lastT?Math.min(64,now-lastT):16; lastT=now; progress=Math.min(target,progress+dt*.2);
       if(pct) pct.textContent=String(Math.round(progress)).padStart(2,'0'); if(!waveRaf) waveRaf=requestAnimationFrame(drawWave);
       if(progress>=100){ filled(); return; } requestAnimationFrame(chase); }
     requestAnimationFrame(chase);
     function setProgress(v){ target=Math.max(target,clamp(v,0,100)); }
-    /* hero ready: desktop downloads the whole video with real progress; phones load the still */
-    var heroReady=new Promise(function(resolve){
-      var done=function(){ setProgress(100); resolve(); };
-      var timeout=setTimeout(function(){ playHero(hv&&!hv.src?VIDEO:null); done(); },15000);
-      var finish=function(){ clearTimeout(timeout); done(); };
-      if(hv && window.fetch && window.ReadableStream){
-        setProgress(2);
-        fetch(VIDEO).then(function(res){
-          var total=+res.headers.get('content-length')||0, loaded=0, chunks=[], reader=res.body.getReader();
-          return (function next(){ return reader.read().then(function(r){
-            if(r.done){ setProgress(95); playHero(URL.createObjectURL(new Blob(chunks,{type:'video/mp4'}))); hv.addEventListener('canplay',finish,{once:true}); setTimeout(finish,1500); return; }
-            chunks.push(r.value); loaded+=r.value.byteLength;
-            setProgress(total?2+loaded/total*93:Math.min(90,2+88*(1-Math.exp(-loaded/8388608)))); return next(); }); })();
-        }).catch(function(){ playHero(VIDEO); finish(); });
-      }else{
-        var still=document.querySelector('.hero_still'), t0=performance.now();
-        (function fake(now){ var f=clamp((now-t0)/1100); setProgress(f*92); if(f<1) requestAnimationFrame(fake); })(t0);
-        var ok=function(){ setTimeout(finish,1100); };
-        if(!still||still.complete) ok(); else{ still.addEventListener('load',ok,{once:true}); still.addEventListener('error',ok,{once:true}); }
-      }
-    });
-    var minShow=new Promise(function(r){setTimeout(r,1200)});
-    Promise.all([minShow,heroReady.then(function(){return filledP})]).then(function(){ setTimeout(tvOn,320); });
+    /* about 1 s total (brief): the light fills on a fixed 0.5 s timeline, the hero video
+       streams behind the poster instead of being waited for, then a short TV-on */
+    playHero(hv&&!hv.src?VIDEO:null);
+    setProgress(100);
+    filledP.then(function(){ setTimeout(tvOn,40); });
 
     function tvOn(){
-      if(scrollY>innerHeight*.35){ doc.classList.add('is-loaded'); setTimeout(finishLoader,950); return; }
+      if(scrollY>innerHeight*.35){ doc.classList.add('is-loaded'); setTimeout(finishLoader,300); return; }
       var cv=document.createElement('canvas'), g=cv.getContext('2d'), dpr=Math.min(devicePixelRatio||1,2);
       cv.width=innerWidth*dpr; cv.height=innerHeight*dpr; loader.appendChild(cv); void loader.offsetWidth; loader.classList.add('crt-armed');
-      var dur=1250, t0=performance.now();
+      var dur=460, t0=performance.now();
       function glow(x,y,rx,ry,a){ if(rx<=0||ry<=0||a<=0) return; g.save(); g.translate(x,y); g.scale(rx,ry); var gr=g.createRadialGradient(0,0,0,0,0,1);
         gr.addColorStop(0,'rgba(255,255,255,'+a.toFixed(3)+')'); gr.addColorStop(.55,'rgba(255,255,255,'+(a*.32).toFixed(3)+')'); gr.addColorStop(1,'rgba(255,255,255,0)');
         g.fillStyle=gr; g.beginPath(); g.arc(0,0,1,0,Math.PI*2); g.fill(); g.restore(); }
