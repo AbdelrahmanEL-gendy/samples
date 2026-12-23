@@ -45,7 +45,7 @@ const h1=$('h1');if(G){const rise=(h,o)=>SplitText.create(h,{type:'lines',mask:'
 document.fonts.ready.then(()=>{if(h1){h1.style.visibility='visible';rise(h1,{delay:.1})}$$('main h2').filter(h=>!h.closest('.lo')).forEach(h=>rise(h,{scrollTrigger:{trigger:h,start:'top 88%',once:true}}));ScrollTrigger.refresh()});
 /* the missing piece glides in on a curve and the four tiles close around it */
 const pz=$('.pz');if(pz){const pi=$('.pi',pz),d=(q)=>({x:[-1,-1,1,1][q]*14,y:[-1,1,-1,1][q]*14});const t=G.timeline({scrollTrigger:{trigger:pz,start:'top 62%',once:true}});G.set(pi,{xPercent:-50,yPercent:-50,x:0,y:0});
-t.from(pi,{x:()=>pz.offsetWidth*.2,duration:2,ease:'power3.inOut'},0).from(pi,{y:()=>-pz.offsetHeight*.24,duration:2,ease:'sine.inOut'},0).from(pi,{rotation:26,scale:1.1,duration:2,ease:'power2.inOut'},0).from($$('.t',pz),{x:i=>d(i).x,y:i=>d(i).y,duration:1.1,ease:'power2.inOut'},1.05)}
+t.from(pi,{x:()=>pz.offsetWidth*.2,duration:1.2,ease:'power3.inOut'},0).from(pi,{y:()=>-pz.offsetHeight*.24,duration:1.2,ease:'sine.inOut'},0).from(pi,{rotation:26,scale:1.1,duration:1.2,ease:'power2.inOut'},0).from($$('.t',pz),{x:i=>d(i).x,y:i=>d(i).y,duration:.7,ease:'power2.inOut'},.6)}
 /* Diggy rises into the closing section */
 $$('.fd .diggy,.pk .diggy,.kd .diggy').forEach(d=>G.from(d,{yPercent:34,ease:'none',scrollTrigger:{trigger:d.closest('section'),start:'top 85%',end:'top 15%',scrub:.8}}));
 /* 10,000 counts up */
