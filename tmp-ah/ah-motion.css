@@ -34,6 +34,12 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .frame .button.is-frame{border-radius:999px}
 .is-deep .glass{background:rgba(0,0,0,.34);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 18px 55px rgba(0,0,0,.24);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
 
+.frame .button.is-frame{transition:background-color .3s ease,color .3s ease}
+.on-paper:not(.menu-open) .frame .button.is-frame{background-color:#0b0b0a;color:#ede8df}
+.on-paper:not(.menu-open) .frame .button.is-frame:hover{background-color:#3a352c}
+.on-paper:not(.menu-open) .glass{background:rgba(11,11,10,.86);box-shadow:none}
+.on-paper:not(.menu-open) .frame :focus-visible,.section_book :focus-visible{outline-color:#0b0b0a}
+
 .hero_gl{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .6s ease}
 .gl-ready .hero_gl{opacity:1}
 .section_hero::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:var(--hf-o,0);-webkit-backdrop-filter:blur(var(--hf-b,0px));backdrop-filter:blur(var(--hf-b,0px));background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,0) 44%,rgba(0,0,0,.55) 80%,#000 100%)}

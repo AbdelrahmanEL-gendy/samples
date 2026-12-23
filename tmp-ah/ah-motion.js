@@ -221,16 +221,24 @@
   var layers=reduce?[]:[].slice.call(document.querySelectorAll('[data-speed]'));
   function updateHero(vh,y){
     var sc=Math.max(0,y), p=outCubic(clamp((sc-vh*.02)/(vh*.18)));
+    doc.classList.toggle('is-deep',sc>60);
+    if(!hero||!heroContent) return;
     hero.style.setProperty('--hf-o',sc<=vh*.02?0:(.14+p*.86).toFixed(3));
     hero.style.setProperty('--hf-b',sc<=vh*.02?'0px':(.45+p*2.8).toFixed(2)+'px');
     heroContent.style.opacity=Math.max(0,1-sc/(vh*.6)).toFixed(3);
-    doc.classList.toggle('is-deep',sc>60);
+  }
+
+  /* light section under the fixed header: the header controls switch to dark */
+  var paper=document.querySelector('.section_book'), frameBar=document.querySelector('.frame');
+  function updateFrame(){
+    if(!paper||!frameBar) return; var mid=frameBar.offsetHeight/2, r=paper.getBoundingClientRect();
+    doc.classList.toggle('on-paper',r.top<=mid&&r.bottom>=mid);
   }
 
   function tick(now){
     if(lenis && !loaderActive) lenis.raf(now);
     var vh=innerHeight, y=scrollY;
-    updateHero(vh,y);
+    updateHero(vh,y); updateFrame();
     var cur=secs[0]; for(var i=0;i<secs.length;i++){ if(secs[i].getBoundingClientRect().top<=vh*.5) cur=secs[i]; }
     if(label && label.textContent!==cur.dataset.label) label.textContent=cur.dataset.label;
     if(label) label.classList.toggle('is-hidden',cur.classList.contains('section_book'));
