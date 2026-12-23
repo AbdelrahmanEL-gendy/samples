@@ -37,7 +37,7 @@
   /* glass pills, scroll line, word-reveal targets */
   document.querySelectorAll('.frame_menu,.frame_wordmark').forEach(function(el){el.classList.add('glass')});
   var hs=document.createElement('div'); hs.className='hero_scroll'; hs.setAttribute('aria-hidden','true'); hs.innerHTML='Scroll<i></i>'; var hsec=document.querySelector('.section_hero'); if(hsec) hsec.appendChild(hs);
-  document.querySelectorAll('.heading-l.is-services,.heading-xl.is-who,.heading-xl.is-testimonials,.section_media .heading-xl,.heading-xl.is-call,.call_text').forEach(function(el){el.setAttribute('data-words','');el.removeAttribute('data-reveal')});
+  document.querySelectorAll('.heading-l.is-services,.heading-xl.is-who,.heading-xl.is-testimonials,.section_media .heading-xl,.heading-xl.is-call,.call_text').forEach(function(el){if(el.closest('main>.section_call:first-child')) return; el.setAttribute('data-words','');el.removeAttribute('data-reveal')});
 
   /* ---------- loader: ported from the reference. Title blurs in, light fills it with a
      moving wave over 0.5 s, then a 0.46 s TV-on (about 1 s total, per the brief) ---------- */
