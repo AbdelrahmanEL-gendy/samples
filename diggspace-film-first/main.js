@@ -62,7 +62,7 @@ tl.to(li,{autoAlpha:0,height:0,duration:.5,ease:'power2.inOut'},'+=2.6')};
 document.fonts.ready.then(make);let w=innerWidth,q;addEventListener('resize',()=>{if(innerWidth===w)return;w=innerWidth;clearTimeout(q);q=setTimeout(make,200)});new IntersectionObserver(e=>tl&&(e[0].isIntersecting?tl.play():tl.pause())).observe(bh)}
 /* C: the film plays by itself, muted, looping the phone scenes */
 const fv=$('.fv');if(fv){const fp=$('.fp'),bar=$('.fk i b'),A=+fv.dataset.a,Z=+fv.dataset.b,S=A-4.2,fk=$('.fk');let pl,stop=calm,see=true,t0=0,jump=false;
-const lab=()=>{fk.classList.toggle('off',stop);fp.setAttribute('aria-label',stop?'Play the film':'Pause the film')},go=()=>{if(!pl||!pl.playVideo)return;stop||!see||lb.open?pl.pauseVideo():pl.playVideo()};lab();
+const lab=()=>{fk.classList.toggle('off',stop);fv.classList.toggle('hold',stop);fp.setAttribute('aria-label',stop?'Play the film':'Pause the film')},go=()=>{if(!pl||!pl.playVideo)return;stop||!see||lb.open?pl.pauseVideo():pl.playVideo()};lab();
 const load=()=>{if(load.d)return;load.d=1;window.onYouTubeIframeAPIReady=()=>{pl=new YT.Player($('.yt',fv),{host:'https://www.youtube-nocookie.com',videoId:fv.dataset.loop,playerVars:{autoplay:1,mute:1,controls:0,rel:0,playsinline:1,start:Math.floor(S),disablekb:1,fs:0,iv_load_policy:3},events:{onReady:e=>{const f=e.target.getIframe();f.tabIndex=-1;f.title='Diggspace film, playing without sound';e.target.mute();go()}}})};const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.append(s)};
 fp.onclick=()=>{stop=!stop;lab();stop?go():(load(),go())};if(!calm)load();
 /* YouTube shows its own icons for about 4 s after a start or a seek, so every loop starts early, behind the poster */
