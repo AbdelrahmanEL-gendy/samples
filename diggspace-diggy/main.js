@@ -12,11 +12,11 @@ if(matchMedia('(hover:hover)').matches){l.onmouseenter=()=>{if(innerWidth>991){s
 l.addEventListener('focusout',e=>{if(innerWidth>991&&!l.contains(e.relatedTarget)){m.classList.remove('open');b.setAttribute('aria-expanded',false)}})});
 const bg=$('.bg');bg.onclick=()=>{const o=hd.classList.toggle('op');bg.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':'';hold(o)};
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;const o=$('.mega.open');if(o){const b=o.previousElementSibling;shut();b.focus()}$$('.has').forEach(l=>l.classList.add('shut'));if(hd.classList.contains('op')){bg.click();bg.focus()}});
-/* rails: drag, arrows, tabs, and a slow turn every 6.5 s */
-const TURN=6500,timers=[];
+/* rails: drag, arrows, tabs, and a turn every 4 s */
+const TURN=4000,timers=[];
 $$('.tr').forEach(t=>{const sec=t.parentElement,k=[...t.children],tabs=$$('[data-tab]',sec),[pv,nx]=$$('[data-dir]',sec),num=$('.ps b',sec),step=k.length/tabs.length;let cur=0,tw=null;
 const max=()=>t.scrollWidth-t.clientWidth,x=i=>Math.min(max(),k[i].offsetLeft-k[0].offsetLeft),clear=()=>{if(tw){tw.kill();tw=null;t.style.scrollSnapType=''}};
-const to=i=>{const X=x(Math.max(0,Math.min(k.length-1,i)));clear();if(!G){t.scrollTo({left:X,behavior:'auto'});return}t.style.scrollSnapType='none';tw=G.to(t,{scrollLeft:X,duration:Math.min(1.5,.9+Math.abs(X-t.scrollLeft)/6000),ease:'power3.inOut',onComplete:()=>{tw=null;t.style.scrollSnapType=''}})};
+const to=i=>{const X=x(Math.max(0,Math.min(k.length-1,i)));clear();if(!G){t.scrollTo({left:X,behavior:'auto'});return}t.style.scrollSnapType='none';tw=G.to(t,{scrollLeft:X,duration:Math.min(1,.7+Math.abs(X-t.scrollLeft)/9000),ease:'power3.inOut',onComplete:()=>{tw=null;t.style.scrollSnapType=''}})};
 const per=()=>Math.max(1,Math.round(t.clientWidth/(k[1].offsetLeft-k[0].offsetLeft)-.3));
 const sync=()=>{const end=t.scrollLeft>=max()-4;cur=end&&per()>1?k.length-per():k.reduce((b,_,i)=>Math.abs(x(i)-t.scrollLeft)<Math.abs(x(b)-t.scrollLeft)?i:b,0);if(end&&per()===1)cur=k.length-1;num.textContent=per()>1?`${cur+1} to ${cur+per()}`:cur+1;pv.disabled=t.scrollLeft<4;nx.disabled=end;k.forEach((s,i)=>i===cur&&s.classList.add('act'));const ti=Math.floor(cur/step);tabs.forEach((b,i)=>{const on=i===ti;if(on&&b.getAttribute('aria-pressed')!=='true'&&b.parentElement.scrollWidth>b.parentElement.clientWidth)b.parentElement.scrollTo({left:b.offsetLeft-b.parentElement.offsetLeft-20,behavior:calm?'auto':'smooth'});b.setAttribute('aria-pressed',on)})};
 let r;t.addEventListener('scroll',()=>{cancelAnimationFrame(r);r=requestAnimationFrame(sync)},{passive:true});addEventListener('resize',sync);sync();
