@@ -6,7 +6,7 @@
 <link rel="preload" href="fonts/Gabarito.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css"><script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script></head>
 <body>
 <a class="skip" href="#main">Skip to the idea</a>
-<header class="bar"><a class="logo" href="#top" aria-label="Tap Out concept, back to top"><span>tap</span><span>out</span></a><nav aria-label="Sections"><a href="#shape">Shape</a><a href="#kit">Kit</a><a href="#rules">Rules</a></nav></header>
+<header class="bar"><a class="logo" href="#top" aria-label="Tap Out concept, back to top"><span>tap</span><span>out</span></a><nav aria-label="Sections"><a href="#shape">Shape</a><a href="#kit">Kit</a><a href="#rules">Rules</a><a href="#make">Make one</a></nav></header>
 <main id="main">
 <section class="hero" id="top" data-c="sun">
   <div class="hero-copy"><h1>your logo is on the fridge</h1><p>The seam on the Point is the most Tap Out thing you own. I built a whole brand from it.</p></div>
@@ -18,6 +18,7 @@
   <h2 id="qz">quick one: which of these is you?</h2>
   <div class="tiles"><button class="tile" type="button" data-w="Brick"><span class="serif">take back your time</span><span class="pill" aria-hidden="true"></span><span class="who">This is Brick, from their homepage headline.</span></button><button class="tile" type="button" data-w="Tap Out"><span class="serif">take back my time</span><span class="pill" aria-hidden="true"></span><span class="who">This is Tap Out, from your homepage button.</span></button></div>
   <p class="answer" id="ans" aria-live="polite">Pick one. Both brands use a serif headline and a blue pill button.</p>
+  <div class="keep"><div><h3>I would keep</h3><p>The Point, your name mark and every word you have written. Your copy is done, so the box and the posters use your lines.</p></div><div><h3>I would change</h3><p>The serif and the blue, because Brick has both. Your box already uses bold lowercase, and that sounds much more like you.</p></div></div>
 </div></section>
 
 <section class="open" id="shape" aria-labelledby="sh"><div class="stage">
@@ -26,26 +27,56 @@
   <p class="cap c1"><strong>closed.</strong>The apps stay shut.</p><p class="cap c2"><strong>open.</strong>You walked over, so you meant it.</p><p class="cap c3"><strong>out.</strong>The gap becomes a window onto everything else.</p>
 </div></section>
 
+<section class="assets pad" id="assets" aria-labelledby="as"><div class="wrap">
+  <h2 id="as">five things people would know without the logo</h2>
+  <div class="as-g">
+    <figure class="a-seam"><svg id="a1" viewBox="-108 -108 216 216" aria-hidden="true"></svg><figcaption><strong>the seam</strong>One curved cut through a circle. It is already on the Point.</figcaption></figure>
+    <figure class="a-line"><p aria-hidden="true">less phone, more <span>pizza.</span></p><figcaption><strong>the line</strong>Your headline, ending on one real thing.</figcaption></figure>
+    <figure class="a-win"><svg id="a3" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><figcaption><strong>the window</strong>Life shows through the gap.</figcaption></figure>
+    <figure class="a-slide"><button type="button" id="sl" aria-label="Play the slide"><svg id="a4" viewBox="-108 -108 236 216" aria-hidden="true"></svg></button><figcaption><strong>the slide</strong>The only way it moves. Tap it.</figcaption></figure>
+    <figure class="a-pair"><svg id="a5" viewBox="0 0 400 300" aria-hidden="true"></svg><figcaption><strong>the pair</strong>Two colours in the mark, never three.</figcaption></figure>
+  </div>
+</div></section>
+
 <section class="kit" id="kit">
   <article class="slab moon"><img src="img/box.webp" width="1920" height="1200" loading="lazy" alt="An orange Tap Out box with a yellow seam shape on the lid, next to an open green box holding the Point"><div class="slab-t"><h2>it builds the box</h2><p>The seam wraps the lid, so a stack of boxes on a shelf already looks like Tap Out. Your line stays. It is the best one you have.</p></div></article>
 
-  <article class="paint pad" data-c="butter"><div class="wrap paint-in"><div><h2>it takes any two colours</h2><p>Five named colours, always used in pairs. Pick one for the body and one for the tab.</p>
-    <div class="sw" role="group" aria-label="Body colour" data-t="body"></div><div class="sw" role="group" aria-label="Tab colour" data-t="tab"></div><p class="pair" id="pair" aria-live="polite"></p></div>
-    <svg class="mark" id="mark" viewBox="-108 -108 236 230" role="img" aria-label="The Tap Out mark in the colours you picked"></svg></div></article>
-  <figure class="full"><img src="img/colours.webp" width="1920" height="1200" loading="lazy" alt="Six Tap Out Points in different colour pairs on a green surface"></figure>
+  <article class="cols"><img src="img/colours.webp" width="1920" height="1200" loading="lazy" alt="Six Tap Out Points in different colour pairs on a green surface"><div class="cols-t wrap"><h2>it takes any two colours</h2><p>Five colours with names people can say out loud. Sunburn leads, and the rest take turns.</p></div><ul class="bands" id="bands"></ul></article>
 
   <article class="split"><div class="split-t"><h2>it runs the app</h2><p>The mark is the status. Closed means closed, and the tab slides out when you tap the Point. People learn it once, on the fridge, and already know it on the phone.</p></div><img src="img/phone.webp" width="1600" height="1600" loading="lazy" alt="A phone showing a closed screen in orange beside a Tap Out Point"></article>
 
-  <article class="wall"><img src="img/posters.webp" width="1920" height="1080" loading="lazy" alt="Three street posters. Your pizza misses you. Go jump in a lake. The dog has noticed."><div class="wrap wall-t"><h2>and it can tell a joke</h2><p>Every poster works the same way: one short line, and one good thing you would miss with your head down.</p></div></article>
+  <article class="ui pad" aria-labelledby="uh"><div class="wrap"><div class="two"><h2 id="uh">it gives you the buttons too</h2><p>Every control in the app comes from the same circle and the same slide. The modes are the ones on your site. Try the switches.</p></div>
+    <div class="ui-g"><div class="ses" id="ses"><svg viewBox="-108 -108 236 216" aria-hidden="true"><path/><path/></svg><p aria-live="polite"><strong id="ss"></strong><span id="sx"></span></p></div>
+    <ul class="modes" id="modes"></ul>
+    <div class="btns"><button class="b" type="button">Start a session</button><button class="b q" type="button">Edit apps</button><button class="b" type="button" disabled>Pick an app first</button></div></div>
+  </div></article>
+
+  <article class="bank pad" id="photos" aria-labelledby="bh"><div class="wrap"><div class="two"><h2 id="bh">one filter makes any photo yours</h2><div><p>Eight unrelated photos. One grade gives them the same warm light and the same deep shadows.</p><div class="seg" role="group" aria-label="Photo filter"><button type="button" data-f="0" aria-pressed="false">Original</button><button type="button" data-f="1" aria-pressed="true">Tap Out filter</button></div></div></div>
+    <div class="mos on" id="mos"></div></div>
+    <svg width="0" height="0" class="sr" aria-hidden="true"><filter id="grade" color-interpolation-filters="sRGB"><feColorMatrix id="gm"/><feComponentTransfer><feFuncR id="fr" type="table"/><feFuncG id="fg" type="table"/><feFuncB id="fb" type="table"/></feComponentTransfer></filter></svg></article>
+
+  <article class="wall"><img src="img/posters.webp" width="1920" height="1080" loading="lazy" alt="Three street posters. Less phone, more pizza. Less phone, more lake. Less phone, more dog."><div class="wrap wall-t"><h2>your headline does the jokes</h2><p>You already say &ldquo;Give less phone, more everything else.&rdquo; Swap &ldquo;everything else&rdquo; for one real thing and it never runs out.</p></div></article>
 </section>
 
 <section class="rules pad" id="rules" aria-labelledby="ru"><div class="wrap">
-  <div class="rules-h"><h2 id="ru">rules a person or an AI can follow</h2><p>Short, checkable sentences, each with a good and a bad example. The same text can sit in the Figma library and in a prompt.</p></div>
+  <div class="rules-h"><h2 id="ru">rules a person or an AI can follow</h2><p>Four short sentences you can check, each with a good and a bad example. They fit on one page.</p></div>
   <ol class="rule-list" id="rl"></ol>
 </div></section>
 
-<section class="end" aria-labelledby="en"><svg class="end-m" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"></svg><div class="wrap"><h2 id="en">less scrolling starts with one shape</h2><p>This is a first idea from outside the company, made in 3D from your product photos. I would love to hear where it is wrong.</p><p class="by">Abdelrahman Elgendy</p></div></section>
+<section class="make pad" id="make" aria-labelledby="mk"><div class="wrap"><div class="two"><h2 id="mk">now the brand can do the work</h2><p>You asked for a brand your team and AI can use without a designer. This is a small working version. It makes the poster, checks it against the rules, and says no when it should.</p></div>
+  <div class="mk-g"><form id="mf" novalidate>
+    <div class="f"><label for="w">less phone, more</label><div class="in"><input id="w" value="breakfast" maxlength="40" autocomplete="off" spellcheck="false" aria-describedby="chk"><button type="button" id="bad">Try a bad one</button></div></div>
+    <div class="f"><span id="lp">Photo</span><div class="thumbs" id="th" role="group" aria-labelledby="lp"></div></div>
+    <div class="f"><span id="lc">Colour</span><div class="sw" id="cw" role="group" aria-labelledby="lc"></div></div>
+    <div class="f"><span id="lf">Format</span><div class="seg" id="fm" role="group" aria-labelledby="lf"><button type="button" data-k="poster">Poster</button><button type="button" data-k="story">Story</button><button type="button" data-k="square">Square</button></div></div>
+    <ul class="chk" id="chk" aria-live="polite"></ul>
+    <div class="acts"><button class="b" type="button" id="dl">Download the PNG</button><button class="b q" type="button" id="cp">Copy the brief for AI</button></div><p class="msg" id="msg" role="status"></p>
+  </form><div class="prev" id="prev"><canvas id="cv" role="img" aria-label="Preview"></canvas></div></div>
+  <details><summary>See the brief your AI tool would read</summary><pre id="js" tabindex="0"></pre></details>
+</div></section>
+
+<section class="end" aria-labelledby="en"><svg class="end-m" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"></svg><div class="wrap"><h2 id="en">less scrolling starts with one shape</h2><p>I made this from your website and the Point, before seeing the rebrand you have in Figma. I would like to see that next, and to hear where this is wrong.</p><p class="by">Abdelrahman Elgendy</p></div></section>
 </main>
 <footer class="foot wrap"><p>Unofficial concept for Tobias at Tap Out. Tap Out and Brick are trademarks of their owners. Quotes read on December 26, 2026 from <a href="https://www.tapoutclub.com">tapoutclub.com</a> and <a href="https://getbrick.com">getbrick.com</a>. Photos from Unsplash.</p></footer>
-<script src="js/paths.js"></script><script src="vendor/gsap.min.js"></script><script src="vendor/ScrollTrigger.min.js"></script><script src="vendor/lenis.min.js"></script><script src="js/page.js"></script><script type="module" src="js/hero.js"></script>
+<script src="js/paths.js"></script><script src="vendor/gsap.min.js"></script><script src="vendor/ScrollTrigger.min.js"></script><script src="vendor/lenis.min.js"></script><script src="js/page.js"></script><script src="js/kit.js"></script><script type="module" src="js/hero.js"></script>
 </body></html>
