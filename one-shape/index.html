@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tap Out: one shape, one brand</title><meta name="description" content="A brand idea for Tap Out, built from the seam on the product."><meta name="robots" content="noindex"><meta name="theme-color" content="#F2542D">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="img/touch.png">
+
+<link rel="preload" href="fonts/Gabarito.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css"><script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script></head>
+<body>
+<a class="skip" href="#main">Skip to the idea</a>
+<header class="bar"><a class="logo" href="#top" aria-label="Tap Out concept, back to top"><span>tap</span><span>out</span></a><nav aria-label="Sections"><a href="#shape">Shape</a><a href="#kit">Kit</a><a href="#rules">Rules</a></nav></header>
+<main id="main">
+<section class="hero" id="top" data-c="sun">
+  <div class="hero-copy"><h1>your logo is on the fridge</h1><p>The seam on the Point is the most Tap Out thing you own. I built a whole brand from it.</p></div>
+  <button class="point" type="button" aria-pressed="false" aria-label="Tap the Point to open it"><canvas id="puck" aria-hidden="true"></canvas><img class="fallback" src="img/hero.webp" alt="" hidden></button>
+  <p class="state" aria-live="polite"><strong id="st">closed.</strong> <span id="sth">Go on, tap it.</span></p>
+</section>
+
+<section class="quiz pad" aria-labelledby="qz"><div class="wrap">
+  <h2 id="qz">quick one: which of these is you?</h2>
+  <div class="tiles"><button class="tile" type="button" data-w="Brick"><span class="serif">take back your time</span><span class="pill" aria-hidden="true"></span><span class="who">This is Brick, from their homepage headline.</span></button><button class="tile" type="button" data-w="Tap Out"><span class="serif">take back my time</span><span class="pill" aria-hidden="true"></span><span class="who">This is Tap Out, from your homepage button.</span></button></div>
+  <p class="answer" id="ans" aria-live="polite">Pick one. Both brands use a serif headline and a blue pill button.</p>
+</div></section>
+
+<section class="open" id="shape" aria-labelledby="sh"><div class="stage">
+  <svg id="scene" viewBox="-500 -500 1000 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><clipPath id="win"><path id="winp"/></clipPath></defs><image id="life" href="img/lake.webp" clip-path="url(#win)" preserveAspectRatio="xMidYMid slice"/><path id="mb" fill="#17130F"/><path id="mt" fill="#FFC933"/></svg>
+  <h2 id="sh" class="sr">The shape has two states, closed and open</h2>
+  <p class="cap c1"><strong>closed.</strong>The apps stay shut.</p><p class="cap c2"><strong>open.</strong>You walked over, so you meant it.</p><p class="cap c3"><strong>out.</strong>The gap becomes a window onto everything else.</p>
+</div></section>
+
+<section class="kit" id="kit">
+  <article class="slab moon"><img src="img/box.webp" width="1920" height="1200" loading="lazy" alt="An orange Tap Out box with a yellow seam shape on the lid, next to an open green box holding the Point"><div class="slab-t"><h2>it builds the box</h2><p>The seam wraps the lid, so a stack of boxes on a shelf already looks like Tap Out. Your line stays. It is the best one you have.</p></div></article>
+
+  <article class="paint pad" data-c="butter"><div class="wrap paint-in"><div><h2>it takes any two colours</h2><p>Five named colours, always used in pairs. Pick one for the body and one for the tab.</p>
+    <div class="sw" role="group" aria-label="Body colour" data-t="body"></div><div class="sw" role="group" aria-label="Tab colour" data-t="tab"></div><p class="pair" id="pair" aria-live="polite"></p></div>
+    <svg class="mark" id="mark" viewBox="-108 -108 236 230" role="img" aria-label="The Tap Out mark in the colours you picked"></svg></div></article>
+  <figure class="full"><img src="img/colours.webp" width="1920" height="1200" loading="lazy" alt="Six Tap Out Points in different colour pairs on a green surface"></figure>
+
+  <article class="split"><div class="split-t"><h2>it runs the app</h2><p>The mark is the status. Closed means closed, and the tab slides out when you tap the Point. People learn it once, on the fridge, and already know it on the phone.</p></div><img src="img/phone.webp" width="1600" height="1600" loading="lazy" alt="A phone showing a closed screen in orange beside a Tap Out Point"></article>
+
+  <article class="wall"><img src="img/posters.webp" width="1920" height="1080" loading="lazy" alt="Three street posters. Your pizza misses you. Go jump in a lake. The dog has noticed."><div class="wrap wall-t"><h2>and it can tell a joke</h2><p>Every poster works the same way: one short line, and one good thing you would miss with your head down.</p></div></article>
+</section>
+
+<section class="rules pad" id="rules" aria-labelledby="ru"><div class="wrap">
+  <div class="rules-h"><h2 id="ru">rules a person or an AI can follow</h2><p>Short, checkable sentences, each with a good and a bad example. The same text can sit in the Figma library and in a prompt.</p></div>
+  <ol class="rule-list" id="rl"></ol>
+</div></section>
+
+<section class="end" aria-labelledby="en"><svg class="end-m" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"></svg><div class="wrap"><h2 id="en">less scrolling starts with one shape</h2><p>This is a first idea from outside the company, made in 3D from your product photos. I would love to hear where it is wrong.</p><p class="by">Abdelrahman Elgendy</p></div></section>
+</main>
+<footer class="foot wrap"><p>Unofficial concept for Tobias at Tap Out. Tap Out and Brick are trademarks of their owners. Quotes read on December 26, 2026 from <a href="https://www.tapoutclub.com">tapoutclub.com</a> and <a href="https://getbrick.com">getbrick.com</a>. Photos from Unsplash.</p></footer>
+<script src="js/paths.js"></script><script src="vendor/gsap.min.js"></script><script src="vendor/ScrollTrigger.min.js"></script><script src="vendor/lenis.min.js"></script><script src="js/page.js"></script><script type="module" src="js/hero.js"></script>
+</body></html>
